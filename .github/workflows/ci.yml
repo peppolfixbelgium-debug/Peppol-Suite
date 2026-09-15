@@ -42,6 +42,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run test:regression
+      - run: npm run test:readiness
       - run: npm run test:oauth-security
       - run: npm run test:auth-regression
       - run: npm run test:vercel-api-esm
