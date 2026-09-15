@@ -9,13 +9,15 @@
 - Account 2.0 is implemented: customer command-center header, first-use onboarding CTA, subscription/entitlement card backed by pricing config, monthly reset indicator, security card, quick actions, and prominent conversion/bulk actions.
 - CI run #243 (`35028134150`) passed typecheck, lint, build, regression, OAuth/auth, Vercel adapter, and bulk-history checks, then failed only at `test:freemium-product` because the regression test still expected the removed `conversionSaved` variable.
 - Fixed that stale regression contract in `a4d01ca9c39c62ed27b1fab195c6fb3b73036b5e`; it now verifies the live `conversionReady` idempotency guard and copy/download gating.
-- A fresh CI run for `a4d01ca9...` has not yet appeared in the commit-run lookup; GREEN is not claimed.
-- Vercel automatically created production deployment `dpl_58UNJNrDLtf9ce7faKhMuRnM31oJ` for `a4d01ca9...`; it is currently BUILDING, so production READY is not claimed.
+- The approved Readiness Center is exposed at `/readiness` and the global desktop/mobile navigation now includes an explicit `Readiness` item.
+- Added `scripts/readiness-nav-regression.js` to protect the route, navigation entry, and explicit label from future regressions; `package.json` wires `test:readiness-nav` without changing the existing dependency baseline.
+- CI run #265 (`35037721560`) is queued for the discoverability gate commit `6733e5e042cdeb383008b975b2873e38c20d0ea9`; GREEN is not claimed until it completes.
+- The latest verified Vercel production deployment is still `dpl_CEipZGrBDcq1E1fQap5Xgc2GQwbG` at commit `5d6970ffdbfbd6473bc43fbf484cc48c590a60f5`; it is READY and contains the Readiness route, but not the later navigation/test commits. No newer production deployment has yet appeared.
 - Pricing baseline remains unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount; no live billing activation.
 - Authenticated conversion-history deletion remains implemented with same-origin protection, strict user ownership, audit event emission, confirmation-gated dashboard control, and matching Privacy disclosure.
 
 ## Current launch posture
-- Product/Engineering is actively clearing the freemium/product regression gate before the next production verification.
+- Product/Engineering is closing the remaining discoverability/CI gate for the Readiness Center before claiming the latest main branch production-ready.
 - Founder production browser screenshots prove successful PASS/READY conversion, bulk, and retry/duplicate history behavior. Fresh Account 2.0 browser verification remains Founder-side evidence.
 - Legal/GDPR remains an external professional-review gate; technical copy has been hardened to avoid unsupported claims.
 - Company/ownership remains a professional confirmation gate; the working direction must not be treated as incorporated/legal fact.
@@ -48,8 +50,8 @@
 
 ## Verification rules
 - CI/deployment status must be independently observed before being called GREEN/READY.
-- CI run #243 failed only on the stale freemium regression contract; the fix is committed as `a4d01ca9...` and awaits a fresh CI result.
-- Production deployment for `a4d01ca9...` is currently BUILDING; do not call it READY until Vercel reports READY.
+- CI run #243 failed only on the stale freemium regression contract; the fix is committed as `a4d01ca9...` and later CI for the newest discoverability work is separately tracked as run #265.
+- Production deployment `dpl_CEipZGrBDcq1E1fQap5Xgc2GQwbG` for `5d6970...` is READY; later main commits are not yet independently deployed.
 - Founder browser screenshots remain the required evidence for the final Account 2.0 UX/flow check.
 
 ## Operating rule
