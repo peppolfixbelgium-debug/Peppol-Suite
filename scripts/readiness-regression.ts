@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { extractInvoice } from "@/lib/peppol/extract";
+import { buildReadinessSummary } from "@/lib/peppol/readiness";
+import { validateInvoice } from "@/lib/peppol/validate";
+
+const text = `INVOICE
+Invoice #READINESS-2026-001
+Invoice date: 15/09/2026
+Supplier Demo BV
+Rue Test 10
+2000 Antwerpen
+VAT: BE0123456749
+Customer Demo SRL
+Avenue Test 20
+1000 Brussels
+VAT: BE0987654394
+IBAN: BE36 2010 0052 7281
+Description: Consulting services
+Subtotal excl VAT: 100.00 EUR
+VAT 21%: 21.00 EUR
+Total due: 121.00 EUR`;
+
+const data = extractInvoice(text);
+const validation = validateInvoice(data);
+const summary = buildReadinessSummary(data, validation);
+
+assert.equal(summary.ready, validation.ok);
+assert.equal(summary.total, 6);
+assert.ok(summary.score >= 0 && summary.score <= 100);
+assert.equal(summary.items.length, 6);
+assert.ok(summary.items.some((item) => item.area === "validation"));
+assert.ok(summary.nextAction.length > 0);
+
+const incomplete = structuredClone(data);
+incomplete.paymentAccount.value = "";
+incomplete.paymentReference.value = "";
+const incompleteSummary = buildReadinessSummary(incomplete, validateInvoice(incomplete));
+assert.equal(incompleteSummary.items.find((item) => item.area === "payment")?.complete, false);
+assert.ok(incompleteSummary.score < summary.score);
+
+console.log("READINESS REGRESSION PASS", { score: summary.score, completed: summary.completed, nextAction: summary.nextAction });
