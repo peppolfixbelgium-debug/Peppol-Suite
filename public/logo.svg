@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-labelledby="title desc">
+  <title id="title">Peppol Suite</title>
+  <desc id="desc">Peppol Suite connected document mark and wordmark.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 4)">
+    <path fill="url(#blue)" d="M29 0h20l20 20v17L51 55 38 42l13-13V25L42 16H29z"/>
+    <path fill="#10B981" d="M29 18v16L16 47V30L29 18z"/>
+    <path fill="#10B981" d="M16 30 3 43v17h20V43L36 30H16z"/>
+  </g>
+  <text x="82" y="42" font-family="Inter, IBM Plex Sans, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-1.2" fill="#0B2545">Peppol</text>
+  <text x="194" y="42" font-family="Inter, IBM Plex Sans, Arial, sans-serif" font-size="31" font-weight="500" letter-spacing="-1.2" fill="#2563EB">Suite</text>
+</svg>
