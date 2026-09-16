@@ -49,7 +49,6 @@
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.3.0",
     "tw-animate-css": "^1.3.0",
-    "tw-animate-css": "^1.3.0",
     "zustand": "^5.0.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.510.0"
