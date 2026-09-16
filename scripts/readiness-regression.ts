@@ -45,5 +45,8 @@ for (const required of ["Centre de préparation", "Gereedheidscentrum", "summary
 }
 const route = fs.readFileSync("src/routes/readiness.tsx", "utf8");
 assert.ok(route.includes("<ReadinessCenter summary={summary} lang={lang} />"), "Readiness route must pass the active locale to ReadinessCenter.");
+for (const required of ["Your path to Peppol-ready", "Votre parcours vers Peppol", "Uw weg naar Peppol-klaar", "<OnboardingSteps lang={lang} submitted={Boolean(submitted)} ready={Boolean(submitted) && validation.ok} />"]) {
+  assert.ok(route.includes(required), `Missing onboarding requirement: ${required}`);
+}
 
 console.log("READINESS REGRESSION PASS", { score: summary.score, completed: summary.completed, nextAction: summary.nextAction });
