@@ -15,6 +15,10 @@ for (const required of [
   "disabled={!conversionReady}",
   "<Copy className=\"size-4\" />",
   "<Download className=\"size-4\" />",
+  "data-mobile-xml-actions",
+  "grid w-full grid-cols-1 gap-2",
+  "sticky top-0 z-10",
+  "w-full sm:w-auto",
 ]) {
   if (!converter.includes(required)) throw new Error(`Converter is missing XML action requirement: ${required}`);
 }
