@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { extractInvoice } from "@/lib/peppol/extract";
-import { t, type Lang } from "@/lib/peppol/i18n";
+import { t } from "@/lib/peppol/i18n";
 import { extractPdfText } from "@/lib/peppol/pdf";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { fetchQuota, type QuotaState } from "@/lib/peppol/quota";
@@ -20,8 +20,9 @@ const MAX_ZIP_BYTES = 50 * 1024 * 1024;
 const MAX_ZIP_ENTRIES = 100;
 const MAX_EXTRACTED_BYTES = 100 * 1024 * 1024;
 
+type BulkLang = "en" | "fr" | "nl";
 type BulkCopy = { signIn: string; units: string; pdf: string; status: string; zipRejected: string; zipUnreadable: string; limitReached: string; notInvoice: string; blocking: (count: number, codes: string, suffix: string) => string; ready: string };
-const bulkCopy: Record<Lang, BulkCopy> = {
+const bulkCopy: Record<BulkLang, BulkCopy> = {
   en: { signIn: "Sign in to use bulk conversion.", units: "Bulk document units", pdf: "PDF", status: "Status", zipRejected: "FAIL — ZIP rejected (invalid, oversized, unsafe, or empty).", zipUnreadable: "FAIL — ZIP could not be opened or contains no usable PDF files.", limitReached: "Monthly bulk document limit reached.", notInvoice: "FAIL — NOT AN INVOICE: the PDF does not contain enough invoice evidence.", blocking: (count, codes, suffix) => `FAIL — ${count} BLOCKING ${count === 1 ? "CHECK" : "CHECKS"}${codes ? ` (${codes}${suffix})` : ""}`, ready: "PASS — READY" },
   fr: { signIn: "Connectez-vous pour utiliser la conversion par lot.", units: "Unités de documents par lot", pdf: "PDF", status: "Statut", zipRejected: "ÉCHEC — ZIP refusé (invalide, trop volumineux, dangereux ou vide).", zipUnreadable: "ÉCHEC — ZIP impossible à ouvrir ou sans fichier PDF utilisable.", limitReached: "Limite mensuelle de documents par lot atteinte.", notInvoice: "ÉCHEC — PAS UNE FACTURE : le PDF ne contient pas assez d’éléments de facture.", blocking: (count, codes, suffix) => `ÉCHEC — ${count} ${count === 1 ? "CONTRÔLE BLOQUANT" : "CONTRÔLES BLOQUANTS"}${codes ? ` (${codes}${suffix})` : ""}`, ready: "RÉUSSI — PRÊT" },
   nl: { signIn: "Meld je aan om bulkconversie te gebruiken.", units: "Bulkeenheden voor documenten", pdf: "PDF", status: "Status", zipRejected: "MISLUKT — ZIP geweigerd (ongeldig, te groot, onveilig of leeg).", zipUnreadable: "MISLUKT — ZIP kan niet worden geopend of bevat geen bruikbare PDF-bestanden.", limitReached: "Maandelijkse limiet voor bulkdocumenten bereikt.", notInvoice: "MISLUKT — GEEN FACTUUR: de PDF bevat onvoldoende factuurgegevens.", blocking: (count, codes, suffix) => `MISLUKT — ${count} ${count === 1 ? "BLOKKERENDE CONTROLE" : "BLOKKERENDE CONTROLES"}${codes ? ` (${codes}${suffix})` : ""}`, ready: "GESLAAGD — KLAAR" },
@@ -78,7 +79,7 @@ function BulkPage() {
       if (/\.zip$/i.test(file.name)) { next.push({ name: file.name, status: file.size === 0 ? copy.zipRejected : copy.zipUnreadable }); continue; }
       if (bulkRemaining <= 0) { next.push({ name: file.name, status: copy.limitReached }); continue; }
       const extracted = await extractPdfText(file);
-      if (!extracted.success) { next.push({ name: file.name, status: `FAIL — ${extracted.error?.code ?? "PDF_READ"}: ${extracted.error?.userMessage ?? "Could not read PDF."}`); continue; }
+      if (!extracted.success) { next.push({ name: file.name, status: `FAIL — ${extracted.error?.code ?? "PDF_READ"}: ${extracted.error?.userMessage ?? "Could not read PDF."}` }); continue; }
       if (!looksLikeInvoice(extracted.fullText)) { next.push({ name: file.name, status: copy.notInvoice }); continue; }
       const data = extractInvoice(extracted.fullText);
       const result = validateInvoice(data);
