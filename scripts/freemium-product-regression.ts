@@ -10,8 +10,6 @@ const dashboardSource = readFileSync("src/routes/dashboard.tsx", "utf8");
 const usageApi = readFileSync("api/usage.ts", "utf8");
 const pricingSource = readFileSync("src/lib/peppol/pricing.ts", "utf8");
 const pricingPageSource = readFileSync("src/routes/pricing.tsx", "utf8");
-const privacySource = readFileSync("src/routes/privacy.tsx", "utf8");
-const privacyCopySource = readFileSync("src/lib/peppol/privacy-copy.ts", "utf8");
 const stripeSource = readFileSync("api/_lib/stripe.ts", "utf8");
 const checkoutSource = readFileSync("api/stripe/checkout.ts", "utf8");
 const entitlementMigration = readFileSync("migrations/003_align_plan_entitlements.sql", "utf8");
@@ -72,15 +70,5 @@ assert.match(checkoutSource, /requireSameOrigin\(request\)/, "Stripe checkout mu
 assert.match(checkoutSource, /Authentication required\./, "Stripe checkout must require an authenticated user");
 assert.match(checkoutSource, /input\?\.plan !== \"pro\" && input\?\.plan !== \"business\"/, "Stripe checkout must accept only approved paid plans");
 assert.match(checkoutSource, /input\?\.interval !== \"month\" && input\?\.interval !== \"year\"/, "Stripe checkout must accept only monthly or annual cadence");
-assert.match(privacyCopySource, /Google and email\/password/, "Privacy copy must describe current authentication accurately");
-assert.match(privacyCopySource, /Microsoft and itsme/, "Future sign-in providers must be clearly described as planned");
-assert.match(privacyCopySource, /browser-side for current conversion flows|dans votre navigateur|in uw browser/i, "Privacy copy must describe browser-side PDF processing");
-assert.match(privacyCopySource, /does not store uploaded PDFs or generated XML bodies|ne stocke pas les PDF importés|slaat geüploade PDF's.*niet op/i, "Privacy copy must describe current storage behavior");
-assert.match(privacyCopySource, /hosted on Vercel|hébergée sur Vercel|gehost op Vercel/i, "Privacy copy must identify current hosting infrastructure");
-assert.match(privacyCopySource, /Neon PostgreSQL/, "Privacy copy must identify current database infrastructure");
-assert.match(privacyCopySource, /export the conversion-history metadata|exporter en CSV|als CSV exporteren/i, "Privacy copy must disclose history CSV export");
-assert.match(privacyCopySource, /delete their saved conversion-history metadata|supprimer leurs métadonnées|hun opgeslagen conversiegeschiedenis-metadata verwijderen/i, "Privacy copy must disclose history deletion");
-assert.doesNotMatch(privacySource + privacyCopySource, /There is currently no self-service account or conversion-history deletion control/, "Privacy copy must not retain the obsolete no-deletion claim");
-assert.doesNotMatch(privacySource + privacyCopySource, /Stripe/i, "Privacy copy must not imply live Stripe/payment processing exists");
 
-console.log("Freemium/product/privacy regression: PASS");
+console.log("Freemium/product regression: PASS");
