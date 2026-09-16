@@ -4,195 +4,25 @@
   --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-display: "Fraunces", "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-muted: var(--fg-muted);
-  --color-subtle: var(--fg-subtle);
-  --color-surface: var(--surface);
-  --color-elevated: var(--elevated);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
-  --color-accent-soft: var(--accent-soft);
-  --color-danger: var(--danger);
-  --color-warn: var(--warn);
-  --color-ok: var(--ok);
-
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-
-  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--fg) 6%, transparent),
-    0 12px 32px color-mix(in oklab, var(--fg) 6%, transparent);
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-muted: var(--fg-muted); --color-subtle: var(--fg-subtle);
+  --color-surface: var(--surface); --color-elevated: var(--elevated); --color-border: var(--border); --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg); --color-accent-soft: var(--accent-soft); --color-danger: var(--danger); --color-warn: var(--warn); --color-ok: var(--ok);
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--fg) 6%, transparent), 0 12px 32px color-mix(in oklab, var(--fg) 6%, transparent);
 }
-
-:root {
-  --bg: #f4f1eb;
-  --surface: #fbf9f4;
-  --elevated: #ffffff;
-  --fg: #12140f;
-  --fg-muted: #5c5a54;
-  --fg-subtle: #8a877e;
-  --border: color-mix(in oklab, #12140f 12%, transparent);
-  --accent: #0f5c4c;
-  --accent-fg: #f4f1eb;
-  --accent-soft: #e4efe9;
-  --danger: #9b2c2c;
-  --warn: #8a5a12;
-  --ok: #0f5c4c;
-}
-
-.dark {
-  --bg: #12140f;
-  --surface: #1b1d18;
-  --elevated: #24261f;
-  --fg: #f4f1eb;
-  --fg-muted: #b4b1a6;
-  --fg-subtle: #8a877e;
-  --border: color-mix(in oklab, #f4f1eb 14%, transparent);
-  --accent: #3d9b86;
-  --accent-fg: #08140f;
-  --accent-soft: #1a322b;
-  --danger: #e8a0a0;
-  --warn: #e0c07a;
-  --ok: #7dcaa9;
-}
-
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-}
-
-.brand-logo-wrap {
-  display: flex;
-  align-items: center;
-  width: 168px;
-  min-width: 168px;
-  max-width: min(48vw, 180px);
-  overflow: visible;
-}
-
-.brand-logo {
-  display: block;
-  width: 168px;
-  height: auto;
-  max-width: none;
-  flex: none;
-}
-
-.home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 84% 28%, color-mix(in oklab, #2563eb 24%, transparent), transparent 31%),
-    radial-gradient(circle at 72% 78%, color-mix(in oklab, #10b981 16%, transparent), transparent 28%),
-    radial-gradient(circle at 48% 12%, color-mix(in oklab, #60a5fa 12%, transparent), transparent 35%),
-    linear-gradient(120deg, var(--bg) 0%, var(--bg) 46%, color-mix(in oklab, var(--bg) 82%, #dbeafe) 100%);
-}
-
-.dark .home-hero {
-  background:
-    radial-gradient(circle at 84% 28%, color-mix(in oklab, #2563eb 25%, transparent), transparent 31%),
-    radial-gradient(circle at 72% 78%, color-mix(in oklab, #10b981 17%, transparent), transparent 28%),
-    radial-gradient(circle at 48% 12%, color-mix(in oklab, #60a5fa 12%, transparent), transparent 35%),
-    linear-gradient(120deg, var(--bg) 0%, var(--bg) 46%, #0d1b2c 100%);
-}
-
-.home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.75;
-  background:
-    radial-gradient(circle at 78% 34%, transparent 0 7%, color-mix(in oklab, #2563eb 15%, transparent) 7.1% 7.25%, transparent 7.35% 15%, color-mix(in oklab, #2563eb 10%, transparent) 15.1% 15.2%, transparent 15.3%),
-    radial-gradient(circle at 86% 62%, transparent 0 9%, color-mix(in oklab, #10b981 13%, transparent) 9.1% 9.2%, transparent 9.3% 20%, color-mix(in oklab, #10b981 9%, transparent) 20.1% 20.2%, transparent 20.3%);
-}
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  width: 34rem;
-  height: 34rem;
-  right: -12rem;
-  top: -10rem;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: conic-gradient(from 220deg, transparent, color-mix(in oklab, #2563eb 14%, transparent), transparent 28%, color-mix(in oklab, #10b981 11%, transparent), transparent 60%);
-  filter: blur(18px);
-}
-
-.hero-visual {
-  background: color-mix(in oklab, var(--elevated) 78%, transparent);
-  border: 1px solid color-mix(in oklab, #2563eb 20%, var(--border));
-  box-shadow: 0 24px 80px color-mix(in oklab, #2563eb 12%, transparent);
-  backdrop-filter: blur(14px);
-}
-
-@media (min-width: 640px) {
-  .brand-logo-wrap,
-  .brand-logo {
-    width: 180px;
-    min-width: 180px;
-  }
-}
-
-@media (max-width: 639px) {
-  .brand-logo-wrap,
-  .brand-logo {
-    width: 168px;
-    min-width: 168px;
-  }
-
-  .home-hero::before {
-    opacity: 0.38;
-  }
-
-  .home-hero::after {
-    width: 24rem;
-    height: 24rem;
-    right: -13rem;
-    top: -8rem;
-  }
-}
-
-@layer base {
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-
-  * {
-    border-color: var(--border);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+:root { --bg:#f4f1eb; --surface:#fbf9f4; --elevated:#fff; --fg:#12140f; --fg-muted:#5c5a54; --fg-subtle:#8a877e; --border:color-mix(in oklab,#12140f 12%,transparent); --accent:#0f5c4c; --accent-fg:#f4f1eb; --accent-soft:#e4efe9; --danger:#9b2c2c; --warn:#8a5a12; --ok:#0f5c4c; }
+.dark { --bg:#12140f; --surface:#1b1d18; --elevated:#24261f; --fg:#f4f1eb; --fg-muted:#b4b1a6; --fg-subtle:#8a877e; --border:color-mix(in oklab,#f4f1eb 14%,transparent); --accent:#3d9b86; --accent-fg:#08140f; --accent-soft:#1a322b; --danger:#e8a0a0; --warn:#e0c07a; --ok:#7dcaa9; }
+html,body,#root { min-height:100%; }
+body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); line-height:1.5; -webkit-font-smoothing:antialiased; }
+.font-display { font-family:var(--font-display); font-optical-sizing:auto; }
+.brand-logo-wrap { display:flex; align-items:center; width:146px; min-width:0; max-width:146px; overflow:visible; }
+.brand-logo { display:block; width:146px; height:auto; max-width:none; flex:none; }
+.home-hero { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(circle at 84% 28%,color-mix(in oklab,#2563eb 24%,transparent),transparent 31%),radial-gradient(circle at 72% 78%,color-mix(in oklab,#10b981 16%,transparent),transparent 28%),radial-gradient(circle at 48% 12%,color-mix(in oklab,#60a5fa 12%,transparent),transparent 35%),linear-gradient(120deg,var(--bg) 0%,var(--bg) 46%,color-mix(in oklab,var(--bg) 82%,#dbeafe) 100%); }
+.dark .home-hero { background:radial-gradient(circle at 84% 28%,color-mix(in oklab,#2563eb 25%,transparent),transparent 31%),radial-gradient(circle at 72% 78%,color-mix(in oklab,#10b981 17%,transparent),transparent 28%),radial-gradient(circle at 48% 12%,color-mix(in oklab,#60a5fa 12%,transparent),transparent 35%),linear-gradient(120deg,var(--bg) 0%,var(--bg) 46%,#0d1b2c 100%); }
+.home-hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.75; background:radial-gradient(circle at 78% 34%,transparent 0 7%,color-mix(in oklab,#2563eb 15%,transparent) 7.1% 7.25%,transparent 7.35% 15%,color-mix(in oklab,#2563eb 10%,transparent) 15.1% 15.2%,transparent 15.3%),radial-gradient(circle at 86% 62%,transparent 0 9%,color-mix(in oklab,#10b981 13%,transparent) 9.1% 9.2%,transparent 9.3% 20%,color-mix(in oklab,#10b981 9%,transparent) 20.1% 20.2%,transparent 20.3%); }
+.home-hero::after { content:""; position:absolute; width:34rem; height:34rem; right:-12rem; top:-10rem; z-index:-1; pointer-events:none; border-radius:50%; background:conic-gradient(from 220deg,transparent,color-mix(in oklab,#2563eb 14%,transparent),transparent 28%,color-mix(in oklab,#10b981 11%,transparent),transparent 60%); filter:blur(18px); }
+.hero-visual { background:color-mix(in oklab,var(--elevated) 78%,transparent); border:1px solid color-mix(in oklab,#2563eb 20%,var(--border)); box-shadow:0 24px 80px color-mix(in oklab,#2563eb 12%,transparent); backdrop-filter:blur(14px); }
+@media (min-width:640px) { .brand-logo-wrap,.brand-logo { width:160px; min-width:160px; } }
+@media (max-width:639px) { .brand-logo-wrap,.brand-logo { width:132px; min-width:132px; } .home-hero::before{opacity:.38;} .home-hero::after{width:24rem;height:24rem;right:-13rem;top:-8rem;} }
+@layer base { button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer;} *{border-color:var(--border);} }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
