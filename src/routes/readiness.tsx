@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, FileCheck2, Loader2, UploadCloud } from "lucide-react";
 import { GuidedFix } from "@/components/guided-fix";
 import { ReadinessCenter } from "@/components/readiness-center";
@@ -15,6 +15,8 @@ import { usePrefs } from "@/lib/peppol/prefs";
 
 export const Route = createFileRoute("/readiness")({ component: ReadinessPage });
 type InputMode = "pdf" | "text";
+
+export const READINESS_HANDOFF_KEY = "peppol-readiness-handoff";
 
 const onboardingCopy = {
   en: { title: "Your path to Peppol-ready", steps: ["Upload an invoice", "Review the extracted fields", "Fix checks and get ready"] },
@@ -48,6 +50,11 @@ function ReadinessPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const data = useMemo(() => extractInvoice(submitted), [submitted]); const validation = useMemo(() => validateInvoice(data), [data]); const summary = useMemo(() => buildReadinessSummary(data, validation), [data, validation]);
   const tx = (key: string) => pageText(lang, key);
+
+  useEffect(() => {
+    if (submitted.trim()) sessionStorage.setItem(READINESS_HANDOFF_KEY, submitted);
+  }, [submitted]);
+
   function runText() { const value = text.trim(); if (!value) return; setError(null); setFileName(null); setSubmitted(value); }
   async function onPdf(file: File) {
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) { setError(tx("readiness_pdf_error")); return; }
