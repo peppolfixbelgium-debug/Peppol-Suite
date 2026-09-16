@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { extractInvoice } from "@/lib/peppol/extract";
 import { buildReadinessSummary } from "@/lib/peppol/readiness";
 import { validateInvoice } from "@/lib/peppol/validate";
@@ -37,5 +38,12 @@ incomplete.paymentReference.value = "";
 const incompleteSummary = buildReadinessSummary(incomplete, validateInvoice(incomplete));
 assert.equal(incompleteSummary.items.find((item) => item.area === "payment")?.complete, false);
 assert.ok(incompleteSummary.score < summary.score);
+
+const center = fs.readFileSync("src/components/readiness-center.tsx", "utf8");
+for (const required of ["Centre de préparation", "Gereedheidscentrum", "summary, lang = \"en\"", "labels.areas[item.area]"]) {
+  assert.ok(center.includes(required), `Missing readiness-center localization requirement: ${required}`);
+}
+const route = fs.readFileSync("src/routes/readiness.tsx", "utf8");
+assert.ok(route.includes("<ReadinessCenter summary={summary} lang={lang} />"), "Readiness route must pass the active locale to ReadinessCenter.");
 
 console.log("READINESS REGRESSION PASS", { score: summary.score, completed: summary.completed, nextAction: summary.nextAction });
