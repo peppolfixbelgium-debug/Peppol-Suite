@@ -41,9 +41,9 @@ assert.match(usageApi, /bulk_used=usage_quota\.bulk_used\+1/, "Bulk job usage mu
 assert.match(bulkSource, /saveBulkConversion\(/, "Bulk conversion must persist successful documents through the bulk history path");
 assert.match(bulkSource, /bulkRemaining/, "Bulk conversion must track the separate bulk document allowance");
 assert.doesNotMatch(bulkSource, /saveConversion\(/, "Bulk conversion must not consume the normal conversion persistence path");
-assert.match(bulkSource, /MAX_ZIP_BYTES=50\*1024\*1024/, "Bulk ZIP size must be bounded");
-assert.match(bulkSource, /MAX_ZIP_ENTRIES=100/, "Bulk ZIP entry count must be bounded");
-assert.match(bulkSource, /MAX_EXTRACTED_BYTES=100\*1024\*1024/, "Bulk extracted size must be bounded");
+assert.match(bulkSource, /MAX_ZIP_BYTES\s*=\s*50\s*\*\s*1024\s*\*\s*1024/, "Bulk ZIP size must be bounded");
+assert.match(bulkSource, /MAX_ZIP_ENTRIES\s*=\s*100/, "Bulk ZIP entry count must be bounded");
+assert.match(bulkSource, /MAX_EXTRACTED_BYTES\s*=\s*100\s*\*\s*1024\s*\*\s*1024/, "Bulk extracted size must be bounded");
 assert.match(bulkSource, /unsafeOriginalName/, "ZIP traversal entries must be inspected explicitly");
 assert.match(bulkSource, /uniqueFilename/, "Duplicate output filenames must not overwrite each other");
 assert.match(pricingSource, /id: \"free\"/, "Free tier must remain present");
