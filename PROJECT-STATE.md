@@ -9,6 +9,7 @@
 - Account 2.0 is implemented: customer command-center header, first-use onboarding CTA, subscription/entitlement card backed by pricing config, monthly reset indicator, security card, quick actions, and prominent conversion/bulk actions.
 - The approved Peppol Suite logo is integrated in the shared shell. Responsive sizing now keeps the full “Peppol Suite” wordmark visible and switches to a compact mobile menu before the desktop navigation can overflow.
 - The landing hero has the approved enterprise blue/green ambient background treatment plus an invoice-to-Peppol visual panel on desktop; the visual panel is hidden on smaller screens so the mobile conversion CTA remains clean and readable.
+- The landing hero visual is now localized for EN/FR/NL: invoice filename, UBL validity label, and European-business assurance strip follow the selected language. Regression coverage was added and merged in PR #53.
 - The Readiness Center is exposed at `/readiness`, the generated TanStack route tree registers it, and global desktop/mobile navigation includes an explicit `Readiness` item.
 - The Readiness Center visual surface was refreshed to match the new enterprise system without changing readiness/conversion logic.
 - The Privacy page was simplified into a concise launch-readable surface with an at-a-glance disclosure, five technical data-handling cards, current user controls, and an explicit professional-review gate without inventing legal terms or retention periods.
