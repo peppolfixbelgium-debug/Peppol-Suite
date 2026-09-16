@@ -17,7 +17,7 @@ for (const phrase of [
   "Compte créé. Vérifiez votre e-mail pour confirmer votre adresse, puis connectez-vous.",
   "Account aangemaakt. Controleer je e-mail om je adres te verifiëren en meld je daarna aan.",
 ]) {
-  assert.match(source, new RegExp(phrase.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")));
+  assert.ok(source.includes(phrase), `Missing localized login copy: ${phrase}`);
 }
 
 assert.match(source, /authCopy\[lang\]\.google/);
