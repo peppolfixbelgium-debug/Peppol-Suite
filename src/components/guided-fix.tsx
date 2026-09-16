@@ -20,7 +20,7 @@ const issueCopy: Record<string, Partial<Record<Lang, string>>> = {
   "PEPPOL-EN16931-R003": { en: "Add a buyer reference or purchase-order reference.", fr: "Ajoutez une référence acheteur ou un bon de commande.", nl: "Voeg een kopersreferentie of bestelbonreferentie toe." },
   "BR-13": { en: "Check the invoice net total.", fr: "Vérifiez le total hors TVA.", nl: "Controleer het factuurtotaal exclusief btw." },
   "BR-14": { en: "Check the VAT total.", fr: "Vérifiez le total de TVA.", nl: "Controleer het btw-totaal." },
-  "BR-15": { en: "Check the amount due.", fr: "Vérifiez le montant dû.", nl: "Vérifiez le montant dû." },
+  "BR-15": { en: "Check the amount due.", fr: "Vérifiez le montant dû.", nl: "Controleer het te betalen bedrag." },
   "BR-16": { en: "Add at least one invoice line.", fr: "Ajoutez au moins une ligne de facture.", nl: "Voeg minstens één factuurregel toe." },
 };
 
