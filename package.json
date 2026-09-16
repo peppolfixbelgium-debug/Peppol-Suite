@@ -17,6 +17,7 @@
     "test:dashboard-i18n": "node scripts/dashboard-i18n-regression.js",
     "test:login-i18n": "node scripts/login-i18n-regression.js",
     "test:reset-password-i18n": "node scripts/reset-password-i18n-regression.js",
+    "test:bulk-i18n": "node scripts/bulk-i18n-regression.js",
     "test:oauth-security": "vite build --ssr scripts/oauth-security-regression.ts --outDir .oauth-regression-dist && node .oauth-regression-dist/oauth-security-regression.js",
     "test:vercel-api-esm": "vite build --ssr scripts/vercel-api-esm-regression.ts --outDir .vercel-api-esm-dist && node .vercel-api-esm-dist/vercel-api-esm-regression.js",
     "test:vercel-usage-adapter": "vite build --ssr scripts/vercel-usage-request-regression.ts --outDir .vercel-usage-adapter-dist && node .vercel-usage-adapter-dist/vercel-usage-request-regression.js",
