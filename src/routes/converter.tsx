@@ -252,15 +252,17 @@ function ConverterPage() {
         </section>
 
         <section className={cn("flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-sm font-medium">{t(lang, "xml_preview")}</h2>
-              <p className="mt-1 text-xs text-muted">Usage is counted when a successful conversion is explicitly prepared.</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : null}{converting ? "Converting…" : "Convert & prepare XML"}</Button>
-              <Button type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()}><Copy className="size-4" />{t(lang, "copy_xml")}</Button>
-              <Button type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>
+          <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-border bg-elevated/95 px-4 pb-3 pt-4 backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-sm font-medium">{t(lang, "xml_preview")}</h2>
+                <p className="mt-1 text-xs text-muted">Usage is counted when a successful conversion is explicitly prepared.</p>
+              </div>
+              <div data-mobile-xml-actions className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+                <Button className="w-full sm:w-auto" type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : null}{converting ? "Converting…" : "Convert & prepare XML"}</Button>
+                <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()}><Copy className="size-4" />{t(lang, "copy_xml")}</Button>
+                <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>
+              </div>
             </div>
           </div>
           <pre className={cn("mt-3 max-h-[70vh] flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? "Generated UBL XML" : "XML preview locked until conversion"}>{conversionReady ? xml : "XML will be available after you review the extracted fields and explicitly convert the invoice."}</pre>
