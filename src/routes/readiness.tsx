@@ -16,6 +16,31 @@ import { usePrefs } from "@/lib/peppol/prefs";
 export const Route = createFileRoute("/readiness")({ component: ReadinessPage });
 type InputMode = "pdf" | "text";
 
+const onboardingCopy = {
+  en: { title: "Your path to Peppol-ready", steps: ["Upload an invoice", "Review the extracted fields", "Fix checks and get ready"] },
+  fr: { title: "Votre parcours vers Peppol", steps: ["Importez une facture", "Vérifiez les champs extraits", "Corrigez les contrôles et préparez-la"] },
+  nl: { title: "Uw weg naar Peppol-klaar", steps: ["Upload een factuur", "Controleer de geëxtraheerde velden", "Los controles op en maak klaar"] },
+} as const;
+
+function OnboardingSteps({ lang, submitted, ready }: { lang: "en" | "fr" | "nl"; submitted: boolean; ready: boolean }) {
+  const copy = onboardingCopy[lang];
+  const active = ready ? 3 : submitted ? 2 : 1;
+  return (
+    <section aria-label={copy.title} className="mb-6 rounded-2xl border border-border bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-semibold">{copy.title}</p><p className="text-xs text-muted">{active}/3</p>
+      </div>
+      <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+        {copy.steps.map((step, index) => {
+          const number = index + 1;
+          const done = number < active || (number === 1 && submitted) || (number === 2 && ready);
+          return <li key={step} className="flex items-start gap-2 text-sm"><span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${done ? "bg-accent text-accent-fg" : number === active ? "border border-accent text-accent" : "border border-border text-muted"}`}>{done ? <CheckCircle2 className="size-4" /> : number}</span><span className={number === active ? "font-medium text-fg" : "text-muted"}>{step}</span></li>;
+        })}
+      </ol>
+    </section>
+  );
+}
+
 function ReadinessPage() {
   const lang = usePrefs((s) => s.lang);
   const [mode, setMode] = useState<InputMode>("pdf"); const [text, setText] = useState(""); const [submitted, setSubmitted] = useState("");
@@ -36,10 +61,10 @@ function ReadinessPage() {
 
   return <main className="readiness-page min-w-0">
     <section className="border-b border-border bg-surface"><div className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:pb-16 sm:pt-14">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted"><a href="/" className="hover:text-fg">{lang === "fr" ? "Accueil" : lang === "nl" ? "Home" : "Home"}</a><span>›</span><span className="text-fg">{tx("readiness_title")}</span></div>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted"><a href="/" className="hover:text-fg">{lang === "fr" ? "Accueil" : "Home"}</a><span>›</span><span className="text-fg">{tx("readiness_title")}</span></div>
       <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Peppol Suite · {tx("readiness_kicker")}</p><h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">{tx("readiness_title")}</h1><p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">{tx("readiness_sub")}</p></div><Button asChild variant="outline"><a href="/converter">{tx("readiness_convert")} <ArrowRight className="size-4" /></a></Button></div>
     </div></section>
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:py-10"><div className="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:py-10"><OnboardingSteps lang={lang} submitted={Boolean(submitted)} ready={Boolean(submitted) && validation.ok} /><div className="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
       <div className="rounded-3xl border border-border bg-elevated p-5 shadow-soft sm:p-7"><div className="flex items-start gap-3"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><UploadCloud className="size-5" /></div><div><h2 className="font-display text-2xl">{tx("readiness_check")}</h2><p className="mt-1 text-sm text-muted">{tx("readiness_input_sub")}</p></div></div>
         <div className="mt-6 grid grid-cols-2 rounded-lg border border-border bg-surface p-1 text-sm"><button type="button" onClick={() => setMode("pdf")} className={`rounded-md px-3 py-2 text-center font-medium ${mode === "pdf" ? "bg-elevated text-accent" : "text-muted"}`}>{tx("readiness_pdf")}</button><button type="button" onClick={() => setMode("text")} className={`rounded-md px-3 py-2 text-center font-medium ${mode === "text" ? "bg-elevated text-accent" : "text-muted"}`}>{tx("readiness_text")}</button></div>
         {mode === "pdf" ? <><label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const file = e.dataTransfer.files[0]; if (file) void onPdf(file); }} className="mt-4 grid min-h-56 cursor-pointer place-items-center rounded-2xl border border-dashed border-border bg-surface p-6 text-center"><input ref={inputRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (file) void onPdf(file); e.currentTarget.value = ""; }} />{progress ? <Loader2 className="size-7 animate-spin text-accent" /> : <UploadCloud className="size-7 text-accent" />}<div><p className="mt-2 text-sm font-medium">{progress ? tx("readiness_extracting") : tx("readiness_drop_pdf")}</p><p className="mt-1 text-xs text-muted">{fileName ?? tx("readiness_pdf_hint")}</p></div></label><div className="mt-4 flex flex-wrap gap-3"><Button type="button" onClick={() => inputRef.current?.click()} disabled={Boolean(progress)}>{tx("readiness_choose_pdf")}</Button><Button type="button" variant="outline" onClick={loadSample} disabled={Boolean(progress)}>{tx("readiness_demo")}</Button></div></> : <><Textarea className="mt-4 min-h-56 rounded-2xl border-dashed bg-surface p-4" value={text} onChange={(event) => setText(event.target.value)} placeholder={tx("readiness_text_placeholder")} aria-label={tx("readiness_text")} /><div className="mt-4 flex flex-col gap-3 sm:flex-row"><Button type="button" onClick={runText} disabled={!text.trim()}>{tx("readiness_run")} <ArrowRight className="size-4" /></Button><Button type="button" variant="outline" onClick={loadSample}>{tx("readiness_demo")}</Button></div></>}
