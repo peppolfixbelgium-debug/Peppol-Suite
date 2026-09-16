@@ -13,6 +13,7 @@
     "test:readiness": "vite build --ssr scripts/readiness-regression.ts --outDir .readiness-dist && node .readiness-dist/readiness-regression.js",
     "test:readiness-nav": "node scripts/readiness-nav-regression.js",
     "test:guided-fix": "node scripts/guided-fix-regression.js",
+    "test:mobile-auth-nav": "node scripts/mobile-auth-nav-regression.js",
     "test:privacy": "node scripts/privacy-regression.js",
     "test:home-visual-i18n": "node scripts/home-visual-i18n-regression.js",
     "test:dashboard-i18n": "node scripts/dashboard-i18n-regression.js",
