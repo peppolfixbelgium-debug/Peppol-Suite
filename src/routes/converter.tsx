@@ -18,6 +18,7 @@ import { useAuth } from "@/lib/auth/local";
 import { cn, downloadBlob } from "@/lib/utils";
 
 type Search = { sample?: boolean };
+const READINESS_HANDOFF_KEY = "peppol-readiness-handoff";
 export const Route = createFileRoute("/converter")({
   validateSearch: (s: Record<string, unknown>): Search => {
     const raw = s.sample;
@@ -64,6 +65,24 @@ function ConverterPage() {
     if (user) void fetchQuota().then(setQuota).catch(() => undefined);
     else setQuota(getAnonymousQuota());
   }, [user]);
+
+  useEffect(() => {
+    if (sample) return;
+    const handoffText = sessionStorage.getItem(READINESS_HANDOFF_KEY);
+    if (!handoffText?.trim()) return;
+    sessionStorage.removeItem(READINESS_HANDOFF_KEY);
+    setData(extractInvoice(handoffText));
+    setFileName("readiness-invoice.pdf");
+    setError(null);
+    setConversionReady(false);
+    setChecked(true);
+    setTab("fields");
+    window.setTimeout(() => {
+      const target = window.location.hash.slice(1);
+      if (target) document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById(target)?.focus({ preventScroll: true });
+    }, 0);
+  }, [sample]);
 
   const xml = useMemo(() => buildUblXml(data), [data]);
   const result = useMemo(() => validateInvoice(data), [data]);
