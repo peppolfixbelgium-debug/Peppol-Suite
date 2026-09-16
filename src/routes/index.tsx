@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, FileCheck2, Lock, ShieldOff } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileCheck2, FileText, Lock, ShieldOff } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/peppol/pricing";
@@ -20,12 +20,26 @@ function Home() {
   } as const;
   return (
     <main>
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:pt-20">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{t(lang, "hero_kicker")}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">{t(lang, "hero_title")}</h1>
-        <p className="mt-6 max-w-2xl text-base text-muted sm:text-lg">{t(lang, "hero_sub")}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/converter">{t(lang, "hero_cta")}<ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/converter" search={{ sample: true }}>{t(lang, "hero_sample")}</Link></Button><Button asChild variant="ghost" size="lg"><Link to="/validate">{t(lang, "hero_validate")}</Link></Button></div>
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5" />{t(lang, "privacy_chip")}</p>
+      <section className="home-hero border-b border-border">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+          <div className="min-w-0">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{t(lang, "hero_kicker")}</p>
+            <h1 className="mt-4 max-w-3xl break-words font-display text-4xl leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">{t(lang, "hero_title")}</h1>
+            <p className="mt-6 max-w-2xl text-base text-muted sm:text-lg">{t(lang, "hero_sub")}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button asChild size="lg"><Link to="/converter">{t(lang, "hero_cta")}<ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/converter" search={{ sample: true }}>{t(lang, "hero_sample")}</Link></Button><Button asChild variant="ghost" size="lg"><Link to="/validate">{t(lang, "hero_validate")}</Link></Button></div>
+            <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
+          </div>
+          <div className="hero-visual relative hidden min-h-[360px] overflow-hidden rounded-[28px] p-7 lg:block">
+            <div className="absolute -right-20 -top-20 size-72 rounded-full bg-blue-500/10 blur-3xl" />
+            <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="relative flex h-full min-h-[306px] items-center justify-center gap-4">
+              <div className="w-40 rounded-2xl border border-border bg-elevated/90 p-4 shadow-soft backdrop-blur"><div className="flex items-center gap-2"><FileText className="size-5 text-accent" /><span className="text-xs font-semibold">Invoice.pdf</span></div><div className="mt-5 space-y-2"><div className="h-2 w-24 rounded bg-border"/><div className="h-2 w-28 rounded bg-border"/><div className="h-2 w-20 rounded bg-border"/><div className="mt-4 h-2 w-full rounded bg-border"/><div className="h-2 w-5/6 rounded bg-border"/></div></div>
+              <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent-soft shadow-soft"><ArrowRight className="size-6 text-accent" /></div>
+              <div className="w-44 rounded-2xl border border-border bg-elevated/95 p-4 shadow-soft backdrop-blur"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><FileCheck2 className="size-5 text-blue-600"/><span className="text-xs font-semibold">Peppol BIS 3.0</span></div><CheckCircle2 className="size-5 text-emerald-500"/></div><div className="mt-4 rounded-lg bg-slate-950 p-3 font-mono text-[9px] leading-4 text-slate-200">&lt;Invoice&gt;<br/>&nbsp;&nbsp;&lt;cbc:ID&gt;...&lt;/cbc:ID&gt;<br/>&nbsp;&nbsp;&lt;cbc:IssueDate&gt;...&lt;/cbc:IssueDate&gt;<br/>&nbsp;&nbsp;...<br/>&lt;/Invoice&gt;</div><p className="mt-3 text-xs font-medium text-accent">Valid UBL 2.1</p></div>
+            </div>
+            <div className="absolute bottom-5 left-5 rounded-xl border border-border bg-elevated/85 px-4 py-3 text-xs shadow-soft backdrop-blur"><span className="font-medium">Built for European businesses</span><span className="ml-2 text-muted">Compliant · Connected · Confident</span></div>
+          </div>
+        </div>
       </section>
       <section className="border-y border-border bg-surface"><div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-2"><div><h2 className="font-display text-3xl tracking-tight">{t(lang, "honest_title")}</h2><p className="mt-4 text-muted">{t(lang, "honest_is")}</p><p className="mt-4 flex items-start gap-2 text-muted"><ShieldOff className="mt-1 size-4 shrink-0 text-accent" />{t(lang, "honest_isnot")}</p></div><div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{[{ t: "how_1_t", d: "how_1" },{ t: "how_2_t", d: "how_2" },{ t: "how_3_t", d: "how_3" }].map((item, i) => <div key={item.t} className="rounded-xl border border-border bg-elevated p-4"><p className="text-xs text-subtle">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-1 font-medium">{t(lang, item.t as "how_1_t")}</h3><p className="mt-1 text-sm text-muted">{t(lang, item.d as "how_1")}</p></div>)}</div></div></section>
       <section className="mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "mandate_title")}</h2><p className="mt-4 max-w-3xl text-muted">{t(lang, "mandate_body")}</p></section>
