@@ -12,6 +12,7 @@
 - Privacy UX and copy are localized for EN/FR/NL, with `npm run test:privacy` guarding required technical disclosures and professional-review wording.
 - Readiness Center provides a deterministic 0–100 readiness score across identity, parties, payment, amounts, invoice lines, and validation, with localized EN/FR/NL presentation.
 - Guided Fix is actionable: supported blocking validation codes link directly to the relevant converter field or invoice-line section, with EN/FR/NL action copy.
+- Learn → Do → Verify onboarding is in `main`; PR #72 carries the contextual-help increment explaining upload → review → fix → convert with EN/FR/NL copy and regression coverage.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
 - QA issue #36 (authentication evidence gap) is closed as completed. QA issue #34 remains open only for Founder-authenticated Account/Profile usage-counter verification.
 - `LAUNCH-GATE-PACKET.md` now records the exact remaining Founder, legal/GDPR, company/ownership, payments, and Growth gates and the evidence/approval required for each.
@@ -22,6 +23,7 @@
 - Production smoke checks returned HTTP 200 for `/`, `/readiness`, `/login`, and `/privacy`.
 - Vercel runtime error check for the last 24 hours reported no runtime errors.
 - The earlier Vercel free-plan deployment-rate-limit event is no longer the current production application blocker; a source-matched production deployment is READY.
+- PR #72 was recreated from fresh `main` because stale PR #71 conflicted with newer state/documentation commits; CI for PR #72 head `82deee35523913ae0dd678d56100685863fbf1ea` is not yet visible, so GREEN is not claimed.
 - The latest documentation-only commits may trigger a fresh CI/deployment cycle; those results must be observed independently and must not be confused with application commit #371 evidence.
 
 ## Launch posture
