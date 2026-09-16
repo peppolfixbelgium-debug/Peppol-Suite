@@ -1,7 +1,7 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- Current `main` tip is `7866f0347071cd964e601296aa8bc45a2e955247` after the P1 privacy readability refinement.
+- Current `main` tip is `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8` after the P1 privacy readability refinement and synchronized project-state checkpoint.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -16,7 +16,7 @@
 ## Current verification
 - PR #85 head `7e330988e7c91fc8375bc06e484c2badc80e350a` passed GitHub CI run #417 (`35155445381`) across the PR validation chain before merge.
 - PR #85 was squash-merged to `main` as commit `7866f0347071cd964e601296aa8bc45a2e955247`.
-- A separate main-branch CI result for the merge commit is not yet claimed.
+- **Main-branch CI run #419 (`35160393327`) passed successfully on the exact merge-state checkpoint commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.**
 - The latest source-matched production deployment currently recorded is `dpl_78VzFQgqxdNJEneUTqaBaN54Gr7i`, state READY, for main commit `50086c113b17d3a95b20db82fe5b0b65892e834d`.
 - Production has not yet been source-matched to the privacy refinement merge. Do not call the privacy refinement production-verified until Vercel reports a READY production deployment whose GitHub commit SHA matches the released main commit.
 - Vercel runtime error checks report no runtime errors in the selected 24-hour window.
