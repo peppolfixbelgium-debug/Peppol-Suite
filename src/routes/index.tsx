@@ -18,6 +18,12 @@ function Home() {
     fr: { monthly: "Mensuel", annual: "Annuel", save: "Économisez 16,7 %", saveYear: "Économisez", effective: "effectif / mois", year: "an", month: "mois", billingPeriod: "Période de facturation" },
     nl: { monthly: "Maandelijks", annual: "Jaarlijks", save: "Bespaar 16,7%", saveYear: "Bespaar", effective: "effectief / maand", year: "jaar", month: "maand", billingPeriod: "Facturatieperiode" },
   } as const;
+  const visualCopy = {
+    en: { invoice: "Invoice.pdf", standard: "Peppol BIS 3.0", valid: "Valid UBL 2.1", builtFor: "Built for European businesses", assurance: "Compliant · Connected · Confident" },
+    fr: { invoice: "Facture.pdf", standard: "Peppol BIS 3.0", valid: "UBL 2.1 valide", builtFor: "Conçu pour les entreprises européennes", assurance: "Conforme · Connecté · En confiance" },
+    nl: { invoice: "Factuur.pdf", standard: "Peppol BIS 3.0", valid: "Geldige UBL 2.1", builtFor: "Gebouwd voor Europese bedrijven", assurance: "Conform · Verbonden · Vertrouwd" },
+  } as const;
+  const visual = visualCopy[lang];
   return (
     <main>
       <section className="home-hero border-b border-border">
@@ -33,11 +39,11 @@ function Home() {
             <div className="absolute -right-20 -top-20 size-72 rounded-full bg-blue-500/10 blur-3xl" />
             <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="relative flex h-full min-h-[306px] items-center justify-center gap-4">
-              <div className="w-40 rounded-2xl border border-border bg-elevated/90 p-4 shadow-soft backdrop-blur"><div className="flex items-center gap-2"><FileText className="size-5 text-accent" /><span className="text-xs font-semibold">Invoice.pdf</span></div><div className="mt-5 space-y-2"><div className="h-2 w-24 rounded bg-border"/><div className="h-2 w-28 rounded bg-border"/><div className="h-2 w-20 rounded bg-border"/><div className="mt-4 h-2 w-full rounded bg-border"/><div className="h-2 w-5/6 rounded bg-border"/></div></div>
+              <div className="w-40 rounded-2xl border border-border bg-elevated/90 p-4 shadow-soft backdrop-blur"><div className="flex items-center gap-2"><FileText className="size-5 text-accent" /><span className="text-xs font-semibold">{visual.invoice}</span></div><div className="mt-5 space-y-2"><div className="h-2 w-24 rounded bg-border"/><div className="h-2 w-28 rounded bg-border"/><div className="h-2 w-20 rounded bg-border"/><div className="mt-4 h-2 w-full rounded bg-border"/><div className="h-2 w-5/6 rounded bg-border"/></div></div>
               <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent-soft shadow-soft"><ArrowRight className="size-6 text-accent" /></div>
-              <div className="w-44 rounded-2xl border border-border bg-elevated/95 p-4 shadow-soft backdrop-blur"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><FileCheck2 className="size-5 text-blue-600"/><span className="text-xs font-semibold">Peppol BIS 3.0</span></div><CheckCircle2 className="size-5 text-emerald-500"/></div><div className="mt-4 rounded-lg bg-slate-950 p-3 font-mono text-[9px] leading-4 text-slate-200">&lt;Invoice&gt;<br/>&nbsp;&nbsp;&lt;cbc:ID&gt;...&lt;/cbc:ID&gt;<br/>&nbsp;&nbsp;&lt;cbc:IssueDate&gt;...&lt;/cbc:IssueDate&gt;<br/>&nbsp;&nbsp;...<br/>&lt;/Invoice&gt;</div><p className="mt-3 text-xs font-medium text-accent">Valid UBL 2.1</p></div>
+              <div className="w-44 rounded-2xl border border-border bg-elevated/95 p-4 shadow-soft backdrop-blur"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><FileCheck2 className="size-5 text-blue-600"/><span className="text-xs font-semibold">{visual.standard}</span></div><CheckCircle2 className="size-5 text-emerald-500"/></div><div className="mt-4 rounded-lg bg-slate-950 p-3 font-mono text-[9px] leading-4 text-slate-200">&lt;Invoice&gt;<br/>&nbsp;&nbsp;&lt;cbc:ID&gt;...&lt;/cbc:ID&gt;<br/>&nbsp;&nbsp;&lt;cbc:IssueDate&gt;...&lt;/cbc:IssueDate&gt;<br/>&nbsp;&nbsp;...<br/>&lt;/Invoice&gt;</div><p className="mt-3 text-xs font-medium text-accent">{visual.valid}</p></div>
             </div>
-            <div className="absolute bottom-5 left-5 rounded-xl border border-border bg-elevated/85 px-4 py-3 text-xs shadow-soft backdrop-blur"><span className="font-medium">Built for European businesses</span><span className="ml-2 text-muted">Compliant · Connected · Confident</span></div>
+            <div className="absolute bottom-5 left-5 rounded-xl border border-border bg-elevated/85 px-4 py-3 text-xs shadow-soft backdrop-blur"><span className="font-medium">{visual.builtFor}</span><span className="ml-2 text-muted">{visual.assurance}</span></div>
           </div>
         </div>
       </section>
