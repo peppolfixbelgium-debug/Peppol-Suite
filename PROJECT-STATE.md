@@ -12,19 +12,18 @@
 - The Readiness Center is exposed at `/readiness`, the generated TanStack route tree registers it, and global desktop/mobile navigation includes an explicit `Readiness` item.
 - The Readiness Center visual surface was refreshed to match the new enterprise system without changing readiness/conversion logic.
 - The Privacy page was simplified into a concise launch-readable surface with an at-a-glance disclosure, five technical data-handling cards, current user controls, and an explicit professional-review gate without inventing legal terms or retention periods.
-- Privacy copy is now localized for the existing EN/FR/NL language preference, keeping the technical disclosures and professional-review caveat aligned across languages.
-- CI run #283 (`35040436154`) completed successfully on application commit `9ae713d77d494bc6a41cd03155b3f6e9781dca01`; every configured validation step passed: typecheck, lint, build, core regression, readiness/readiness-nav, OAuth/auth, Vercel adapters, bulk-history, freemium, quota, and Stripe test-mode.
-- Production deployment `dpl_DSdhEtuqkKtPDTnZjtncxNHqiLTK` is READY and matched application commit `9ae713d77d494bc6a41cd03155b3f6e9781dca01`; aliases include `peppol-suite.vercel.app`.
-- Live production verification after that deployment returned HTTP 200 for `/`, `/readiness`, `/validate`, `/bulk`, and `/login`. The production HTML uses the approved `#0B2545` theme color and the deployed `/logo.svg` contains the approved Peppol Suite connected-document mark and wordmark.
-- Vercel production runtime-error aggregation reported no runtime errors in the 30-minute post-deployment check.
-- The Vercel build completed successfully; it emitted only a non-failing Vite chunk-size warning for the existing large application/PDF bundles.
-- Main contains the privacy UX implementation commit `754a8801b74639986aa1a0ce71c665d28d20667e` followed by privacy localization commits `3c6c0c23b5c140a29a9fda557ef62f8b13bb5731` and `c3e538bbc05166464f8391ccccb758057c33ddd6`; these application changes require their own CI and production-source matching before they can be called production-live.
+- Privacy copy is localized for the existing EN/FR/NL language preference, keeping the technical disclosures and professional-review caveat aligned across languages.
+- Added `scripts/privacy-regression.js` and wired `npm run test:privacy` into CI to guard EN/FR/NL presence, required technical disclosures, legal-review wording, and localized route wiring.
+- Latest execution head is `eb9f017064e52ddb718478c52db567e5d81e230f2`; GitHub currently exposes no Actions run for that exact commit yet, so CI GREEN is not claimed. Vercel reports a success status for the immediately preceding application head `73cb35018cefbef893fa9825694b96e49927f19a`.
+- Production deployment `dpl_DSdhEtuqkKtPDTnZjtncxNHqiLTK` remains the independently verified READY deployment for application commit `9ae713d77d494bc6a41cd03155b3f6e9781dca01`; newer privacy/localization/test changes are not called production-live until source-matched deployment is independently verified.
+- The previously verified production bundle returned HTTP 200 for `/`, `/readiness`, `/validate`, `/bulk`, and `/login`, used the approved `#0B2545` theme color, and contained the approved `/logo.svg` connected-document mark and wordmark.
+- Vercel production runtime-error aggregation previously reported no runtime errors in the 30-minute post-deployment check.
 - Pricing baseline remains unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount; no live billing activation.
 - Authenticated conversion-history deletion remains implemented with same-origin protection, strict user ownership, audit event emission, confirmation-gated dashboard control, and matching Privacy disclosure.
 
 ## Current launch posture
 - Product/Engineering has completed the approved responsive brand/hero/readiness visual refresh in source and verified the application bundle in production.
-- The privacy UX and localization improvements are committed on main but have not yet been independently verified through a matching CI run and production deployment.
+- The privacy UX, localization, and privacy regression gate are committed on main but require their own matching CI run and production-source verification before being called production-live.
 - Founder browser screenshots remain the required evidence for the final Account 2.0 UX/flow check; those screenshots already prove successful PASS/READY conversion, bulk, and retry/duplicate history behavior.
 - Legal/GDPR remains an external professional-review gate; technical copy has been hardened to avoid unsupported claims.
 - Company/ownership remains a professional confirmation gate; the working direction must not be treated as incorporated/legal fact.
