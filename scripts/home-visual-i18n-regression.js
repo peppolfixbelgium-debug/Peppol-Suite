@@ -15,4 +15,10 @@ assert.match(source, /builtFor: "Conçu pour les entreprises européennes"/);
 assert.match(source, /builtFor: "Gebouwd voor Europese bedrijven"/);
 assert.match(source, /const visual = visualCopy\[lang\]/);
 
+assert.match(source, /popular: "Popular"/);
+assert.match(source, /popular: "Populaire"/);
+assert.match(source, /popular: "Populair"/);
+assert.match(source, /\{copy\[lang\]\.popular\}/);
+assert.doesNotMatch(source, />Popular<\/span>/);
+
 console.log("HOME VISUAL I18N PASS");
