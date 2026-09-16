@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import type { ValidationResult } from "@/lib/peppol/types";
 import type { Lang } from "@/lib/peppol/i18n";
 
-const copy: Record<Lang, { title: string; sub: string; ready: string; more: (count: number) => string; open: string }> = {
-  en: { title: "Guided fixes", sub: "Fix these blocking items in the converter, then validate again.", ready: "All blocking checks pass. Review the fields, then continue to conversion.", more: (count) => `+${count} more blocking issue(s)`, open: "Open converter & fix" },
-  fr: { title: "Corrections guidées", sub: "Corrigez ces éléments bloquants dans le convertisseur, puis validez à nouveau.", ready: "Tous les contrôles bloquants sont réussis. Vérifiez les champs, puis passez à la conversion.", more: (count) => `+${count} autre(s) anomalie(s) bloquante(s)`, open: "Ouvrir le convertisseur et corriger" },
-  nl: { title: "Begeleide correcties", sub: "Corrigeer deze blokkerende punten in de omzetter en valideer daarna opnieuw.", ready: "Alle blokkerende controles zijn geslaagd. Controleer de velden en ga daarna verder met converteren.", more: (count) => `+${count} meer blokkerende problemen`, open: "Omzetter openen en corrigeren" },
+const copy: Record<Lang, { title: string; sub: string; ready: string; more: (count: number) => string; open: string; fix: string }> = {
+  en: { title: "Guided fixes", sub: "Fix these blocking items in the converter, then validate again.", ready: "All blocking checks pass. Review the fields, then continue to conversion.", more: (count) => `+${count} more blocking issue(s)`, open: "Open converter & fix", fix: "Fix this" },
+  fr: { title: "Corrections guidées", sub: "Corrigez ces éléments bloquants dans le convertisseur, puis validez à nouveau.", ready: "Tous les contrôles bloquants sont réussis. Vérifiez les champs, puis passez à la conversion.", more: (count) => `+${count} autre(s) anomalie(s) bloquante(s)`, open: "Ouvrir le convertisseur et corriger", fix: "Corriger" },
+  nl: { title: "Begeleide correcties", sub: "Corrigeer deze blokkerende punten in de omzetter en valideer daarna opnieuw.", ready: "Alle blokkerende controles zijn geslaagd. Controleer de velden en ga daarna verder met converteren.", more: (count) => `+${count} meer blokkerende problemen`, open: "Omzetter openen en corrigeren", fix: "Dit corrigeren" },
 };
 
 const issueCopy: Record<string, Partial<Record<Lang, string>>> = {
@@ -22,6 +22,21 @@ const issueCopy: Record<string, Partial<Record<Lang, string>>> = {
   "BR-14": { en: "Check the VAT total.", fr: "Vérifiez le total de TVA.", nl: "Controleer het btw-totaal." },
   "BR-15": { en: "Check the amount due.", fr: "Vérifiez le montant dû.", nl: "Controleer het te betalen bedrag." },
   "BR-16": { en: "Add at least one invoice line.", fr: "Ajoutez au moins une ligne de facture.", nl: "Voeg minstens één factuurregel toe." },
+};
+
+const targetFor: Record<string, string> = {
+  "BR-02": "invoice-field-invoiceNumber",
+  "BR-06": "invoice-field-supplierName",
+  "BR-07": "invoice-field-customerName",
+  "BR-08": "invoice-field-supplierStreet",
+  "BR-10": "invoice-field-customerStreet",
+  "BR-CO-09": "invoice-field-supplierVat",
+  "BR-CO-26": "invoice-field-customerVat",
+  "PEPPOL-EN16931-R003": "invoice-field-buyerReference",
+  "BR-13": "invoice-field-netAmount",
+  "BR-14": "invoice-field-vatAmount",
+  "BR-15": "invoice-field-payableAmount",
+  "BR-16": "invoice-lines",
 };
 
 function actionFor(code: string, lang: Lang, fallback: string): string {
@@ -42,12 +57,20 @@ export function GuidedFix({ result, lang }: { result: ValidationResult; lang: La
       </div>
       {!result.ok ? (
         <div className="mt-4 grid gap-2">
-          {blocking.slice(0, 5).map((issue) => (
-            <div key={issue.code + issue.message} className="rounded-xl border border-border bg-surface p-3">
-              <p className="text-sm font-medium">{issue.code}: {issue.message}</p>
-              <p className="mt-1 text-xs text-muted">{actionFor(issue.code, lang, issue.hint)}</p>
-            </div>
-          ))}
+          {blocking.slice(0, 5).map((issue) => {
+            const target = targetFor[issue.code];
+            return (
+              <div key={issue.code + issue.message} className="rounded-xl border border-border bg-surface p-3">
+                <p className="text-sm font-medium">{issue.code}: {issue.message}</p>
+                <p className="mt-1 text-xs text-muted">{actionFor(issue.code, lang, issue.hint)}</p>
+                {target ? (
+                  <Button asChild variant="outline" size="sm" className="mt-3">
+                    <a href={`/converter#${target}`}>{labels.fix} <ArrowRight className="size-4" /></a>
+                  </Button>
+                ) : null}
+              </div>
+            );
+          })}
           {blocking.length > 5 ? <p className="text-xs text-muted">{labels.more(blocking.length - 5)}</p> : null}
           <Button asChild className="mt-2 w-full sm:w-auto"><a href="/converter">{labels.open} <ArrowRight className="size-4" /></a></Button>
         </div>
