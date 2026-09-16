@@ -21,15 +21,15 @@ function Home() {
   return (
     <main>
       <section className="home-hero border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-20 xl:grid-cols-[1.05fr_.95fr] xl:gap-14">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{t(lang, "hero_kicker")}</p>
-            <h1 className="mt-4 max-w-3xl break-words font-display text-4xl leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">{t(lang, "hero_title")}</h1>
+            <h1 className="mt-4 max-w-3xl break-words font-display text-4xl leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">{t(lang, "hero_title")}</h1>
             <p className="mt-6 max-w-2xl text-base text-muted sm:text-lg">{t(lang, "hero_sub")}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button asChild size="lg"><Link to="/converter">{t(lang, "hero_cta")}<ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/converter" search={{ sample: true }}>{t(lang, "hero_sample")}</Link></Button><Button asChild variant="ghost" size="lg"><Link to="/validate">{t(lang, "hero_validate")}</Link></Button></div>
             <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
           </div>
-          <div className="hero-visual relative hidden min-h-[360px] overflow-hidden rounded-[28px] p-7 lg:block">
+          <div className="hero-visual relative hidden min-h-[360px] overflow-hidden rounded-[28px] p-7 xl:block">
             <div className="absolute -right-20 -top-20 size-72 rounded-full bg-blue-500/10 blur-3xl" />
             <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="relative flex h-full min-h-[306px] items-center justify-center gap-4">
@@ -41,7 +41,7 @@ function Home() {
           </div>
         </div>
       </section>
-      <section className="border-y border-border bg-surface"><div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-2"><div><h2 className="font-display text-3xl tracking-tight">{t(lang, "honest_title")}</h2><p className="mt-4 text-muted">{t(lang, "honest_is")}</p><p className="mt-4 flex items-start gap-2 text-muted"><ShieldOff className="mt-1 size-4 shrink-0 text-accent" />{t(lang, "honest_isnot")}</p></div><div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{[{ t: "how_1_t", d: "how_1" },{ t: "how_2_t", d: "how_2" },{ t: "how_3_t", d: "how_3" }].map((item, i) => <div key={item.t} className="rounded-xl border border-border bg-elevated p-4"><p className="text-xs text-subtle">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-1 font-medium">{t(lang, item.t as "how_1_t")}</h3><p className="mt-1 text-sm text-muted">{t(lang, item.d as "how_1")}</p></div>)}</div></div></section>
+      <section className="border-y border-border bg-surface"><div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 xl:grid-cols-2"><div><h2 className="font-display text-3xl tracking-tight">{t(lang, "honest_title")}</h2><p className="mt-4 text-muted">{t(lang, "honest_is")}</p><p className="mt-4 flex items-start gap-2 text-muted"><ShieldOff className="mt-1 size-4 shrink-0 text-accent" />{t(lang, "honest_isnot")}</p></div><div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">{[{ t: "how_1_t", d: "how_1" },{ t: "how_2_t", d: "how_2" },{ t: "how_3_t", d: "how_3" }].map((item, i) => <div key={item.t} className="rounded-xl border border-border bg-elevated p-4"><p className="text-xs text-subtle">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-1 font-medium">{t(lang, item.t as "how_1_t")}</h3><p className="mt-1 text-sm text-muted">{t(lang, item.d as "how_1")}</p></div>)}</div></div></section>
       <section className="mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "mandate_title")}</h2><p className="mt-4 max-w-3xl text-muted">{t(lang, "mandate_body")}</p></section>
       <section className="border-t border-border bg-surface"><div className="mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "pricing_title")}</h2><p className="mt-2 text-muted">{t(lang, "pricing_sub")}</p>
         <div className="mx-auto mt-6 flex w-fit rounded-full border border-border bg-elevated p-1" aria-label={copy[lang].billingPeriod}>{(["month", "year"] as const).map((value) => <button key={value} type="button" aria-pressed={interval === value} onClick={() => setInterval(value)} className={cn("rounded-full px-5 py-2 text-sm font-medium transition", interval === value ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground")}>{value === "month" ? copy[lang].monthly : copy[lang].annual}{value === "year" && <span className="ml-2 text-xs">{copy[lang].save}</span>}</button>)}</div>
