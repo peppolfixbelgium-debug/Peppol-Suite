@@ -12,6 +12,7 @@
     "test:regression": "vite build --ssr scripts/regression.ts --outDir .regression-dist && node .regression-dist/regression.js",
     "test:readiness": "vite build --ssr scripts/readiness-regression.ts --outDir .readiness-dist && node .readiness-dist/readiness-regression.js",
     "test:readiness-nav": "node scripts/readiness-nav-regression.js",
+    "test:guided-fix": "node scripts/guided-fix-regression.js",
     "test:privacy": "node scripts/privacy-regression.js",
     "test:home-visual-i18n": "node scripts/home-visual-i18n-regression.js",
     "test:dashboard-i18n": "node scripts/dashboard-i18n-regression.js",
@@ -55,7 +56,6 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.0.0",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "prettier": "^3.4.0",
     "typescript-eslint": "^8.44.0",
     "@types/node": "^22.15.0"
   }
