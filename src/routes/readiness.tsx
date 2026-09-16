@@ -46,6 +46,6 @@ function ReadinessPage() {
         {error ? <p role="alert" className="mt-4 text-sm text-danger">{error}</p> : null}
       </div>
       <aside className="rounded-3xl border border-border bg-elevated p-6 shadow-soft"><p className="text-sm font-semibold">{tx("readiness_we_check")}</p><div className="mt-5 space-y-4">{["readiness_identity","readiness_payment","readiness_amounts","readiness_lines","readiness_rules","readiness_steps"].map((key) => <div key={key} className="flex items-start gap-3 text-sm"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" /><span>{tx(key)}</span></div>)}</div><div className="mt-7 rounded-2xl bg-accent-soft p-4"><div className="flex items-center gap-2 text-sm font-semibold"><FileCheck2 className="size-4" />{tx("readiness_preflight")}</div><p className="mt-1 text-xs text-muted">{tx("readiness_privacy")}</p></div></aside>
-    </div>{submitted ? <div className="mt-8 space-y-4"><ReadinessCenter summary={summary} /><GuidedFix result={validation} lang={lang} /></div> : <section className="mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-muted">{tx("readiness_empty")}</section>}</section>
+    </div>{submitted ? <div className="mt-8 space-y-4"><ReadinessCenter summary={summary} lang={lang} /><GuidedFix result={validation} lang={lang} /></div> : <section className="mt-8 rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-muted">{tx("readiness_empty")}</section>}</section>
   </main>;
 }
