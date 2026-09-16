@@ -13,12 +13,13 @@
 - The generated TanStack route tree now registers `/readiness`, fixing the typecheck failure that previously prevented the readiness route from being a clean CI artifact.
 - CI run #269 (`35038279849`) caught the generated-route-tree mismatch as a typecheck failure. That was fixed in `16d84ec4a3fed9c6921e12eb74988737b73b6338`.
 - CI run #270 (`35038372364`) is GREEN: typecheck, lint, build, regression, readiness, readiness-nav, OAuth/auth, Vercel adapters, bulk-history, freemium, quota, and Stripe test-mode checks all passed.
-- The latest production deployment before the final UI bundle was `dpl_Ayvu3bRiq8B2Pmos9WbLzmvgBdh3` for `0417d6743b2a4ddb34ef6aeb0c744963f1a03f68`, READY. The current `main` head is `16d84ec4a3fed9c6921e12eb74988737b73b6338`; Vercel has not yet independently exposed that head as a READY production deployment, so the final bundle is not yet claimed production-live.
+- CI run #271 (`35038491375`) is GREEN for the current `main` head `fef889c9cb52be2de5bc07360fc9e83e5b9a07f3`.
+- The latest Vercel project metadata reports production deployment `dpl_Ayvu3bRiq8B2Pmos9WbLzmvgBdh3` as READY; this run must independently verify whether that deployment contains the current main head before calling the latest bundle production-live.
 - Pricing baseline remains unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount; no live billing activation.
 - Authenticated conversion-history deletion remains implemented with same-origin protection, strict user ownership, audit event emission, confirmation-gated dashboard control, and matching Privacy disclosure.
 
 ## Current launch posture
-- Product/Engineering has completed the approved responsive brand/hero refresh and Readiness discoverability/route registration; final production verification is pending the Vercel deployment for the current main head.
+- Product/Engineering has completed the approved responsive brand/hero refresh and Readiness discoverability/route registration; production verification is the remaining launch gate for the latest main head.
 - Founder production browser screenshots prove successful PASS/READY conversion, bulk, and retry/duplicate history behavior. Fresh Account 2.0 browser verification remains Founder-side evidence.
 - Legal/GDPR remains an external professional-review gate; technical copy has been hardened to avoid unsupported claims.
 - Company/ownership remains a professional confirmation gate; the working direction must not be treated as incorporated/legal fact.
@@ -51,8 +52,8 @@
 
 ## Verification rules
 - CI/deployment status must be independently observed before being called GREEN/READY.
-- CI run #270 (`35038372364`) is GREEN for the current route-tree-registered head.
-- Production `READY` status has been independently observed for `dpl_Ayvu3bRiq8B2Pmos9WbLzmvgBdh3` at `0417d674...`; the later current-head bundle is awaiting its own Vercel deployment verification.
+- CI run #271 (`35038491375`) is GREEN for the current main head.
+- Production `READY` status is confirmed for the current Vercel project, but exact deployment-to-current-head matching remains the final verification requirement.
 - Founder browser screenshots remain the required evidence for the final Account 2.0 UX/flow check.
 
 ## Operating rule
