@@ -3,6 +3,7 @@
 ## Current execution checkpoint
 - Current `main` includes the P1 mobile auth-mode discoverability increment merged from PR #86 as commit `72fe3a59e13a905a0553e136aed38728949a519f`, with the follow-up evidence checkpoint at `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
+- **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -23,7 +24,9 @@
 - PR #86 was squash-merged to `main` as commit `72fe3a59e13a905a0553e136aed38728949a519f`.
 - PR #88 head `3ced95c233c7fa436b6317c3ce3e9c987c56afae` passed GitHub CI run #432 (`35227530956`) successfully before merge.
 - PR #88 was squash-merged to `main` as commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed`.
-- **Current main deployment evidence:** GitHub combined status for exact commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reports Vercel `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
+- PR #87 head `168131afe0466febe4115b48c13b27ccdb02a36e` passed GitHub CI run #427 (`35212114058`) successfully before merge.
+- **Current main Vercel status:** exact commit `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` is currently `pending`; no production READY/source-match is claimed for this new documentation merge until Vercel reports success/READY for the exact SHA.
+- Previous main deployment evidence for exact application commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reports Vercel `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
 - Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Vercel runtime error aggregation for the selected previous 24-hour window reports no runtime errors.
