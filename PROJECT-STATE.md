@@ -23,6 +23,7 @@
 - PR #86 was squash-merged to `main` as commit `72fe3a59e13a905a0553e136aed38728949a519f`.
 - PR #88 head `3ced95c233c7fa436b6317c3ce3e9c987c56afae` passed GitHub CI run #432 (`35227530956`) successfully before merge.
 - PR #88 was squash-merged to `main` as commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed`.
+- **Current main deployment evidence:** GitHub combined status for exact commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reports Vercel `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
 - Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Vercel runtime error aggregation for the selected previous 24-hour window reports no runtime errors.
