@@ -1,8 +1,8 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current main application/legal checkpoint:** `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` (merged legal/GDPR preparation checklist).
-- **Exact-SHA Vercel verification completed:** GitHub combined status for `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` is `success`, target deployment `A98bvwe7baNAr4hZ3XqQ6Zh98tkk`. This closes the previously pending exact-SHA deployment evidence gap; no broader legal approval is implied.
+- **Current `main` application checkpoint:** `6a1ff231519f969437ca46b37fdc19c9c55de74a` (launch-claim consistency fixes: pricing/API/bulk entitlement copy aligned with implemented behavior).
+- **Exact-SHA Vercel verification completed:** GitHub combined status for `6a1ff231519f969437ca46b37fdc19c9c55de74a` is `success`, target deployment `79Q56bAkq3CEt9DZmnCYQWEkQYr1`.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
@@ -26,11 +26,12 @@
 - PR #88 head `3ced95c233c7fa436b6317c3ce3e9c987c56afae` passed GitHub CI run #432 (`35227530956`) successfully before merge.
 - PR #88 was squash-merged to `main` as commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed`.
 - PR #87 head `168131afe0466febe4115b48c13b27ccdb02a36e` passed GitHub CI run #427 (`35212114058`) successfully before merge.
-- **Current main Vercel status:** exact commit `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` reports `success`, target deployment `A98bvwe7baNAr4hZ3XqQ6Zh98tkk`.
-- Previous main deployment evidence for exact application commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reports Vercel `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
-- Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
+- **Current main Vercel status:** exact commit `6a1ff231519f969437ca46b37fdc19c9c55de74a` reports `success`, target deployment `79Q56bAkq3CEt9DZmnCYQWEkQYr1`.
+- Previous exact-SHA Vercel evidence for `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` reported `success`, target deployment `A98bvwe7baNAr4hZ3XqQ6Zh98tkk`.
+- Previous exact-SHA Vercel evidence for `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reported `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
+- Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` was READY and source-matched to prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
-- Vercel runtime error aggregation for the selected previous 24-hour window reports no runtime errors.
+- Vercel runtime error aggregation for the selected previous 24-hour window reported no runtime errors.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
 ## Launch posture
