@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { Lang } from "@/lib/peppol/prefs";
+import type { Lang } from "@/lib/peppol/i18n";
 
 type Step = { title: string; body: string; label: string };
 
