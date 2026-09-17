@@ -2,6 +2,7 @@
 
 ## Current execution checkpoint
 - Current `main` includes the P1 mobile auth-mode discoverability increment merged from PR #86 as commit `72fe3a59e13a905a0553e136aed38728949a519f`, with the follow-up evidence checkpoint at `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
+- **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -20,7 +21,9 @@
 - Main-branch CI run #419 (`35160393327`) passed successfully on the exact pre-PR86 checkpoint commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.
 - PR #86 head `362c30e441d96a4971dc26c9397ef6904189c112` passed GitHub CI run #422 (`35178303960`) successfully before merge.
 - PR #86 was squash-merged to `main` as commit `72fe3a59e13a905a0553e136aed38728949a519f`.
-- Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
+- PR #88 head `3ced95c233c7fa436b6317c3ce3e9c987c56afae` passed GitHub CI run #432 (`35227530956`) successfully before merge.
+- PR #88 was squash-merged to `main` as commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed`.
+- Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Vercel runtime error aggregation for the selected previous 24-hour window reports no runtime errors.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
@@ -28,7 +31,7 @@
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
 - Live Stripe/payment processing remains OFF; checkout is test-mode guarded.
-- Growth outbound remains OFF pending Founder approval; no paid lead credits are authorized.
+- Growth outbound remains OFF pending Founder approval; no paid prospecting credits are authorized.
 - Legal/GDPR remains an external professional-review gate; technical copy avoids unsupported legal/retention claims.
 - Company/ownership remains a professional confirmation gate and is not treated as incorporated/legal fact.
 
