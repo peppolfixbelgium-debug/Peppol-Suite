@@ -17,9 +17,10 @@
 - PR #85 head `7e330988e7c91fc8375bc06e484c2badc80e350a` passed GitHub CI run #417 (`35155445381`) across the PR validation chain before merge.
 - PR #85 was squash-merged to `main` as commit `7866f0347071cd964e601296aa8bc45a2e955247`.
 - **Main-branch CI run #419 (`35160393327`) passed successfully on the exact merge-state checkpoint commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.**
-- The latest source-matched production deployment currently recorded is `dpl_78VzFQgqxdNJEneUTqaBaN54Gr7i`, state READY, for main commit `50086c113b17d3a95b20db82fe5b0b65892e834d`.
-- Production has not yet been source-matched to the privacy refinement merge. Do not call the privacy refinement production-verified until Vercel reports a READY production deployment whose GitHub commit SHA matches the released main commit.
-- Vercel runtime error checks report no runtime errors in the selected 24-hour window.
+- **Production deployment `dpl_G6qYZaK2FLQW4p8gHyC18sdpc8nM` is READY for production and its Vercel Git metadata exactly matches main commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.**
+- Public production smoke check of `https://peppol-suite.vercel.app/` returned HTTP 200 on 2026-09-17; Vercel served the current application shell successfully.
+- Founder Account/Profile usage-counter verification remains outstanding and is still required before closing the final authenticated QA gate.
+- Vercel runtime error checks previously reported no runtime errors in the selected 24-hour window.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
@@ -29,12 +30,11 @@
 - Company/ownership remains a professional confirmation gate and is not treated as incorporated/legal fact.
 
 ## Remaining launch gates
-1. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment once the new merge is deployed.
-2. **Production source match:** wait for/verify a READY Vercel deployment of the latest released main commit.
-3. **Legal/GDPR:** professional review/approval is required before making legal/compliance claims or finalizing the legal operating position.
-4. **Company/ownership:** professional confirmation is required for the intended ownership/incorporation/tax structure.
-5. **Payments:** Stripe remains intentionally test-only; live payment activation requires separate Founder approval and required business/compliance prerequisites.
-6. **Growth:** live outbound remains intentionally Founder-gated.
+1. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment.
+2. **Legal/GDPR:** professional review/approval is required before making legal/compliance claims or finalizing the legal operating position.
+3. **Company/ownership:** professional confirmation is required for the intended ownership/incorporation/tax structure.
+4. **Payments:** Stripe remains intentionally test-only; live payment activation requires separate Founder approval and required business/compliance prerequisites.
+5. **Growth:** live outbound remains intentionally Founder-gated.
 
 ## Verification rules
 - CI/deployment status must be independently observed before being called GREEN/READY.
