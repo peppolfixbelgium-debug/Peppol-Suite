@@ -37,7 +37,7 @@ function Terms() {
           payment activation terms and professional legal review. Belgian law is intended to apply, subject to
           any mandatory rights that cannot lawfully be excluded or limited.
         </p>
-        <p>Product draft last updated 15 September 2026.</p>
+        <p>Product draft last updated 17 September 2026.</p>
       </div>
     </main>
   );
