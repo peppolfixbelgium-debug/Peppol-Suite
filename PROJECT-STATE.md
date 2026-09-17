@@ -1,7 +1,7 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- Current `main` tip is `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8` after the P1 privacy readability refinement and synchronized project-state checkpoint.
+- Current `main` includes the P1 mobile auth-mode discoverability increment merged from PR #86 as commit `72fe3a59e13a905a0553e136aed38728949a519f`.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -10,16 +10,18 @@
 - Bulk quota semantics are document-based: each successfully saved bulk document consumes one `bulk_used` unit; bulk does not consume normal conversion quota. Admin/Founder test mode uses the same counters with a 1,000,000-unit test ceiling.
 - Account 2.0 exposes plan/entitlement, monthly reset, security, quick actions, conversion/bulk actions, and usage information.
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
-- **New P1 auth UX increment:** the login page now surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
+- **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
 - QA issue #36 (authentication evidence gap) is closed. QA issue #34 remains open for Founder-authenticated Account/Profile usage-counter verification and current-production confirmation of the latest mobile/auth navigation changes.
 
 ## Current verification
 - PR #85 head `7e330988e7c91fc8375bc06e484c2badc80e350a` passed GitHub CI run #417 (`35155445381`) across the PR validation chain before merge.
 - PR #85 was squash-merged to `main` as commit `7866f0347071cd964e601296aa8bc45a2e955247`.
-- **Main-branch CI run #419 (`35160393327`) passed successfully on the exact merge-state checkpoint commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.**
-- **Production deployment `dpl_G6qYZaK2FLQW4p8gHyC18sdpc8nM` is READY for production and its Vercel Git metadata exactly matches main commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.**
-- Public production smoke check of `https://peppol-suite.vercel.app/` returned HTTP 200 on 2026-09-17; Vercel served the current application shell successfully.
+- Main-branch CI run #419 (`35160393327`) passed successfully on the exact pre-PR86 checkpoint commit `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`.
+- PR #86 head `362c30e441d96a4971dc26c9397ef6904189c112` passed GitHub CI run #422 (`35178303960`) successfully before merge.
+- PR #86 was squash-merged to `main` as commit `72fe3a59e13a905a0553e136aed38728949a519f`.
+- Production deployment `dpl_G6qYZaK2FLQW4p8gHyC18sdpc8nM` was previously verified READY and source-matched to `9e288b39c8b21186c395dcbb0f3f5edfed18b6a8`; this does not yet include the PR #86 merge.
+- Public production smoke check of `https://peppol-suite.vercel.app/` returned HTTP 200 on 2026-09-17 for the previously released checkpoint.
 - Founder Account/Profile usage-counter verification remains outstanding and is still required before closing the final authenticated QA gate.
 - Vercel runtime error checks previously reported no runtime errors in the selected 24-hour window.
 
@@ -31,11 +33,12 @@
 - Company/ownership remains a professional confirmation gate and is not treated as incorporated/legal fact.
 
 ## Remaining launch gates
-1. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment; also verify the new mobile auth-mode discoverability increment after it is deployed.
-2. **Legal/GDPR:** professional review/approval is required before making legal/compliance claims or finalizing the legal operating position.
-3. **Company/ownership:** professional confirmation is required for the intended ownership/incorporation/tax structure.
-4. **Payments:** Stripe remains intentionally test-only; live payment activation requires separate Founder approval and required business/compliance prerequisites.
-5. **Growth:** live outbound remains intentionally Founder-gated.
+1. **Engineering release verification:** obtain GREEN CI and READY production deployment source-matched to the post-PR86 `main` checkpoint.
+2. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment; also verify the new mobile auth-mode discoverability increment after it is deployed.
+3. **Legal/GDPR:** professional review/approval is required before making legal/compliance claims or finalizing the legal operating position.
+4. **Company/ownership:** professional confirmation is required for the intended ownership/incorporation/tax structure.
+5. **Payments:** Stripe remains intentionally test-only; live payment activation requires Founder approval and required business/compliance prerequisites.
+6. **Growth:** live outbound remains intentionally Founder-gated.
 
 ## Verification rules
 - CI/deployment status must be independently observed before being called GREEN/READY.
