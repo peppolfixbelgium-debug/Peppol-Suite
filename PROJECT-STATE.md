@@ -10,6 +10,7 @@
 - Bulk quota semantics are document-based: each successfully saved bulk document consumes one `bulk_used` unit; bulk does not consume normal conversion quota. Admin/Founder test mode uses the same counters with a 1,000,000-unit test ceiling.
 - Account 2.0 exposes plan/entitlement, monthly reset, security, quick actions, conversion/bulk actions, and usage information.
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
+- **New P1 auth UX increment:** the login page now surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
 - QA issue #36 (authentication evidence gap) is closed. QA issue #34 remains open for Founder-authenticated Account/Profile usage-counter verification and current-production confirmation of the latest mobile/auth navigation changes.
 
@@ -30,7 +31,7 @@
 - Company/ownership remains a professional confirmation gate and is not treated as incorporated/legal fact.
 
 ## Remaining launch gates
-1. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment.
+1. **Founder QA:** verify authenticated Account/Profile usage counters and perform the quick mobile/desktop sign-out check on the current production deployment; also verify the new mobile auth-mode discoverability increment after it is deployed.
 2. **Legal/GDPR:** professional review/approval is required before making legal/compliance claims or finalizing the legal operating position.
 3. **Company/ownership:** professional confirmation is required for the intended ownership/incorporation/tax structure.
 4. **Payments:** Stripe remains intentionally test-only; live payment activation requires separate Founder approval and required business/compliance prerequisites.
