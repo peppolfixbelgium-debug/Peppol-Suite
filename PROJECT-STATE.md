@@ -1,7 +1,8 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- Current `main` includes the P1 mobile auth-mode discoverability increment merged from PR #86 as commit `72fe3a59e13a905a0553e136aed38728949a519f`, with the follow-up evidence checkpoint at `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
+- **Current main application/legal checkpoint:** `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` (merged legal/GDPR preparation checklist).
+- **Exact-SHA Vercel verification completed:** GitHub combined status for `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` is `success`, target deployment `A98bvwe7baNAr4hZ3XqQ6Zh98tkk`. This closes the previously pending exact-SHA deployment evidence gap; no broader legal approval is implied.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
@@ -14,7 +15,7 @@
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
 - **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
-- QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single conversion XML actions, bulk readiness/report/export, and mobile authenticated navigation.
+- QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile authenticated navigation.
 
 ## Current verification
 - PR #85 head `7e330988e7c91fc8375bc06e484c2badc80e350a` passed GitHub CI run #417 (`35155445381`) across the PR validation chain before merge.
@@ -25,7 +26,7 @@
 - PR #88 head `3ced95c233c7fa436b6317c3ce3e9c987c56afae` passed GitHub CI run #432 (`35227530956`) successfully before merge.
 - PR #88 was squash-merged to `main` as commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed`.
 - PR #87 head `168131afe0466febe4115b48c13b27ccdb02a36e` passed GitHub CI run #427 (`35212114058`) successfully before merge.
-- **Current main Vercel status:** exact commit `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` is currently `pending`; no production READY/source-match is claimed for this new documentation merge until Vercel reports success/READY for the exact SHA.
+- **Current main Vercel status:** exact commit `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` reports `success`, target deployment `A98bvwe7baNAr4hZ3XqQ6Zh98tkk`.
 - Previous main deployment evidence for exact application commit `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` reports Vercel `success`, target deployment `7bC161j328XLDkFUGzEridoMXkR3`.
 - Production deployment `dpl_5yRQd676h2kVBvctnYsFYdEULgBQ` is READY and source-matched to the prior main application checkpoint `bdd52f19bcaa980b66911b1dad9f55519ceeabe4`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
