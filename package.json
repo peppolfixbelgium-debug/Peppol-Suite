@@ -14,6 +14,7 @@
     "test:readiness-nav": "node scripts/readiness-nav-regression.js",
     "test:guided-fix": "node scripts/guided-fix-regression.js",
     "test:readiness-handoff": "node scripts/readiness-handoff-regression.js",
+    "test:readiness-video-guide": "node scripts/readiness-video-guide-regression.js",
     "test:logo-theme": "node scripts/logo-theme-regression.js",
     "test:mobile-auth-nav": "node scripts/mobile-auth-nav-regression.js",
     "test:privacy": "node scripts/privacy-regression.js",

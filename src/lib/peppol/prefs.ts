@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { Lang } from "./i18n";
+export type { Lang } from "./i18n";
 
 type Theme = "light" | "dark";
 
