@@ -5,19 +5,27 @@ const readme = readFileSync("README.md", "utf8");
 const terms = readFileSync("src/routes/terms.tsx", "utf8");
 const i18n = readFileSync("src/lib/peppol/i18n.ts", "utf8");
 
-for (const source of [readme, terms]) {
+for (const [name, source] of [["README", readme], ["Terms", terms]]) {
   assert.match(
     source,
     /(?:not (?:a )?Peppol Access Point|does \*{0,2}not\*{0,2} operate (?:a )?(?:certified )?Peppol Access Point)/i,
-    "English public copy must disclaim Access Point operation",
+    `${name} must disclaim Access Point operation`,
   );
-  assert.match(source, /does not transmit|do not transmit|does not send|do not send/i, "English public copy must state that Peppol Suite does not transmit invoices");
+  assert.match(
+    source,
+    /does(?: \*{0,2}not\*{0,2})? transmit|does \*{0,2}not\*{0,2} send|do \*{0,2}not\*{0,2} transmit/i,
+    `${name} must state that Peppol Suite does not transmit invoices`,
+  );
 }
 
 assert.match(i18n, /Peppol Access Point/, "English locale must name the Access Point boundary");
 assert.match(i18n, /point d[’']accès Peppol|point d’accès Peppol/i, "French locale must name the Access Point boundary");
 assert.match(i18n, /Peppol-toegangspunt/i, "Dutch locale must name the Access Point boundary");
-assert.match(i18n, /nous n’envoyons pas|nous n'envoyons pas|versturen geen facturen|geen facturen over het Peppol-netwerk/i, "Localized copy must state that Peppol Suite does not transmit invoices");
+assert.match(
+  i18n,
+  /nous n’envoyons pas|nous n'envoyons pas|versturen geen facturen|geen facturen over het Peppol-netwerk/i,
+  "Localized copy must state that Peppol Suite does not transmit invoices",
+);
 
 const forbiddenClaims = [
   /certified\s+(?:Peppol\s+)?access\s+point/i,
