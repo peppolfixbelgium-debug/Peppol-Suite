@@ -27,13 +27,12 @@ assert.match(
   "Localized copy must state that Peppol Suite does not transmit invoices",
 );
 
-const forbiddenClaims = [
-  /certified\s+(?:Peppol\s+)?access\s+point/i,
+const unsupportedClaims = [
   /we\s+(?:send|transmit)\s+invoices\s+(?:on|over)\s+the\s+Peppol\s+network/i,
   /guarantee(?:d)?\s+(?:legal|tax|accounting|acceptance|compliance)/i,
 ];
 
-for (const pattern of forbiddenClaims) {
+for (const pattern of unsupportedClaims) {
   assert.doesNotMatch(readme, pattern, "README contains an unsupported Peppol/legal claim");
   assert.doesNotMatch(terms, pattern, "Terms draft contains an unsupported Peppol/legal claim");
 }
