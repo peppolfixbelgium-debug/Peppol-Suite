@@ -13,7 +13,8 @@ function Terms() {
         <p>
           Peppol Suite generates UBL 2.1 / Peppol BIS 3.0 XML from invoice data that you provide or that we
           extract in your browser. It is a software tool, not a Peppol Access Point, certified sending
-          service, accountant, or legal advisor.
+          service, accountant, or legal advisor. Peppol Suite does not transmit invoices over the Peppol
+          network; delivery remains with the Access Point you choose.
         </p>
         <p>
           You remain responsible for the completeness and accuracy of every invoice, for choosing a certified
@@ -37,7 +38,7 @@ function Terms() {
           payment activation terms and professional legal review. Belgian law is intended to apply, subject to
           any mandatory rights that cannot lawfully be excluded or limited.
         </p>
-        <p>Product draft last updated 17 September 2026.</p>
+        <p>Product draft last updated 18 September 2026.</p>
       </div>
     </main>
   );
