@@ -6,7 +6,7 @@ const terms = readFileSync("src/routes/terms.tsx", "utf8");
 const i18n = readFileSync("src/lib/peppol/i18n.ts", "utf8");
 
 for (const source of [readme, terms]) {
-  assert.match(source, /(?:not (?:a )?|does not operate a )Peppol Access Point/i, "English public copy must disclaim Access Point operation");
+  assert.match(source, /(?:not (?:a )?|does \*{0,2}not\*{0,2} operate a )Peppol Access Point/i, "English public copy must disclaim Access Point operation");
   assert.match(source, /does not transmit|do not transmit|does not send|do not send/i, "English public copy must state that Peppol Suite does not transmit invoices");
 }
 
