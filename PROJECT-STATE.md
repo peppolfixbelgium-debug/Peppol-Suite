@@ -1,9 +1,12 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current `main` application checkpoint:** `cf395643ced3e437c2bb27553be7300054a9b240` (PR #90 merged: pricing-baseline regression guard; no pricing/payment behavior changed).
+- **Current `main` application checkpoint:** `f787989ae1fb91813e110c558ae2431c97414a70` (documentation checkpoint after PR #90 pricing regression merge).
+- **P1 pricing CI hardening:** PR #91 (`a956cb1437c255b44cf352891ce5f2d2024024a6`) adds the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
+- **PR #91 verification:** Vercel status is currently `pending`; no GitHub CI result is yet available for the PR head, so it is not claimed GREEN/READY.
 - **PR #90 exact-head CI verification:** head `cbb9cee22e16a50b7a84dd278bf28ec792a22a89` passed GitHub CI run #449 (`35297131116`) successfully; Vercel preview status for the exact head was `success`, deployment `5nGy9yJtLXaeDxWkWAaZ8AJs4cjr`.
-- **Post-merge main verification:** no workflow run is yet reported for merge commit `cf395643ced3e437c2bb27553be7300054a9b240`; therefore this merge is not being used to claim new production READY status.
+- **PR #90 merged:** squash-merged to `main` as `cf395643ced3e437c2bb27553be7300054a9b240`; the subsequent state-record commit is `f787989ae1fb91813e110c558ae2431c97414a70`.
+- **Post-merge main CI:** the CI workflow is configured for `push` to `main`, but no workflow run was reported for the prior merge checkpoint when last checked; exact current evidence must be re-verified before claiming a main CI pass.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
