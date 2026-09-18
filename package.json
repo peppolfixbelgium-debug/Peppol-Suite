@@ -35,7 +35,8 @@
     "test:quota": "vite build --ssr scripts/quota-regression.ts --outDir .quota-dist && node .quota-dist/quota-regression.js",
     "test:auth-regression": "vite build --ssr scripts/auth-regression.ts --outDir .auth-regression-dist && node .auth-regression-dist/auth-regression.js",
     "test:stripe-test-mode": "vite build --ssr scripts/stripe-test-mode-regression.ts --outDir .stripe-regression-dist && node .stripe-regression-dist/stripe-test-mode-regression.js",
-    "test:pricing-baseline": "node scripts/pricing-baseline-regression.js"
+    "test:pricing-baseline": "node scripts/pricing-baseline-regression.js",
+    "test:peppol-claims": "node scripts/peppol-claims-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

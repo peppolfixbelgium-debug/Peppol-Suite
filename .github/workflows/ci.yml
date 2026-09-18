@@ -58,3 +58,4 @@ jobs:
       - run: npm run test:quota
       - run: npm run test:stripe-test-mode
       - run: npm run test:pricing-baseline
+      - run: npm run test:peppol-claims
