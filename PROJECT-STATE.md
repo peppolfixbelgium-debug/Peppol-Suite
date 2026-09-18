@@ -1,10 +1,11 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current `main` application checkpoint:** `b883488bf0f7da46327230da36d90af70834135d` (PR #92 claim-boundary regression merged).
+- **Current `main` application checkpoint:** `39462ea28335e6101b5bc35537d8b23af0966cd7` (post-PR #92 execution-state checkpoint).
 - **P1 Peppol claim-boundary hardening:** PR #92 adds mandatory regression coverage across README, Terms, and EN/FR/NL product copy. It guards the explicit non-Access-Point/no-network-transmission boundary and rejects unsupported transmission/legal/tax/accounting/acceptance guarantee wording. No pricing/payment behavior changes.
 - **PR #92 exact-head verification:** head `a61044a853a9b0350dbc17cd978e73841c1de408` passed GitHub Actions run #465 (`35393478498`) with conclusion `success`; all 29 validation steps completed successfully. PR #92 was squash-merged to `main` as `b883488bf0f7da46327230da36d90af70834135d`.
-- **Post-merge main CI:** no workflow run is currently returned for exact merge SHA `b883488bf0f7da46327230da36d90af70834135d`; therefore main-branch CI GREEN is not claimed yet.
+- **Post-merge main CI:** GitHub Actions run #467 (`35396877330`) passed with conclusion `success` on exact current `main` SHA `39462ea28335e6101b5bc35537d8b23af0966cd7`.
+- **Post-merge deployment:** Vercel status for exact current `main` SHA `39462ea28335e6101b5bc35537d8b23af0966cd7` is `success` with deployment completed.
 - **P1 pricing CI hardening:** PR #91 added the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
@@ -18,7 +19,7 @@
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
 - **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
-- QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile authenticated navigation.
+- QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile Sign out.
 
 ## Current verification
 - PR #85 head `7e330988e7c91fc8375bc06e484c2badc80e350a` passed GitHub CI run #417 (`35155445381`) across the PR validation chain before merge.
@@ -31,8 +32,8 @@
 - PR #87 head `168131afe0466febe4115b48c13b27ccdb02a36e` passed GitHub CI run #427 (`35212114058`) successfully before merge.
 - **PR #91 exact-head CI:** run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
 - **PR #92 exact-head CI:** run #465 (`35393478498`) passed successfully on `a61044a853a9b0350dbc17cd978e73841c1de408`; all 29 validation steps passed.
-- **Main exact-merge CI:** no workflow run is currently returned for exact merge SHA `b883488bf0f7da46327230da36d90af70834135d`; result pending/unobserved.
-- Vercel status for the PR #92 head was success/READY; the post-merge production deployment for `b883488bf0f7da46327230da36d90af70834135d` is not independently claimed here until matched to that exact SHA.
+- **Current main exact-head CI:** run #467 (`35396877330`) passed successfully on exact current `main` SHA `39462ea28335e6101b5bc35537d8b23af0966cd7`.
+- **Current main exact-head Vercel:** deployment status is `success` and deployment completed for exact current `main` SHA `39462ea28335e6101b5bc35537d8b23af0966cd7`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
