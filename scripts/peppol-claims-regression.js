@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const readme = readFileSync("README.md", "utf8");
+const terms = readFileSync("src/routes/terms.tsx", "utf8");
+const i18n = readFileSync("src/lib/peppol/i18n.ts", "utf8");
+
+for (const source of [readme, terms, i18n]) {
+  assert.match(source, /not (?:a )?Peppol Access Point|not a Peppol Access Point/i, "Peppol scope must disclaim Access Point operation");
+  assert.match(source, /do not send|do not transmit|does not transmit|not send|versturen geen|envoyons pas/i, "Public copy must avoid implying network transmission by Peppol Suite");
+}
+
+const forbiddenClaims = [
+  /certified\s+access\s+point/i,
+  /we\s+(?:send|transmit)\s+invoices\s+(?:on|over)\s+the\s+Peppol\s+network/i,
+  /guarantee(?:d)?\s+(?:legal|tax|accounting|acceptance|compliance)/i,
+];
+
+for (const pattern of forbiddenClaims) {
+  assert.doesNotMatch(readme, pattern, "README contains an unsupported Peppol/legal claim");
+  assert.doesNotMatch(terms, pattern, "Terms draft contains an unsupported Peppol/legal claim");
+}
+
+console.log("Peppol claim-boundary regression PASS");
