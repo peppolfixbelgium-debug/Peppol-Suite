@@ -28,7 +28,7 @@ Amount excl VAT: 1500.00 EUR
 Subtotal excl VAT: 1500.00 EUR
 VAT 21%: 315.00 EUR
 Total due: 1815.00 EUR`,
-    expected: { invoiceNumber: "INV-2026-0412", issueDate: "2026-12-04", dueDate: "2027-01-04", buyerReference: "", orderReference: "PO-2026-0412", netAmount: "1500.00", vatAmount: "315.00", payableAmount: "1815.00", lines: 1 },
+    expected: { invoiceNumber: "INV-2026-0412", issueDate: "2026-12-04", dueDate: "2027-01-04", orderReference: "PO-2026-0412", paymentAccount: "BE68539007547034", netAmount: "1500.00", vatAmount: "315.00", payableAmount: "1815.00", lines: 1 },
     valid: true,
   },
   {
