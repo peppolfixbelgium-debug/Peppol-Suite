@@ -12,7 +12,7 @@ const fixtures: Fixture[] = [
 Atelier Nord SRL
 Rue de Namur 10
 1000 Bruxelles
-TVA BE 0123.456.789
+TVA BE 1234.567.894
 IBAN BE68 5390 0754 7034
 Invoice number: INV-2026-0412
 Invoice date: 04/12/2026
@@ -21,7 +21,7 @@ Bill to:
 Client Horizon BV
 Meir 20
 2000 Antwerpen
-VAT BE 0987.654.321
+VAT BE 9876.543.265
 Purchase order: PO-2026-0412
 Design services 2 C62 750.00 21% 1500.00
 Subtotal excl VAT: 1500.00 EUR
