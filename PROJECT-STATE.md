@@ -1,37 +1,35 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current `main` application checkpoint:** `17f0bc318b28916bec7c42c29eb73285ee5e9b2c` (latest verified main checkpoint; PR #95 Growth evidence second qualification pass merged).
-- **P1 Growth evidence expansion:** PR #94 added five fresh public-source Belgian accounting/Peppol workflow qualification entries (Vanofisc, FRWRD, AccountMap, D Soft, RGI), each with an observed workflow-fit signal and founder-led discovery hypothesis. Research only; no customer contact, outbound, or paid prospecting.
+- **Current `main` application checkpoint:** `022366b68b2dd0db06dbe3a1a31216dc6495c4d7` (latest main commit; state documentation now being refreshed alongside substantive Growth evidence work).
+- **P1 Growth evidence third qualification pass:** added five further public-source Belgian targets — My Catalyst, Niboo Belgium, EY Belgium, Arnold & Siedsma Belgium, and Guliel — with observed workflow-fit signals and founder-led discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **P1 Growth evidence second qualification pass:** PR #95 added five further public-source targets — Viseeon Belgium, Accounti, Filotax, OBS Solutions, and TSC Experts — with workflow-fit signals and discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **PR #95 exact-head verification:** head `166e01cd653d90841892946e9c5f67213fae9510` passed GitHub Actions run #472 (`35411776269`) with conclusion `success`; all 29 validation steps completed successfully. Vercel status for the exact PR head was `success`/READY.
 - **PR #95:** squash-merged to `main` as `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437` after exact-head CI and deployment evidence.
-- **Latest main verification:** main advanced to `17f0bc318b28916bec7c42c29eb73285ee5e9b2c` with GitHub Actions run #474 (`35416193276`) concluding `success`; Vercel status for the exact main SHA is `success` with deployment completed. This is the latest verified CI/deployment checkpoint.
+- **Latest main application verification:** Vercel status for `022366b68b2dd0db06dbe3a1a31216dc6495c4d7` is `success`; GitHub combined status currently exposes the Vercel success context. A fresh GitHub Actions workflow run is not independently observed for this exact main SHA in the current connector view, so no new CI GREEN claim is made for `022366b...`.
 - **P1 Peppol claim-boundary hardening:** PR #92 adds mandatory regression coverage across README, Terms, and EN/FR/NL product copy. It guards the explicit non-Access-Point/no-network-transmission boundary and rejects unsupported transmission/legal/tax/accounting/acceptance guarantee wording. No pricing/payment behavior changes.
 - **PR #92 exact-head verification:** head `a61044a853a9b0350dbc17cd978e73841c1de408` passed GitHub Actions run #465 (`35393478498`) with conclusion `success`; all 29 validation steps completed successfully. PR #92 was squash-merged to `main` as `b883488bf0f7da46327230da36d90af70834135d`.
-- **Post-merge main CI before PR #94:** GitHub Actions run #467 (`35396877330`) passed with conclusion `success` on exact main SHA `39462ea28335e6101b5bc35537d8b23af0966cd7`.
-- **Post-merge deployment before PR #94:** Vercel status for `39462ea28335e6101b5bc35537d8b23af0966cd7` was `success` with deployment completed.
 - **P1 pricing CI hardening:** PR #91 added the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
 - **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
-- Founder production browser evidence confirms authenticated single/bulk/readiness/converter flows, including Account/Profile usage counters and separate bulk allowance; the final authenticated QA gate is now PASS.
+- Founder production browser evidence confirms authenticated single/bulk/readiness/converter flows, including Account/Profile usage counters and separate bulk allowance; the final authenticated QA gate is PASS.
 - Extraction is hardened: VAT amount extraction ignores VAT-number/BE-number lines, and IBAN extraction accepts only candidates passing the existing validator.
 - Bulk quota semantics are document-based: each successfully saved bulk document consumes one `bulk_used` unit; bulk does not consume normal conversion quota. Admin/Founder test mode uses the same counters with a 1,000,000-unit test ceiling.
 - Account 2.0 exposes plan/entitlement, monthly reset, security, quick actions, conversion/bulk actions, and usage information.
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
 - **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
-- Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
-- QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile Sign out.
+- Growth research has crossed the 30-prospect threshold with public-source Belgian accountant/advisory/integration qualification evidence; no outbound or paid prospecting was performed.
+- QA issue #34 is closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile Sign out.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
 - PR #92 exact-head CI: run #465 (`35393478498`) passed successfully on `a61044a853a9b0350dbc17cd978e73841c1de408`; all 29 validation steps passed.
 - PR #95 exact-head CI: run #472 (`35411776269`) passed successfully on `166e01cd653d90841892946e9c5f67213fae9510`; all 29 validation steps passed.
 - PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
-- **Current main exact-head:** `17f0bc318b28916bec7c42c29eb73285ee5e9b2c`; GitHub Actions run #474 (`35416193276`) passed successfully and Vercel reports `success` / deployment completed on the exact SHA.
+- **Current main exact-head:** `022366b68b2dd0db06dbe3a1a31216dc6495c4d7`; Vercel status is `success`. The current GitHub connector does not expose a workflow run for this exact SHA, so CI is not newly claimed here.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
