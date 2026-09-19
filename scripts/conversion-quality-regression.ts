@@ -9,10 +9,10 @@ const fixtures: Fixture[] = [
   {
     name: "Belgian day-first invoice",
     text: `FACTURE
-Atelier Nord SRL
+Atelier Nord
 Rue de Namur 10
 1000 Bruxelles
-TVA BE 1234.567.894
+VAT: BE 1234.567.894
 IBAN BE68 5390 0754 7034
 Invoice number: INV-2026-0412
 Invoice date: 04/12/2026
