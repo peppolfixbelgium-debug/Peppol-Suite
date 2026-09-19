@@ -29,8 +29,9 @@
 ## Phase 2 preview execution checkpoint
 - **PR #102** is an isolated Preview-only Phase 2 foundation; it is not approved for merge to `main` without the Phase 2 release gate and Founder acceptance.
 - Added Belgian conversion-quality regression fixtures covering day-first dates, ISO dates, amounts, VAT, order references, validation state, and generated UBL issue dates.
-- Added the new `test:conversion-quality` script to the Phase 2 package scripts and, during this execution, wired it into mandatory CI so the new P0 conversion-quality guard cannot silently drift outside the validation chain.
-- The Phase 2 PR head `22b893569953b8e5d7a28d304497eb3b33d8b093` previously passed CI run `35439219822` and Vercel Preview deployment; the new CI-wiring commit `1b76c8eb08c00b16121de75bc10ee57a1c3cab5e` requires a fresh exact-head validation before it can be called GREEN.
+- Added the new `test:conversion-quality` script to the Phase 2 package scripts and wired it into mandatory CI so the P0 conversion-quality guard cannot silently drift outside the validation chain.
+- CI #496 on `b9cacc50b962b4b1d1b1c6746e3cb6d41707e5ae` failed only at `test:conversion-quality`; validation steps 1–29 passed. Root cause was invalid Belgian VAT fixture data marked `valid: true`.
+- Corrected the first fixture to use checksum-valid Belgian VAT examples in commit `b8e6bb2f735bc6554716c572864d9d092899ac61`. Fresh CI for this exact head is not yet observable, so this Phase 2 gate remains NOT VERIFIED/GREEN.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
