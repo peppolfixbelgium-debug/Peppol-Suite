@@ -2,23 +2,16 @@
 
 Purpose: keep the remaining non-engineering launch gates explicit and reviewable without treating professional/legal decisions as engineering-complete.
 
-## 1. Founder production QA — PENDING FOUNDER
+## 1. Founder production QA — VERIFIED / PASS
 
 Current production:
-- Main application commit: `7ba676d9056d2ed635a3c755deaab5c6c2842d36`
-- Vercel deployment: `dpl_Hd92LYj3nmLdhCkChNdT3dvrghmh`
+- Main application commit: `a5acf5bbe91860509420747c0a149b5433128198`
+- Vercel production deployment: `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` — `READY`
 - Production alias: `https://peppol-suite.vercel.app`
 
-Required Founder evidence:
-1. Sign in to the production app.
-2. Open Account/Profile.
-3. Capture plan/entitlement and current usage counters.
-4. Exercise a single conversion and confirm the normal conversion counter changes as expected.
-5. Exercise bulk with a known document count and confirm bulk usage increments by document count.
-6. Confirm bulk usage is separate from normal conversion usage.
-7. Share screenshots in QA issue #34.
+Founder QA evidence was supplied on 2026-09-17 and recorded in QA issue #34. The evidence covers authenticated Account/Profile usage counters, independent bulk allowance, single XML Copy/Download, 4-document bulk PASS/READY, bulk report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
-Do not close the QA gate until this evidence is attached/confirmed.
+Gate status: VERIFIED / PASS. Issue #34 is closed.
 
 ## 2. Legal / GDPR — PROFESSIONAL REVIEW REQUIRED
 
