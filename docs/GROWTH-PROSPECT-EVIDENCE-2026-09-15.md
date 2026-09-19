@@ -12,7 +12,17 @@ Research-only customer-evidence artifact. No outreach has been sent and no prosp
 | D Soft | Belgian software/integration provider markets Peppol Access Point integration, ERP/accounting connectivity, validation and e-invoicing registration. | Explore implementation/support cases where customer source documents need mapping, validation or correction before successful exchange. | https://www.dsoft.be/en |
 | RGI | Belgian EDI/integration provider positions e-invoicing as a first step to broader EDI and highlights pitfalls in implementation approach. | Probe whether source-document quality and exception handling create repeatable support work that could be isolated into a lightweight diagnostic/fix workflow. | https://rgi-bv.be/en/edi-e-invoicing |
 
-These five are **qualification hypotheses only**. The public sources demonstrate workflow relevance, not customer pain, willingness to pay, or a relationship with Peppol Suite.
+## 2026-09-19 second qualification pass
+
+| Prospect | Fresh public fit signal | Discovery hypothesis | Source checked |
+|---|---|---|---|
+| Viseeon Belgium | Belgian accounting/advisory network explicitly promotes digital accounting, software tools, and a diagnostic of current client flows for the Peppol transition. | Probe which transition diagnostics still require manual review and whether reusable document-level validation evidence would reduce support time across clients. | https://viseeon.be/en-BE |
+| Accounti | Digital Belgian accounting office explicitly offers Peppol sending/receiving and describes Peppol information as technically complex for users. | Ask what invoice exceptions arrive from sole-proprietor clients and how the team identifies the exact field/rule that needs correction. | https://accounti.be/ |
+| Filotax | Antwerp accounting office publicly offers a free e-invoicing solution to help clients become PEPPOL-ready for the Belgian mandate. | Explore whether clients still bring PDFs or other source documents that need pre-flight checks before the firm's chosen e-invoicing workflow. | https://www.pia.be/nl/kantoren/filotax |
+| OBS Solutions | Belgian Odoo/accounting implementation provider explicitly markets Peppol-compliant accounting and e-invoicing for Belgian SMEs. | Probe implementation/support cases where incoming customer documents need mapping or validation before they can move cleanly through Odoo/Peppol workflows. | https://obs-belgie.be/odoo-apps/accounting |
+| TSC Experts | Belgian Odoo/Peppol integration provider publishes a production connector with bidirectional Peppol processing and multi-company implementation. | Ask whether integration projects encounter recurring malformed source invoices or field-mapping exceptions that a dedicated diagnostic/fix/revalidate step could shorten. | https://www.tsc-experts.com/en/connectors/odoo-peppol |
+
+These five are qualification hypotheses only. The public sources demonstrate workflow relevance, not customer pain, willingness to pay, or a relationship with Peppol Suite.
 
 ## Existing evidence
 
