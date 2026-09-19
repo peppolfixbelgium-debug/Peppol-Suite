@@ -23,7 +23,8 @@ Meir 20
 2000 Antwerpen
 VAT BE 9876.543.265
 Purchase order: PO-2026-0412
-Design services 2 C62 750.00 21% 1500.00
+Description: Design services
+Amount excl VAT: 1500.00 EUR
 Subtotal excl VAT: 1500.00 EUR
 VAT 21%: 315.00 EUR
 Total due: 1815.00 EUR`,
