@@ -13,7 +13,7 @@
 - **PR #92 exact-head verification:** head `a61044a853a9b0350dbc17cd978e73841c1de408` passed GitHub Actions run #465 (`35393478498`) with conclusion `success`; all 29 validation steps completed successfully. PR #92 was squash-merged to `main` as `b883488bf0f7da46327230da36d90af70834135d`.
 - **P1 pricing CI hardening:** PR #91 added the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
-- **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
+- **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -31,7 +31,7 @@
 - Added Belgian conversion-quality regression fixtures covering day-first dates, ISO dates, amounts, VAT, order references, validation state, and generated UBL issue dates.
 - Added the new `test:conversion-quality` script to the Phase 2 package scripts and wired it into mandatory CI so the P0 conversion-quality guard cannot silently drift outside the validation chain.
 - CI #496 on `b9cacc50b962b4b1d1b1c6746e3cb6d41707e5ae` failed only at `test:conversion-quality`; validation steps 1–29 passed. Root cause was invalid Belgian VAT fixture data marked `valid: true`.
-- Corrected the first fixture to use checksum-valid Belgian VAT examples in commit `b8e6bb2f735bc6554716c572864d9d092899ac61`. Fresh CI for this exact head is not yet observable, so this Phase 2 gate remains NOT VERIFIED/GREEN.
+- Replaced the invalid fixture identifiers with checksum-valid Belgian VAT examples (`BE1234567894` and `BE9876543265`) in commit `53dcbb40e06e753f84c113ff4d584064b4510c98`. This correction is now on the PR branch; a fresh CI result for that exact head is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
