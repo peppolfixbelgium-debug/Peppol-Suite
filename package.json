@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -36,7 +38,8 @@
     "test:auth-regression": "vite build --ssr scripts/auth-regression.ts --outDir .auth-regression-dist && node .auth-regression-dist/auth-regression.js",
     "test:stripe-test-mode": "vite build --ssr scripts/stripe-test-mode-regression.ts --outDir .stripe-regression-dist && node .stripe-regression-dist/stripe-test-mode-regression.js",
     "test:pricing-baseline": "node scripts/pricing-baseline-regression.js",
-    "test:peppol-claims": "node scripts/peppol-claims-regression.js"
+    "test:peppol-claims": "node scripts/peppol-claims-regression.js",
+    "test:conversion-quality": "vite build --ssr scripts/conversion-quality-regression.ts --outDir .conversion-quality-dist && node .conversion-quality-dist/conversion-quality-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
