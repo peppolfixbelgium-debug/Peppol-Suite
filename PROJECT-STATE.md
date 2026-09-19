@@ -3,6 +3,7 @@
 ## Current execution checkpoint
 - **Current `main` application checkpoint:** `15766dbcee33162097a6c325a3d475bc43f413e3` (PR #94 Growth evidence merge).
 - **P1 Growth evidence expansion:** PR #94 added five fresh public-source Belgian accounting/Peppol workflow qualification entries (Vanofisc, FRWRD, AccountMap, D Soft, RGI), each with an observed workflow-fit signal and founder-led discovery hypothesis. Research only; no customer contact, outbound, or paid prospecting.
+- **P1 Growth evidence second qualification pass (prepared in PR branch):** added five further public-source targets — Viseeon Belgium, Accounti, Filotax, OBS Solutions, and TSC Experts — with workflow-fit signals and discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **PR #94 exact-head verification:** head `8d55588ded1f2fd8b94ba532a8cb2bba0c03da02` passed GitHub Actions run #469 (`35406404393`) with conclusion `success`. Vercel completed successfully on the PR head before merge.
 - **PR #94:** squash-merged to `main` as `15766dbcee33162097a6c325a3d475bc43f413e3` after exact-head CI and deployment evidence.
 - **Post-merge main verification:** Vercel is currently deploying exact main SHA `15766dbcee33162097a6c325a3d475bc43f413e3`; no post-merge GREEN deployment claim is made until the pending status completes.
