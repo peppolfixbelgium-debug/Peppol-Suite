@@ -19,6 +19,7 @@
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
 - **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 20-prospect threshold with public-source Belgian accountant/advisory qualification evidence; no outbound or paid prospecting was performed.
+- **2026-09-19 Growth evidence expansion:** added five fresh public-source qualification entries to `docs/GROWTH-PROSPECT-EVIDENCE-2026-09-15.md` covering Vanofisc, FRWRD, AccountMap, D Soft, and RGI, each with a workflow-fit signal and a founder-led discovery hypothesis. This remains research evidence only; no customer contact, outbound, or paid prospecting occurred.
 - QA issue #34 is now closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile Sign out.
 
 ## Current verification

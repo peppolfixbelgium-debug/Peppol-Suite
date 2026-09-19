@@ -1,6 +1,20 @@
 # Peppol Suite — Belgian Prospect Evidence Pack
 
-Research-only customer-evidence artifact. No outreach has been sent and no prospect has been contacted through this research. Facts below are observations from public company websites checked 2026-09-15; they are hypotheses for founder-led discovery, not claims about internal customer pain.
+Research-only customer-evidence artifact. No outreach has been sent and no prospect has been contacted through this research. Facts below are observations from public company websites; they are hypotheses for founder-led discovery, not claims about internal customer pain.
+
+## 2026-09-19 fresh qualification pass
+
+| Prospect | Fresh public fit signal | Discovery hypothesis | Source checked |
+|---|---|---|---|
+| Vanofisc | Accounting/tax consultancy with 25+ years experience; its site explicitly describes digital bookkeeping including e-invoicing and Peppol support. | Ask how often client invoice exceptions require manual intervention despite the firm's digital Peppol workflow, and whether a document-level diagnostic would reduce that work. | https://www.vanofisc.be/ |
+| FRWRD | Accountancy-focused firm explicitly markets a Peppol-proof future and explains which invoice flows do and do not move over Peppol. | Probe whether client onboarding generates recurring questions or malformed documents that require accountant-side diagnosis before the correct workflow is chosen. | https://www.frwrd.be/accountancy/peppol/ |
+| AccountMap | Belgian-focused guidance published 29 August 2026 describes the post-transition state and the need for VAT-registered businesses to use structured B2B e-invoices. | Ask whether their advisory audience still arrives with PDF/manual workflows and which readiness/validation gaps consume the most staff time. | https://accountmap.be/en/guides/facturation-electronique-obligatoire-belgique-2026-peppol |
+| D Soft | Belgian software/integration provider markets Peppol Access Point integration, ERP/accounting connectivity, validation and e-invoicing registration. | Explore implementation/support cases where customer source documents need mapping, validation or correction before successful exchange. | https://www.dsoft.be/en |
+| RGI | Belgian EDI/integration provider positions e-invoicing as a first step to broader EDI and highlights pitfalls in implementation approach. | Probe whether source-document quality and exception handling create repeatable support work that could be isolated into a lightweight diagnostic/fix workflow. | https://rgi-bv.be/en/edi-e-invoicing |
+
+These five are **qualification hypotheses only**. The public sources demonstrate workflow relevance, not customer pain, willingness to pay, or a relationship with Peppol Suite.
+
+## Existing evidence
 
 | Prospect | Fit signal observed publicly | Discovery hypothesis | Source |
 |---|---|---|---|
