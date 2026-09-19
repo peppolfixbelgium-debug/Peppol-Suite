@@ -30,8 +30,9 @@
 - **PR #102** is an isolated Preview-only Phase 2 foundation; it is not approved for merge to `main` without the Phase 2 release gate and Founder acceptance.
 - Added Belgian conversion-quality regression fixtures covering day-first dates, ISO dates, amounts, VAT, order references, validation state, and generated UBL issue dates.
 - Added the new `test:conversion-quality` script to the Phase 2 package scripts and wired it into mandatory CI so the P0 conversion-quality guard cannot silently drift outside the validation chain.
-- CI #496 on `b9cacc50b962b4b1d1b1c6746e3cb6d41707e5ae` failed only at `test:conversion-quality`; validation steps 1–29 passed. Root cause was invalid Belgian VAT fixture data marked `valid: true`.
-- Replaced the invalid fixture identifiers with checksum-valid Belgian VAT examples (`BE1234567894` and `BE9876543265`) in commit `53dcbb40e06e753f84c113ff4d584064b4510c98`. This correction is now on the PR branch; a fresh CI result for that exact head is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
+- CI #501 on merge SHA `ccbfc3ce183f29f38ed02b8d1ca7fa693b9469c4` failed only at `test:conversion-quality`; validation steps 1–29 passed. The failure is now instrumented to print the validator issue list instead of only `validation state`.
+- Diagnostic test improvement committed to the Phase 2 branch as `df72a03248316a692ad4926b5c2e001bd91181b8` (`test: make conversion validation failures actionable`). This is a test-only change; no production behavior was altered.
+- The next exact-head CI result is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
