@@ -70,8 +70,9 @@ for (const fixture of fixtures) {
     const actual = key === "lines" ? data.lines.length : data[key as keyof typeof data]?.value;
     assert.equal(actual, expected, `${fixture.name}: ${key}`);
   }
-  assert.equal(validateInvoice(data).ok, fixture.valid, `${fixture.name}: validation state`);
-  if (fixture.valid) assert.equal(validateInvoice(data).ok, true);
+  const validation = validateInvoice(data);
+  assert.equal(validation.ok, fixture.valid, `${fixture.name}: validation state — ${validation.issues.map((issue) => `${issue.code}: ${issue.message}`).join(" | ")}`);
+  if (fixture.valid) assert.equal(validation.ok, true);
   const xml = buildUblXml(data);
   if (data.issueDate.value) assert.match(xml, new RegExp(`<cbc:IssueDate>${data.issueDate.value}</cbc:IssueDate>`));
 }
