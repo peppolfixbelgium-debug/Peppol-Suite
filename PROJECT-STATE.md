@@ -13,7 +13,7 @@
 - **PR #92 exact-head verification:** head `a61044a853a9b0350dbc17cd978e73841c1de408` passed GitHub Actions run #465 (`35393478498`) with conclusion `success`; all 29 validation steps completed successfully. PR #92 was squash-merged to `main` as `b883488bf0f7da46327230da36d90af70834135d`.
 - **P1 pricing CI hardening:** PR #91 added the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
-- **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e. The artifact explicitly does not constitute legal advice or professional approval.
+- **P1 legal/GDPR preparation merged:** PR #87 added `docs/LEGAL-REVIEW-CHECKLIST.md`, an internal factual checklist covering product/data facts, public legal documents, Peppol claim boundaries, security/privacy evidence, professional sign-off, and evidence recording. It was squash-merged as `c0c1ed9414c04dace6c0d3b51fc64ccfda119107` after CI #427 passed on exact head `168131afe0466febe4115b48c13b27ccdb02a36e`. The artifact explicitly does not constitute legal advice or professional approval.
 - Guided Fix is actionable, Readiness Center is localized, contextual Learn → Do → Verify help is implemented, and mobile XML action visibility is protected by regression coverage.
 - Global authenticated navigation exposes Sign out on both desktop and mobile; mobile sign out closes the menu after signing out and uses localized copy.
 - The GitHub repository is PRIVATE; Vercel remains connected to the same repository/project.
@@ -34,7 +34,8 @@
 - Root cause was identified in production extraction logic: `splitParties()` used `\s*` around the French `facture à` label, allowing the regex to cross a newline and misread a supplier heading such as `FACTURE` followed by `Atelier...` as a party split. This is a real conversion-quality defect, not a fixture-only issue.
 - Fixed `splitParties()` to keep party-label matching line-local (`[ \t]*`) and prevent multiline false positives. Production extraction fix committed on the Phase 2 branch as `8a6290b06361bc843c309ee66909bfb55e275dcd` (`fix: prevent multiline party-label extraction`).
 - The fix intentionally leaves legitimate same-line `facture à`, `bill to`, `client`, `customer`, and related labels supported while preventing the newline-crossing false match.
-- Fresh exact-head CI after `8a6290b...` is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
+- **CI #506 passed successfully on exact PR #102 head `e0e49c1fec0b4f6660be043d82a3c8de15153010`**, providing concrete verification that the full mandatory CI chain is green on the corrected Phase 2 branch.
+- Strengthened the conversion-quality fixture to assert extraction of the valid Belgian IBAN `BE68539007547034`; commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` is the current PR #102 head and is awaiting fresh CI verification.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
@@ -45,6 +46,7 @@
 - **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA. The latest main commit is the mobile sign-up discoverability regression guard.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
+- **PR #102 exact-head CI:** run #506 (`35453692294`) passed successfully on `e0e49c1fec0b4f6660be043d82a3c8de15153010`. The later fixture-hardening commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` has no workflow result yet.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
