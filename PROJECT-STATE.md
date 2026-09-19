@@ -1,11 +1,11 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current `main` application checkpoint:** `08df39e0b7f54522e3a9706b9575cc3b3e740ba5` (PR #96 third Growth qualification pass merged; post-merge Vercel deployment is still pending).
+- **Current `main` application checkpoint:** `a5acf5bbe91860509420747c0a149b5433128198` (PR #97 mobile sign-up discoverability regression guard merged; production deployment is READY).
 - **P1 Growth evidence third qualification pass:** PR #96 added five further public-source Belgian targets — My Catalyst, Niboo Belgium, EY Belgium, Arnold & Siedsma Belgium, and Guliel — with observed workflow-fit signals and founder-led discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **PR #96 exact-head verification:** head `924a9accf6e2a428e1ef2e421903abd08c1df509` passed GitHub Actions run #476 (`35422670597`) with conclusion `success`. Vercel status for the exact PR head was `success` with deployment completed.
 - **PR #96:** squash-merged to `main` as `08df39e0b7f54522e3a9706b9575cc3b3e740ba5` after exact-head CI and deployment evidence.
-- **Post-merge main deployment:** Vercel is currently `pending` on exact main SHA `08df39e0b7f54522e3a9706b9575cc3b3e740ba5`; no post-merge production GREEN/READY claim is made yet.
+- **Post-merge main deployment:** Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is `READY` on exact main SHA `a5acf5bbe91860509420747c0a149b5433128198`.
 - **P1 Growth evidence second qualification pass:** PR #95 added five further public-source targets — Viseeon Belgium, Accounti, Filotax, OBS Solutions, and TSC Experts — with workflow-fit signals and discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **PR #95 exact-head verification:** head `166e01cd653d90841892946e9c5f67213fae9510` passed GitHub Actions run #472 (`35411776269`) with conclusion `success`; all 29 validation steps completed successfully. Vercel status for the exact PR head was `success`/READY.
 - **PR #95:** squash-merged to `main` as `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437` after exact-head CI and deployment evidence.
@@ -32,7 +32,7 @@
 - PR #95 exact-head CI: run #472 (`35411776269`) passed successfully on `166e01cd653d90841892946e9c5f67213fae9510`; all 29 validation steps passed.
 - PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
 - **PR #96 exact-head:** GitHub Actions run #476 (`35422670597`) passed successfully on `924a9accf6e2a428e1ef2e421903abd08c1df509`; Vercel status was `success` / deployment completed on the exact PR head.
-- **Current main exact-head:** `08df39e0b7f54522e3a9706b9575cc3b3e740ba5`; post-merge Vercel is currently `pending`, so no post-merge production READY claim is made yet. No GitHub Actions run is independently observed for this merge commit in the current connector view.
+- **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA. The latest main commit is the mobile sign-up discoverability regression guard.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
