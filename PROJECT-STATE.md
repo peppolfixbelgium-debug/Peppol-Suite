@@ -30,9 +30,11 @@
 - **PR #102** is an isolated Preview-only Phase 2 foundation; it is not approved for merge to `main` without the Phase 2 release gate and Founder acceptance.
 - Added Belgian conversion-quality regression fixtures covering day-first dates, ISO dates, amounts, VAT, order references, validation state, and generated UBL issue dates.
 - Added the new `test:conversion-quality` script to the Phase 2 package scripts and wired it into mandatory CI so the P0 conversion-quality guard cannot silently drift outside the validation chain.
-- CI #501 on merge SHA `ccbfc3ce183f29f38ed02b8d1ca7fa693b9469c4` failed only at `test:conversion-quality`; validation steps 1–29 passed. The failure is now instrumented to print the validator issue list instead of only `validation state`.
-- Diagnostic test improvement committed to the Phase 2 branch as `df72a03248316a692ad4926b5c2e001bd91181b8` (`test: make conversion validation failures actionable`). This is a test-only change; no production behavior was altered.
-- The next exact-head CI result is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
+- CI #504 on merge SHA `27dcc7e0a5d3796cc5ba8001af940abfc377ac7e` failed only at `test:conversion-quality`; validation steps 1–29 passed. Exact job logs showed the first fixture failed with `BR-06` seller name missing, `BR-08` seller postal address incomplete, and `BR-CO-09` seller VAT missing.
+- Root cause was identified in production extraction logic: `splitParties()` used `\s*` around the French `facture à` label, allowing the regex to cross a newline and misread a supplier heading such as `FACTURE` followed by `Atelier...` as a party split. This is a real conversion-quality defect, not a fixture-only issue.
+- Fixed `splitParties()` to keep party-label matching line-local (`[ \t]*`) and prevent multiline false positives. Production extraction fix committed on the Phase 2 branch as `8a6290b06361bc843c309ee66909bfb55e275dcd` (`fix: prevent multiline party-label extraction`).
+- The fix intentionally leaves legitimate same-line `facture à`, `bill to`, `client`, `customer`, and related labels supported while preventing the newline-crossing false match.
+- Fresh exact-head CI after `8a6290b...` is not yet observable, so the Phase 2 gate remains NOT VERIFIED/GREEN.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
