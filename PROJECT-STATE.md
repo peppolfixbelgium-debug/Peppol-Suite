@@ -24,6 +24,7 @@
 - Landing, privacy, dashboard, login, reset-password, and bulk customer-facing copy are localized for EN/FR/NL where covered by regression suites.
 - **P1 auth UX increment merged:** the login page surfaces the sign-up/sign-in mode switch immediately below the heading, with localized EN/FR/NL copy and an accessible label, so the alternate auth mode is discoverable on narrow/mobile layouts without scrolling to the bottom of the form.
 - Growth research has crossed the 30-prospect threshold with public-source Belgian accountant/advisory/integration qualification evidence; no outbound or paid prospecting was performed.
+- **2026-09-19 growth qualification pass:** added `docs/GROWTH-QUALIFIED-TARGETS-2026-09-19.md` with four public-source Belgian accounting/advisory targets (Moore Belgium, Vandelanotte, SBB Accountants & Adviseurs, Baker Tilly Belgium), workflow-fit signals, discovery hypotheses, and founder-gated outreach status. No customer contact or paid prospecting occurred. Commit: `a6cc32e8d70dcf3048c44db0bd5a73bb646e9852`.
 - QA issue #34 is closed after Founder supplied PASS evidence on 2026-09-17 covering Account/Profile usage counters, single XML actions, bulk readiness/report/export, and mobile Sign out.
 
 ## Current verification
@@ -32,9 +33,10 @@
 - PR #95 exact-head CI: run #472 (`35411776269`) passed successfully on `166e01cd653d90841892946e9c5f67213fae9510`; all 29 validation steps passed.
 - PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
 - **PR #96 exact-head:** GitHub Actions run #476 (`35422670597`) passed successfully on `924a9accf6e2a428e1ef2e421903abd08c1df509`; Vercel status was `success` / deployment completed on the exact PR head.
-- **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA. The latest main commit is the mobile sign-up discoverability regression guard.
+- **Current main application checkpoint:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on that exact SHA. The growth-evidence commit `a6cc32e8d70dcf3048c44db0bd5a73bb646e9852` changes internal documentation only and has not been represented as a new application deployment.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
+- **PR #102 latest CI:** run #516 failed at `npm run typecheck` on exact head `0e59f426998365a312eb8342b31b67c45ff19e99`; later validation steps were skipped. Vercel Preview for that exact head is READY, but Phase 2 is not GREEN. The failure is isolated to the newly added accountant review-queue dashboard increment and must be diagnosed before Preview verification can advance.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
