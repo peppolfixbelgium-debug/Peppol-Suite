@@ -1,15 +1,15 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
-- **Current `main` application checkpoint:** `15766dbcee33162097a6c325a3d475bc43f413e3` (PR #94 Growth evidence merge).
+- **Current `main` application checkpoint:** `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437` (PR #95 Growth evidence second qualification pass merged).
 - **P1 Growth evidence expansion:** PR #94 added five fresh public-source Belgian accounting/Peppol workflow qualification entries (Vanofisc, FRWRD, AccountMap, D Soft, RGI), each with an observed workflow-fit signal and founder-led discovery hypothesis. Research only; no customer contact, outbound, or paid prospecting.
-- **P1 Growth evidence second qualification pass (prepared in PR branch):** added five further public-source targets — Viseeon Belgium, Accounti, Filotax, OBS Solutions, and TSC Experts — with workflow-fit signals and discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
-- **PR #94 exact-head verification:** head `8d55588ded1f2fd8b94ba532a8cb2bba0c03da02` passed GitHub Actions run #469 (`35406404393`) with conclusion `success`. Vercel completed successfully on the PR head before merge.
-- **PR #94:** squash-merged to `main` as `15766dbcee33162097a6c325a3d475bc43f413e3` after exact-head CI and deployment evidence.
-- **Post-merge main verification:** Vercel is currently deploying exact main SHA `15766dbcee33162097a6c325a3d475bc43f413e3`; no post-merge GREEN deployment claim is made until the pending status completes.
+- **P1 Growth evidence second qualification pass:** PR #95 added five further public-source targets — Viseeon Belgium, Accounti, Filotax, OBS Solutions, and TSC Experts — with workflow-fit signals and discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
+- **PR #95 exact-head verification:** head `166e01cd653d90841892946e9c5f67213fae9510` passed GitHub Actions run #472 (`35411776269`) with conclusion `success`; all 29 validation steps completed successfully. Vercel status for the exact PR head was `success`/READY.
+- **PR #95:** squash-merged to `main` as `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437` after exact-head CI and deployment evidence.
+- **Post-merge main verification:** Vercel status for exact main SHA `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437` is currently `pending`; no post-merge GREEN deployment claim is made until the pending status completes.
 - **P1 Peppol claim-boundary hardening:** PR #92 adds mandatory regression coverage across README, Terms, and EN/FR/NL product copy. It guards the explicit non-Access-Point/no-network-transmission boundary and rejects unsupported transmission/legal/tax/accounting/acceptance guarantee wording. No pricing/payment behavior changes.
 - **PR #92 exact-head verification:** head `a61044a853a9b0350dbc17cd978e73841c1de408` passed GitHub Actions run #465 (`35393478498`) with conclusion `success`; all 29 validation steps completed successfully. PR #92 was squash-merged to `main` as `b883488bf0f7da46327230da36d90af70834135d`.
-- **Post-merge main CI:** GitHub Actions run #467 (`35396877330`) passed with conclusion `success` on exact current `main` SHA `39462ea28335e6101b5bc35537d8b23af0966cd7` before the later Growth merge.
+- **Post-merge main CI before PR #94:** GitHub Actions run #467 (`35396877330`) passed with conclusion `success` on exact main SHA `39462ea28335e6101b5bc35537d8b23af0966cd7`.
 - **Post-merge deployment before PR #94:** Vercel status for `39462ea28335e6101b5bc35537d8b23af0966cd7` was `success` with deployment completed.
 - **P1 pricing CI hardening:** PR #91 added the existing Founder-approved pricing regression to the mandatory CI validation chain. No pricing/payment behavior changes.
 - **P1 readiness walkthrough merged:** PR #88 adds an in-app 60-second Learn → Do → Verify walkthrough on `/readiness`, with EN/FR/NL copy, mobile-friendly controls, and regression coverage; squash-merged to `main` as `d4e7bbc33f9dd4dd24244503e1f8ea81d35634ed` after CI #432 passed on exact head `3ced95c233c7fa436b6317c3ce3e9c987c56afae`.
@@ -29,10 +29,9 @@
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
 - PR #92 exact-head CI: run #465 (`35393478498`) passed successfully on `a61044a853a9b0350dbc17cd978e73841c1de408`; all 29 validation steps passed.
-- Current pre-PR94 main exact-head CI: run #467 (`35396877330`) passed successfully on `39462ea28335e6101b5bc35537d8b23af0966cd7`.
-- PR #94 exact-head CI: run #469 (`35406404393`) passed successfully on `8d55588ded1f2fd8b94ba532a8cb2bba0c03da02`.
-- PR #94 exact-head Vercel: status was `success` and deployment completed on `8d55588ded1f2fd8b94ba532a8cb2bba0c03da02`.
-- **Current main exact-head:** `15766dbcee33162097a6c325a3d475bc43f413e3`; post-merge Vercel status is currently `pending` with deployment in progress.
+- PR #95 exact-head CI: run #472 (`35411776269`) passed successfully on `166e01cd653d90841892946e9c5f67213fae9510`; all 29 validation steps passed.
+- PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
+- **Current main exact-head:** `d64b64ecc34bb8b6940714b7d1f74d4a1eb98437`; post-merge Vercel status is currently `pending`.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 
