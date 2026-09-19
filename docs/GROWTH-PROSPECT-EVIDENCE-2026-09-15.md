@@ -2,6 +2,18 @@
 
 Research-only customer-evidence artifact. No outreach has been sent and no prospect has been contacted through this research. Facts below are observations from public company websites; they are hypotheses for founder-led discovery, not claims about internal customer pain.
 
+## 2026-09-19 third qualification pass
+
+| Prospect | Fresh public fit signal | Discovery hypothesis | Source checked |
+|---|---|---|---|
+| My Catalyst | Belgian digital accounting office describes paperless purchase/sales invoices, Peppol document flows, configured invoicing/payment tools, and centralized client document workflows. | Probe whether accountants still spend time diagnosing malformed or incomplete source documents before they can be processed, and whether reusable validation evidence would reduce exceptions across clients. | https://www.mycatalyst.eu/expertise/digital-accounting-office |
+| Niboo Belgium | Brussels-based Odoo Gold Partner explicitly configures Belgian Odoo environments for Peppol compliance and handles migration, training, and go-live support. | Ask whether Odoo/Peppol implementations produce recurring document-validation or field-mapping exceptions that could be diagnosed before client support escalation. | https://www.niboo.com/belgium |
+| EY Belgium | Belgian tax/advisory practice publicly offers Peppol/e-invoicing support focused on legal requirements, systems/process optimization, and transition. | Explore whether advisory teams encounter recurring client-side invoice-format or validation questions that require technical evidence beyond policy guidance. | https://www.ey.com/en_be/services/tax/peppol-and-e-invoicing-in-belgium |
+| Arnold & Siedsma Belgium | Belgian offices publicly document their Peppol receiving/sending workflow and publish specific supplier invoice requirements, including Peppol IDs and embedded PDF handling. | Probe whether supplier-side exceptions around structured invoices and attachments create repeatable AP support work that a document-level validator could explain faster. | https://www.arnold-siedsma.com/news/e-billing-for-belgium/ |
+| Guliel | Belgian e-invoicing provider publicly describes generating compliant Peppol BIS Billing 3.0 XML while direct network transmission is still being developed, creating an explicit handoff to an existing Access Point. | Ask whether users struggle at the handoff between generated XML and their chosen Access Point, and whether pre-flight diagnostics could reduce failed submissions or support tickets. | https://guliel.com/belgium |
+
+These five are qualification hypotheses only. The public sources demonstrate workflow relevance, not customer pain, willingness to pay, or a relationship with Peppol Suite.
+
 ## 2026-09-19 fresh qualification pass
 
 | Prospect | Fresh public fit signal | Discovery hypothesis | Source checked |
@@ -22,8 +34,6 @@ Research-only customer-evidence artifact. No outreach has been sent and no prosp
 | OBS Solutions | Belgian Odoo/accounting implementation provider explicitly markets Peppol-compliant accounting and e-invoicing for Belgian SMEs. | Probe implementation/support cases where incoming customer documents need mapping or validation before they can move cleanly through Odoo/Peppol workflows. | https://obs-belgie.be/odoo-apps/accounting |
 | TSC Experts | Belgian Odoo/Peppol integration provider publishes a production connector with bidirectional Peppol processing and multi-company implementation. | Ask whether integration projects encounter recurring malformed source invoices or field-mapping exceptions that a dedicated diagnostic/fix/revalidate step could shorten. | https://www.tsc-experts.com/en/connectors/odoo-peppol |
 
-These five are qualification hypotheses only. The public sources demonstrate workflow relevance, not customer pain, willingness to pay, or a relationship with Peppol Suite.
-
 ## Existing evidence
 
 | Prospect | Fit signal observed publicly | Discovery hypothesis | Source |
@@ -32,25 +42,23 @@ These five are qualification hypotheses only. The public sources demonstrate wor
 | KV AI Accountant | European small-business accounting product with Peppol, receipt scanning and bookkeeping; positioned as document-first/compliance-first. | Probe whether accountants need a separate diagnostic/repair workflow for client-provided PDFs or malformed structured invoices. | https://www.kvaiaccountant.com/ |
 | Siffra | Belgian/EU small-business accounting platform with Peppol; explicitly markets an accountant multi-client dashboard. | Explore accountant workflow for client exceptions, validation explanations, bulk checking and handoff/export. | https://siffra.eu/ |
 | Fynamics Belgium | Belgian Peppol integration provider publicly describes BIS validation, ERP mapping, batch/API/Excel inputs and format conversion. | Probe whether implementation teams encounter recurring input-document defects where a diagnostic/fix/revalidate tool could reduce support effort. | https://www.fynamicstax.com/be/ |
-| Accounti | Digital Belgian accounting office for sole proprietors; explicitly offers Peppol sending/receiving and describes Peppol information as technically complex. | Ask what client-side invoice problems still arrive as PDFs/email and how staff diagnose them before bookkeeping. | https://accounti.be/ |
 | GO COMPTAX | Brussels accounting firm describes itself as fully digital, Peppol-connected and focused on entrepreneurs/businesses. | Probe for recurring Peppol onboarding and document-quality exceptions across its client base. | https://www.gocomptax.com/ |
 | Delattre Xavier SRL | Belgian digital accounting firm serves SMEs, independents and international clients and publicly markets Peppol/compliance support. | Ask whether international/multi-format client documents create repeated validation or conversion work. | https://delattre.be/ |
 | Astro | Belgian online accounting office explicitly targets freelancers and professionals and includes Peppol invoicing. | Probe whether its accountants need a lightweight bulk validator/explainer for many client documents rather than a full accounting replacement. | https://www.astro.tax/ |
-| Viseeon Belgium | Belgian accounting/advisory network promotes digital accounting and a diagnostic of current flows for the Peppol transition. | Ask which diagnostic questions recur during client transitions and whether document-level validation evidence is reusable across clients. | https://viseeon.be/en-BE |
 | Octopus | Belgian accounting software publicly emphasizes automated Peppol processing, error reduction and real-time accountant collaboration. | Probe the exception path: what happens when a PDF/structured invoice cannot be accepted or needs correction before accounting import. | https://www.octopus.be/fr/peppol/ |
 
 ## Prioritization for discovery
 
 1. Accounti — direct digital-accounting workflow and explicit Peppol complexity signal.
 2. GO COMPTAX — digital accounting firm with Peppol workflow.
-3. Delattre Xavier SRL — digital firm with SME/international client mix.
-4. Viseeon Belgium — explicit current-flow diagnostic positioning.
-5. Astro — high-volume digital accounting model and accountant workflow.
+3. Viseeon Belgium — explicit current-flow diagnostic positioning.
+4. My Catalyst — digital accounting workflow with Peppol and client document orchestration.
+5. Niboo Belgium — Odoo/Peppol implementation and migration support.
 6. Fynamics Belgium — implementation/integration exception workflow.
-7. Octopus — established accounting/Peppol workflow and error-reduction context.
-8. Siffra — multi-client accountant workflow.
-9. Feen — SME/accountant handoff context.
-10. KV AI Accountant — document-first accounting workflow.
+7. TSC Experts — production Odoo/Peppol integration workflow.
+8. RGI — EDI/e-invoicing implementation and exception context.
+9. Filotax — accountant-led Peppol readiness workflow.
+10. Guliel — XML-to-Access-Point handoff is a concrete diagnostic hypothesis.
 
 ## Founder-led discovery questions
 
