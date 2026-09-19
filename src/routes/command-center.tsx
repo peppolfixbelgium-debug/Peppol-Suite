@@ -110,6 +110,36 @@ function CommandCenter() {
 
     <section className="mt-8 rounded-2xl border border-border bg-elevated p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">CURRENT BOTTLENECK</p><h2 className="mt-1 font-display text-2xl">{bottleneck}</h2></div><span className={cn("rounded-full px-3 py-1 text-xs font-semibold", bottleneckLabel === "FIX NOW" || bottleneckLabel === "EVIDENCE GAP" ? "bg-red-500/10 text-red-700 dark:text-red-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300")}>{bottleneckLabel}</span></div><p className="mt-3 text-sm text-muted">{latestRun?.status !== "completed" ? `CI #${latestRun?.run_number ?? "pending"} is still running. Do not treat main as green until it completes.` : failedRun ? `CI #${failedRun.run_number} failed. Fix the failing job before treating main as green.` : "The board deliberately shows the production authenticated E2E evidence gap rather than inventing a browser-upload PASS."}</p></section>
 
+    <section className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">PHASE 2 · PREVIEW TRACK</p>
+          <h2 className="mt-1 font-display text-2xl">Next-release execution</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">This panel is the isolated Phase 2 workboard. Production remains unchanged until the Phase 2 release gate is accepted.</p>
+        </div>
+        <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">IN DEVELOPMENT</span>
+      </div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ["Accountant workflow", "Workspace, client switching, review queue", "P0"],
+          ["Conversion quality", "Belgian invoice fixtures and field-level regression", "P0"],
+          ["Onboarding / activation", "Upload → review → XML → download flow", "P0"],
+          ["Commercial readiness", "Stripe lifecycle in test mode only", "P1"],
+          ["Trust / security", "Security, data-handling and GDPR evidence", "P1"],
+          ["Customer discovery", "Founder-approved discovery evidence", "P2"],
+        ].map(([name, detail, priority]) => (
+          <article key={name} className="rounded-xl border border-border bg-elevated p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-medium">{name}</h3>
+              <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold">{priority}</span>
+            </div>
+            <p className="mt-2 text-sm text-muted">{detail}</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">BUILD → PREVIEW → VERIFY</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section className="mt-8"><div className="mb-3 flex items-center justify-between"><h2 className="font-display text-2xl">Team activity</h2><span className="text-xs text-muted">Auto-refresh: 60s · refreshed {refreshedAt ? formatAge(new Date(refreshedAt).toISOString(), refreshedAt) : "not yet"}</span></div><div className="grid gap-3 md:grid-cols-2">{TEAMS.map((team) => { const state = teamState(team, issues); const linked = team.issueNumbers.map((n) => issues.find((i) => i.number === n)).filter(Boolean) as Issue[]; return <article key={team.name} className="rounded-2xl border border-border bg-elevated p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-medium">{team.name}</h3><p className="mt-1 text-sm text-muted">{state.detail}</p></div><span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", state.tone === "green" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : state.tone === "red" ? "bg-red-500/10 text-red-700 dark:text-red-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300")}><StatusIcon tone={state.tone} />{state.label}</span></div><div className="mt-4 flex flex-wrap gap-2">{linked.map((issue) => <a key={issue.number} href={issue.html_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted hover:text-fg">#{issue.number} {issue.state === "open" ? "open" : "closed"}<ArrowUpRight className="size-3" /></a>)}</div></article>; })}</div></section>
 
     <section className="mt-8 grid gap-4 lg:grid-cols-2"><div className="rounded-2xl border border-border bg-elevated p-5"><div className="flex items-center justify-between"><h2 className="font-display text-xl">CI / release pulse</h2>{latestRun ? <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", latestRun.conclusion === "success" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : latestRun.conclusion === "failure" ? "bg-red-500/10 text-red-700 dark:text-red-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300")}>{latestRun.conclusion ?? latestRun.status}</span> : null}</div>{latestRun ? <a href={latestRun.html_url} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl border border-border p-3 hover:bg-surface"><div className="flex items-center justify-between gap-3"><span className="font-medium">{latestRun.name} #{latestRun.run_number}</span><ArrowUpRight className="size-4 text-muted" /></div><p className="mt-1 font-mono text-xs text-muted">{latestRun.head_sha.slice(0, 12)} · {formatAge(latestRun.created_at, refreshedAt)}</p></a> : <p className="mt-4 text-sm text-muted">No workflow data loaded.</p>}</div><div className="rounded-2xl border border-border bg-elevated p-5"><h2 className="font-display text-xl">Recent commits</h2><div className="mt-4 space-y-2">{commits.slice(0, 6).map((commit) => <a key={commit.sha} href={commit.html_url} target="_blank" rel="noreferrer" className="flex gap-3 rounded-lg p-2 hover:bg-surface"><GitCommitHorizontal className="mt-0.5 size-4 shrink-0 text-muted" /><div className="min-w-0"><p className="truncate text-sm">{commit.commit.message.split("\n")[0]}</p><p className="mt-0.5 font-mono text-xs text-muted">{commit.sha.slice(0, 8)} · {commit.commit.author?.date ? formatAge(commit.commit.author.date, refreshedAt) : "recent"}</p></div></a>)}</div></div></section>
