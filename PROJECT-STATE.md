@@ -30,23 +30,19 @@
 - **PR #102** is an isolated Preview-only Phase 2 foundation; it is not approved for merge to `main` without the Phase 2 release gate and Founder acceptance.
 - Added Belgian conversion-quality regression fixtures covering day-first dates, ISO dates, amounts, VAT, order references, validation state, and generated UBL issue dates.
 - Added the new `test:conversion-quality` script to the Phase 2 package scripts and wired it into mandatory CI so the P0 conversion-quality guard cannot silently drift outside the validation chain.
-- CI #504 on merge SHA `27dcc7e0a5d3796cc5ba8001af940abfc377ac7e` failed only at `test:conversion-quality`; validation steps 1–29 passed. Exact job logs showed the first fixture failed with `BR-06` seller name missing, `BR-08` seller postal address incomplete, and `BR-CO-09` seller VAT missing.
-- Root cause was identified in production extraction logic: `splitParties()` used `\s*` around the French `facture à` label, allowing the regex to cross a newline and misread a supplier heading such as `FACTURE` followed by `Atelier...` as a party split. This is a real conversion-quality defect, not a fixture-only issue.
-- Fixed `splitParties()` to keep party-label matching line-local (`[ \t]*`) and prevent multiline false positives. Production extraction fix committed on the Phase 2 branch as `8a6290b06361bc843c309ee66909bfb55e275dcd` (`fix: prevent multiline party-label extraction`).
-- The fix intentionally leaves legitimate same-line `facture à`, `bill to`, `client`, `customer`, and related labels supported while preventing the newline-crossing false match.
-- **CI #506 passed successfully on exact PR #102 head `e0e49c1fec0b4f6660be043d82a3c8de15153010`**, providing concrete verification that the full mandatory CI chain is green on the corrected Phase 2 branch.
-- Strengthened the conversion-quality fixture to assert extraction of the valid Belgian IBAN `BE68539007547034`; commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` is the current PR #102 head and is awaiting fresh CI verification.
+- CI #506 passed successfully on exact PR #102 checkpoint `e0e49c1fec0b4f6660be043d82a3c8de15153010` after the multiline party-label extraction fix; later Phase 2 commits required fresh verification.
+- **P0 accountant workspace:** PR #105 adds `/workspace` with authenticated client review history and client switching. Commit `29c21686136c55152bb15009d9cc404f7b4d1522` repaired generated TanStack route registration for `/workspace`.
+- **P0 CI-blocker diagnosis and recovery:** the Phase 2 CI workflow referenced five mandatory regression scripts, but PR #105's `package.json` did not define those scripts and the script files were absent from the branch. Restored the exact Phase 2 regression scripts and npm commands from the established Phase 2 foundation in commit `0d41e05dd377ed1be432b190b277d6067855621d`.
+- CI reliability was further hardened in the same execution by adding `workflow_dispatch` while retaining `phase-2/**` push coverage and all mandatory accountant/workspace/onboarding regression steps. Fresh CI is still required; no GREEN/READY claim is made.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
 - PR #92 exact-head CI: run #465 (`35393478498`) passed successfully on `a61044a853a9b0350dbc17cd978e73841c1de408`; all 29 validation steps passed.
 - PR #95 exact-head CI: run #472 (`35411776269`) passed successfully on `166e01cd653d90841892946e9c5f67213fae9510`; all 29 validation steps passed.
 - PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
-- **PR #96 exact-head:** GitHub Actions run #476 (`35422670597`) passed successfully on `924a9accf6e2a428e1ef2e421903abd08c1df509`; Vercel status was `success` / deployment completed on the exact PR head.
-- **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA. The latest main commit is the mobile sign-up discoverability regression guard.
-- Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
-- Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
-- **PR #102 exact-head CI:** run #506 (`35453692294`) passed successfully on `e0e49c1fec0b4f6660be043d82a3c8de15153010`. The later fixture-hardening commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` has no workflow result yet.
+- PR #96 exact-head CI: run #476 (`35422670597`) passed successfully on `924a9accf6e2a428e1ef2e421903abd08c1df509`; Vercel status was `success` / deployment completed on the exact PR head.
+- **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA.
+- **PR #105 current exact head:** `0d41e05dd377ed1be432b190b277d6067855621d`. Vercel status is pending. GitHub's commit-specific workflow query currently returns no run for this exact head, so CI has not been verified.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
