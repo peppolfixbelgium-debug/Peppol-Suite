@@ -16,7 +16,7 @@ function ReviewQueue() {
   const [rows, setRows] = useState<ConversionRow[]>([]);
   const [filter, setFilter] = useState<Filter>("needs-review");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);\n  const [clientFilter, setClientFilter] = useState("");
 
   const copy = {
     en: { title: "Review queue", sub: "A repeat-use workspace for signed-in users: find conversions that need attention, clear the queue, and move back to processing.", all: "All", review: "Needs review", ready: "Ready", refresh: "Refresh", empty: "Nothing in this view.", signIn: "Sign in to use the review queue.", convert: "Convert an invoice", issue: "Needs attention", ok: "Ready", invoice: "Invoice", supplier: "Seller", customer: "Buyer", open: "Open conversion", },
@@ -30,9 +30,9 @@ function ReviewQueue() {
     try { setRows(await listConversions()); } catch (e) { setError(e instanceof Error ? e.message : "Unable to load queue."); }
     finally { setLoading(false); }
   }
-  useEffect(() => { if (hydrated && user) void refresh(); }, [hydrated, user]);
+  useEffect(() => {\n    const client = new URLSearchParams(window.location.search).get("client")?.trim() ?? "";\n    if (client) setClientFilter(client);\n  }, []);\n  useEffect(() => { if (hydrated && user) void refresh(); }, [hydrated, user]);
 
-  const visible = useMemo(() => rows.filter((row) => filter === "all" || (filter === "needs-review" ? row.status !== "ok" : row.status === "ok")), [rows, filter]);
+  const visible = useMemo(() => rows.filter((row) => {\n    const matchesClient = !clientFilter || row.customer === clientFilter;\n    const matchesStatus = filter === "all" || (filter === "needs-review" ? row.status !== "ok" : row.status === "ok");\n    return matchesClient && matchesStatus;\n  }), [rows, filter, clientFilter]);
   const needsReview = rows.filter((row) => row.status !== "ok").length;
   const ready = rows.filter((row) => row.status === "ok").length;
 
@@ -45,7 +45,7 @@ function ReviewQueue() {
       <Button type="button" variant="outline" onClick={() => void refresh()} disabled={loading}><RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />{c.refresh}</Button>
     </div>
     {error ? <div className="mt-6 rounded-xl border border-red-500/30 bg-red-500/5 p-4 text-sm">{error}</div> : null}
-    <section className="mt-7 grid gap-3 sm:grid-cols-3">
+    {clientFilter ? <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/20 bg-accent/5 p-3 text-sm"><span>Client context: <strong>{clientFilter}</strong></span><button type="button" className="text-accent underline" onClick={() => { setClientFilter(""); window.history.replaceState({}, "", window.location.pathname); }}>Clear client</button></div> : null}\n    <section className="mt-7 grid gap-3 sm:grid-cols-3">
       <Metric label={c.all} value={rows.length} icon={<Clock3 className="size-4" />} active={filter === "all"} onClick={() => setFilter("all")} />
       <Metric label={c.review} value={needsReview} icon={<AlertCircle className="size-4" />} active={filter === "needs-review"} onClick={() => setFilter("needs-review")} />
       <Metric label={c.ready} value={ready} icon={<CheckCircle2 className="size-4" />} active={filter === "ready"} onClick={() => setFilter("ready")} />
