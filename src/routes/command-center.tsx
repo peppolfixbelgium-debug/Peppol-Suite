@@ -110,7 +110,7 @@ function CommandCenter() {
 
     <section className="mt-8 rounded-2xl border border-border bg-elevated p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">CURRENT BOTTLENECK</p><h2 className="mt-1 font-display text-2xl">{bottleneck}</h2></div><span className={cn("rounded-full px-3 py-1 text-xs font-semibold", bottleneckLabel === "FIX NOW" || bottleneckLabel === "EVIDENCE GAP" ? "bg-red-500/10 text-red-700 dark:text-red-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300")}>{bottleneckLabel}</span></div><p className="mt-3 text-sm text-muted">{latestRun?.status !== "completed" ? `CI #${latestRun?.run_number ?? "pending"} is still running. Do not treat main as green until it completes.` : failedRun ? `CI #${failedRun.run_number} failed. Fix the failing job before treating main as green.` : "The board deliberately shows the production authenticated E2E evidence gap rather than inventing a browser-upload PASS."}</p></section>
 
-    <section className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5">
+    <section className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5"><div className="mb-4 flex justify-end"><a href="/accountant-workspace" className="text-sm font-medium text-accent underline-offset-4 hover:underline">Open accountant workflow preview →</a></div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">PHASE 2 · PREVIEW TRACK</p>
