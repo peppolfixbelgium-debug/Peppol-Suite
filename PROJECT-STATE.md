@@ -35,6 +35,7 @@
 - **P0 CI-blocker diagnosis and recovery:** the Phase 2 CI workflow referenced five mandatory regression scripts, but PR #105's `package.json` did not define those scripts and the script files were absent from the branch. Restored the exact Phase 2 regression scripts and npm commands from the established Phase 2 foundation in commit `0d41e05dd377ed1be432b190b277d6067855621d`.
 - CI reliability was further hardened in the same execution by adding `workflow_dispatch` while retaining `phase-2/**` push coverage and all mandatory accountant/workspace/onboarding regression steps. Fresh CI is still required; no GREEN/READY claim is made.
 - **P0 workspace isolation hardening:** reset workspace rows, selected client, and loading state whenever the authenticated user changes, and ignore stale async conversion-history responses. This prevents a previous account's queue from remaining visible during account transitions. Code commit `71001742f3108491dd6dae3b1ca06f2da4470161`; regression guard commit `6f66f6f954019233d67bd41f37dc4762d869a102`.
+- **P0 workspace regression contract correction:** commit `d57f9d818a35353e464831e7282168cb5f7e4351` aligned `scripts/workspace-regression.js` with the actual PR #105 implementation. The prior regression expected unrelated storage/client-creation/usage-API/localization structures that `/workspace` does not implement. The revised gate checks the shipped accountant workflow: authenticated conversion history, client grouping/switching, ready/review counts, continuation links, account-switch reset, stale async protection, localized date formatting, and mobile shell navigation. Exact-head CI is still required and currently has no observable run.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
@@ -43,7 +44,7 @@
 - PR #95 exact-head Vercel: status was `success` and deployment was READY on `166e01cd653d90841892946e9c5f67213fae9510`.
 - PR #96 exact-head CI: run #476 (`35422670597`) passed successfully on `924a9accf6e2a428e1ef2e421903abd08c1df509`; Vercel status was `success` / deployment completed on the exact PR head.
 - **Current main exact-head:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on the exact SHA.
-- **PR #105 current exact head:** `6f66f6f954019233d67bd41f37dc4762d869a102` plus the state-record commit that follows it. A prior Vercel deployment for the branch was observed READY, but a subsequent deployment hit Vercel's daily deployment rate limit; GitHub's commit-specific workflow query currently returns no run for the new exact head, so CI is not verified.
+- **PR #105 current exact head:** `d57f9d818a35353e464831e7282168cb5f7e4351`. A prior Vercel deployment for the branch was observed READY, but a subsequent deployment hit Vercel's daily deployment rate limit; GitHub's commit-specific workflow query currently returns no run for the new exact head, so CI is not verified.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
