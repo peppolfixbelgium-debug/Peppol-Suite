@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ValidateRouteImport } from './routes/validate'
+import { Route as WorkspaceRouteImport } from './routes/workspace'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const BulkRoute = BulkRouteImport.update({ id: '/bulk', path: '/bulk', getParentRoute: () => rootRouteImport } as any)
@@ -30,6 +31,7 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({ id: '/reset-passwor
 const SecurityRoute = SecurityRouteImport.update({ id: '/security', path: '/security', getParentRoute: () => rootRouteImport } as any)
 const TermsRoute = TermsRouteImport.update({ id: '/terms', path: '/terms', getParentRoute: () => rootRouteImport } as any)
 const ValidateRoute = ValidateRouteImport.update({ id: '/validate', path: '/validate', getParentRoute: () => rootRouteImport } as any)
+const WorkspaceRoute = WorkspaceRouteImport.update({ id: '/workspace', path: '/workspace', getParentRoute: () => rootRouteImport } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -45,6 +47,7 @@ export interface FileRoutesByFullPath {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
+  '/workspace': typeof WorkspaceRoute
 }
 export interface FileRoutesByTo extends FileRoutesByFullPath {}
 export interface FileRoutesById {
@@ -62,6 +65,7 @@ export interface FileRoutesById {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
+  '/workspace': typeof WorkspaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -85,6 +89,7 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/security': { id: '/security'; path: '/security'; fullPath: '/security'; preLoaderRoute: typeof SecurityRouteImport; parentRoute: typeof rootRouteImport }
   '/terms': { id: '/terms'; path: '/terms'; fullPath: '/terms'; preLoaderRoute: typeof TermsRouteImport; parentRoute: typeof rootRouteImport }
   '/validate': { id: '/validate'; path: '/validate'; fullPath: '/validate'; preLoaderRoute: typeof ValidateRouteImport; parentRoute: typeof rootRouteImport }
+  '/workspace': { id: '/workspace'; path: '/workspace'; fullPath: '/workspace'; preLoaderRoute: typeof WorkspaceRouteImport; parentRoute: typeof rootRouteImport }
 }}
-const rootRouteChildren = { IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute }
+const rootRouteChildren = { IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
