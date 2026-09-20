@@ -36,6 +36,8 @@
 - The fix intentionally leaves legitimate same-line `facture à`, `bill to`, `client`, `customer`, and related labels supported while preventing the newline-crossing false match.
 - **CI #506 passed successfully on exact PR #102 head `e0e49c1fec0b4f6660be043d82a3c8de15153010`**, providing concrete verification that the full mandatory CI chain is green on the corrected Phase 2 branch.
 - Strengthened the conversion-quality fixture to assert extraction of the valid Belgian IBAN `BE68539007547034`; commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` is the current PR #102 head and is awaiting fresh CI verification.
+- **PR #106 accountant-workflow hardening (2026-09-20):** fixed missing `/accountant-workspace` registration in `src/routeTree.gen.ts` at commit `1cb446bdae0f4131474e0b365fa1f1c3c84607e9`. The exact head has a successful Vercel Preview deployment; GitHub's observable check run is Vercel-only and does not constitute application CI.
+- **PR #106 regression hardening (2026-09-20):** commit `f840dec796451a5cfaf92e5bc2669c78a3db0cfc` strengthens `scripts/accountant-workflow-regression.js` to forbid browser/backend persistence APIs in this explicitly Preview-only slice and to verify `/accountant-workspace` is present in `routeTree.gen.ts`. Fresh exact-head CI remains required.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
@@ -47,6 +49,7 @@
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 - **PR #102 exact-head CI:** run #506 (`35453692294`) passed successfully on `e0e49c1fec0b4f6660be043d82a3c8de15153010`. The later fixture-hardening commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` has no workflow result yet.
+- **PR #106 exact-head verification:** `1cb446bdae0f4131474e0b365fa1f1c3c84607e9` has Vercel deployment status `success` and a Vercel Preview check run `success`; the subsequent regression-hardening commit `f840dec796451a5cfaf92e5bc2669c78a3db0cfc` has not yet produced an observable GitHub Actions run.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
