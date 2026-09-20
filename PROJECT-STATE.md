@@ -38,6 +38,7 @@
 - Strengthened the conversion-quality fixture to assert extraction of the valid Belgian IBAN `BE68539007547034`; commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` is the current PR #102 head and is awaiting fresh CI verification.
 - **PR #107 exact-head CI diagnosis:** run #638 (`35534815210`) failed at `npm run typecheck` on merge SHA `f54ab6112d64e321f0476f8b5d1fccf971149775` with `TS2345` because `/review-queue` was missing from generated `FileRoutesByPath` metadata.
 - **PR #107 blocker fix:** restored `/review-queue` in `FileRoutesById` and the `@tanstack/react-router` `FileRoutesByPath` declaration on `phase-2/repeat-use-handoff`; commit `f8dfee313912edde9ff9e69a468c6370834778da` (`fix: register review queue route type metadata`). Fresh exact-head CI is required; no GREEN/merge claim is made.
+- **PR #107 lint blocker fix:** exact-head CI run #639 (`35540390269`) passed `npm run typecheck` but failed `npm run lint`. The review queue refresh callback was updated to `useCallback` with the effect dependency declared; commit `bec64d355f5081e9414dbf8e0d3501a44953606`. Fresh exact-head CI is required; no GREEN/merge claim is made.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
@@ -49,7 +50,7 @@
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 - **PR #102 exact-head CI:** run #506 (`35453692294`) passed successfully on `e0e49c1fec0b4f6660be043d82a3c8de15153010`. The later fixture-hardening commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` has no workflow result yet.
-- **PR #107 exact-head CI:** run #638 (`35534815210`) failed at typecheck on merge SHA `f54ab6112d64e321f0476f8b5d1fccf971149775`; the source branch fix is now at `f8dfee313912edde9ff9e69a468c6370834778da` and requires a new exact-head CI run.
+- **PR #107 exact-head CI:** run #638 (`35534815210`) failed at typecheck on merge SHA `f54ab6112d64e321f0476f8b5d1fccf971149775`; run #639 on exact head `24e29fa22c5291eb248fc5f9670f10230012cd21` passed typecheck but failed lint. The latest source fix is `bec64d355f5081e9414dbf8e0d3501a44953606`; fresh exact-head CI is required.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
