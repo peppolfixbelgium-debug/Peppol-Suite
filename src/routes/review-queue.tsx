@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertCircle, ArrowRight, CheckCircle2, Clock3, RefreshCw } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { listConversions, type ConversionRow } from "@/lib/peppol/conversions";
 import { usePrefs } from "@/lib/peppol/prefs";
@@ -26,7 +26,7 @@ function ReviewQueue() {
   } as const;
   const c = copy[lang];
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -36,7 +36,7 @@ function ReviewQueue() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     const client = new URLSearchParams(window.location.search).get("client")?.trim() ?? "";
@@ -45,7 +45,7 @@ function ReviewQueue() {
 
   useEffect(() => {
     if (hydrated && user) void refresh();
-  }, [hydrated, user]);
+  }, [hydrated, user, refresh]);
 
   const visible = useMemo(
     () => rows.filter((row) => {
