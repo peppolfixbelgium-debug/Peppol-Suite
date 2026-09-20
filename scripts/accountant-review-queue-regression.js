@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const route = fs.readFileSync("src/routes/review-queue.tsx", "utf8");
+const tree = fs.readFileSync("src/routeTree.gen.ts", "utf8");
+const shell = fs.readFileSync("src/components/shell.tsx", "utf8");
+assert.match(route, /createFileRoute\("\/review-queue"\)/);
+assert.match(route, /listConversions/);
+assert.match(route, /needs-review/);
+assert.match(route, /status === "ok"/);
+assert.match(tree, /ReviewQueueRouteImport/);
+assert.match(tree, /'\/review-queue'/);
+assert.match(shell, /to: "\/review-queue"/);
+console.log("ACCOUNTANT REVIEW QUEUE PASS");
