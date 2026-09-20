@@ -16,11 +16,23 @@ function Workspace() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setRows([]);
+    setSelectedClient("");
+    setLoading(Boolean(user));
     if (!user) return;
+    let active = true;
     void listConversions().then((next) => {
+      if (!active) return;
       setRows(next);
-      setSelectedClient((current) => current || next[0]?.customer || "");
-    }).catch(() => setRows([])).finally(() => setLoading(false));
+      setSelectedClient(next[0]?.customer || "");
+    }).catch(() => {
+      if (active) setRows([]);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
   }, [user]);
 
   const clients = useMemo(() => Array.from(new Set(rows.map((row) => row.customer).filter(Boolean))).sort((a, b) => a.localeCompare(b)), [rows]);
