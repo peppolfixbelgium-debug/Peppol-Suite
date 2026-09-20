@@ -10,6 +10,8 @@ const checks = [
   ["client activation", source.includes("function activate") && source.includes('status: "active"')],
   ["usage visibility", source.includes("/api/usage") && source.includes("usageMetrics")],
   ["safe persisted-state guard", source.includes("if (raw) setWorkspace(JSON.parse(raw) as Workspace)") && source.includes("try {")],
+  ["account-switch reset", source.includes("setRows([])") && source.includes("setSelectedClient(\"\")") && source.includes("setLoading(Boolean(user))")],
+  ["stale async result guard", source.includes("let active = true") && source.includes("if (!active) return") && source.includes("active = false")],
   ["mobile navigation", shell.includes('to: "/workspace"')],
   ["localization", source.includes("en: {") && source.includes("fr: {") && source.includes("nl: {")],
 ];
