@@ -3,7 +3,6 @@ import { ArrowRight, Building2, CheckCircle2, FileClock, Users } from "lucide-re
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePrefs } from "@/lib/peppol/prefs";
-import { t } from "@/lib/peppol/i18n";
 
 export const Route = createFileRoute("/accountant-workspace")({ component: AccountantWorkspace });
 
