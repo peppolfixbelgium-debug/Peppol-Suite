@@ -17,7 +17,10 @@ function ReviewQueue() {
   const [filter, setFilter] = useState<Filter>("needs-review");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [clientFilter, setClientFilter] = useState("");
+  const [clientFilter, setClientFilter] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("client")?.trim() ?? "";
+  });
 
   const copy = {
     en: { title: "Review queue", sub: "A repeat-use workspace for signed-in users: find conversions that need attention, clear the queue, and move back to processing.", all: "All", review: "Needs review", ready: "Ready", refresh: "Refresh", empty: "Nothing in this view.", signIn: "Sign in to use the review queue.", convert: "Convert an invoice", issue: "Needs attention", ok: "Ready", invoice: "Invoice", supplier: "Seller", customer: "Buyer", open: "Open conversion" },
@@ -39,11 +42,6 @@ function ReviewQueue() {
   }, []);
 
   useEffect(() => {
-    const client = new URLSearchParams(window.location.search).get("client")?.trim() ?? "";
-    if (client) setClientFilter(client);
-  }, []);
-
-  useEffect(() => {
     if (hydrated && user) void refresh();
   }, [hydrated, user, refresh]);
 
@@ -59,7 +57,7 @@ function ReviewQueue() {
   const ready = rows.filter((row) => row.status === "ok").length;
 
   if (!hydrated) return <main className="mx-auto max-w-5xl px-4 py-12"><div className="h-64 animate-pulse rounded-2xl bg-surface" /></main>;
-  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{c.title}</h1><p className="mt-3 text-muted">{c.signIn}</p><Button asChild className="mt-6"><Link to="/login">{lang === "fr" ? "Connexion" : lang === "nl" ? "Aanmelden" : "Sign in"} <ArrowRight className="size-4" /></Link></Button></main>;
+  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{c.title}</h1><p className="mt-3 text-muted">{c.signIn}</p><Button asChild className="mt-6"><Link to="/login">{lang === "fr" ? "Connexion" : lang === "nl" ? "Aanmelden" : "Sign in"} <ArrowRight className="size-4" /></Link></main>;
 
   return <main className="mx-auto max-w-5xl px-4 py-10">
     <div className="flex flex-wrap items-end justify-between gap-4">
@@ -75,7 +73,7 @@ function ReviewQueue() {
     </section>
     <section className="mt-6 space-y-3">
       {visible.map((row) => <article key={row.id} className="rounded-2xl border border-border bg-elevated p-5"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><p className="font-mono text-xs text-muted">{c.invoice}: {row.invoice_id}</p><h2 className="mt-1 truncate font-medium">{row.supplier || "—"} → {row.customer || "—"}</h2><p className="mt-2 text-sm text-muted">{new Date(row.created_at).toLocaleString(lang === "fr" ? "fr-BE" : lang === "nl" ? "nl-BE" : "en-BE")}</p></div><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${row.status === "ok" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300"}`}>{row.status === "ok" ? <CheckCircle2 className="size-3.5" /> : <AlertCircle className="size-3.5" />}{row.status === "ok" ? c.ok : c.issue}</span></div><div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><span>{row.total} {row.currency}</span>{row.issue_count ? <span className="text-muted">{row.issue_count} {lang === "fr" ? "contrôle(s)" : lang === "nl" ? "controle(s)" : "check(s)"}</span> : null}<Link className="ml-auto inline-flex items-center gap-1 text-accent" to="/dashboard">{c.open}<ArrowRight className="size-4" /></Link></div></article>)}
-      {!visible.length ? <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center"><p className="text-muted">{c.empty}</p><Button asChild className="mt-4"><Link to="/converter">{c.convert}<ArrowRight className="size-4" /></Link></Button></div> : null}
+      {!visible.length ? <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center"><p className="text-muted">{c.empty}</p><Button asChild className="mt-4"><Link to="/converter">{c.convert}<ArrowRight className="size-4" /></Button></div> : null}
     </section>
   </main>;
 }
