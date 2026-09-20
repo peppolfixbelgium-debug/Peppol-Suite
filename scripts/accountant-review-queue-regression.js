@@ -5,7 +5,7 @@ const tree = fs.readFileSync("src/routeTree.gen.ts", "utf8");
 const shell = fs.readFileSync("src/components/shell.tsx", "utf8");
 assert.match(route, /createFileRoute\("\/review-queue"\)/);
 assert.match(route, /listConversions/);
-assert.match(route, /needs-review/);
+assert.match(route, /needs-review/);\nassert.match(route, /URLSearchParams\(window.location.search\)/);\nassert.match(route, /row.customer === clientFilter/);\nassert.match(route, /Clear client/);
 assert.match(route, /status === "ok"/);
 assert.match(tree, /ReviewQueueRouteImport/);
 assert.match(tree, /'\/review-queue'/);
