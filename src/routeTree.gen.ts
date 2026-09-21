@@ -8,28 +8,34 @@ import { Route as BulkRouteImport } from './routes/bulk'
 import { Route as ConverterRouteImport } from './routes/converter'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CommandCenterRouteImport } from './routes/command-center'
+import { Route as FirmWorkflowRouteImport } from './routes/firm-workflow'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReadinessRouteImport } from './routes/readiness'
+import { Route as ReviewQueueRouteImport } from './routes/review-queue'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ValidateRouteImport } from './routes/validate'
+import { Route as WorkspaceRouteImport } from './routes/workspace'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const BulkRoute = BulkRouteImport.update({ id: '/bulk', path: '/bulk', getParentRoute: () => rootRouteImport } as any)
 const ConverterRoute = ConverterRouteImport.update({ id: '/converter', path: '/converter', getParentRoute: () => rootRouteImport } as any)
 const DashboardRoute = DashboardRouteImport.update({ id: '/dashboard', path: '/dashboard', getParentRoute: () => rootRouteImport } as any)
 const CommandCenterRoute = CommandCenterRouteImport.update({ id: '/command-center', path: '/command-center', getParentRoute: () => rootRouteImport } as any)
+const FirmWorkflowRoute = FirmWorkflowRouteImport.update({ id: '/firm-workflow', path: '/firm-workflow', getParentRoute: () => rootRouteImport } as any)
 const LoginRoute = LoginRouteImport.update({ id: '/login', path: '/login', getParentRoute: () => rootRouteImport } as any)
 const PricingRoute = PricingRouteImport.update({ id: '/pricing', path: '/pricing', getParentRoute: () => rootRouteImport } as any)
 const PrivacyRoute = PrivacyRouteImport.update({ id: '/privacy', path: '/privacy', getParentRoute: () => rootRouteImport } as any)
 const ReadinessRoute = ReadinessRouteImport.update({ id: '/readiness', path: '/readiness', getParentRoute: () => rootRouteImport } as any)
+const ReviewQueueRoute = ReviewQueueRouteImport.update({ id: '/review-queue', path: '/review-queue', getParentRoute: () => rootRouteImport } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({ id: '/reset-password', path: '/reset-password', getParentRoute: () => rootRouteImport } as any)
 const SecurityRoute = SecurityRouteImport.update({ id: '/security', path: '/security', getParentRoute: () => rootRouteImport } as any)
 const TermsRoute = TermsRouteImport.update({ id: '/terms', path: '/terms', getParentRoute: () => rootRouteImport } as any)
 const ValidateRoute = ValidateRouteImport.update({ id: '/validate', path: '/validate', getParentRoute: () => rootRouteImport } as any)
+const WorkspaceRoute = WorkspaceRouteImport.update({ id: '/workspace', path: '/workspace', getParentRoute: () => rootRouteImport } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -37,14 +43,17 @@ export interface FileRoutesByFullPath {
   '/converter': typeof ConverterRoute
   '/dashboard': typeof DashboardRoute
   '/command-center': typeof CommandCenterRoute
+  '/firm-workflow': typeof FirmWorkflowRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/review-queue': typeof ReviewQueueRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
+  '/workspace': typeof WorkspaceRoute
 }
 export interface FileRoutesByTo extends FileRoutesByFullPath {}
 export interface FileRoutesById {
@@ -54,14 +63,17 @@ export interface FileRoutesById {
   '/converter': typeof ConverterRoute
   '/dashboard': typeof DashboardRoute
   '/command-center': typeof CommandCenterRoute
+  '/firm-workflow': typeof FirmWorkflowRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/review-queue': typeof ReviewQueueRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
+  '/workspace': typeof WorkspaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -77,14 +89,17 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/converter': { id: '/converter'; path: '/converter'; fullPath: '/converter'; preLoaderRoute: typeof ConverterRouteImport; parentRoute: typeof rootRouteImport }
   '/dashboard': { id: '/dashboard'; path: '/dashboard'; fullPath: '/dashboard'; preLoaderRoute: typeof DashboardRouteImport; parentRoute: typeof rootRouteImport }
   '/command-center': { id: '/command-center'; path: '/command-center'; fullPath: '/command-center'; preLoaderRoute: typeof CommandCenterRouteImport; parentRoute: typeof rootRouteImport }
+  '/firm-workflow': { id: '/firm-workflow'; path: '/firm-workflow'; fullPath: '/firm-workflow'; preLoaderRoute: typeof FirmWorkflowRouteImport; parentRoute: typeof rootRouteImport }
   '/login': { id: '/login'; path: '/login'; fullPath: '/login'; preLoaderRoute: typeof LoginRouteImport; parentRoute: typeof rootRouteImport }
   '/pricing': { id: '/pricing'; path: '/pricing'; fullPath: '/pricing'; preLoaderRoute: typeof PricingRouteImport; parentRoute: typeof rootRouteImport }
   '/privacy': { id: '/privacy'; path: '/privacy'; fullPath: '/privacy'; preLoaderRoute: typeof PrivacyRouteImport; parentRoute: typeof rootRouteImport }
   '/readiness': { id: '/readiness'; path: '/readiness'; fullPath: '/readiness'; preLoaderRoute: typeof ReadinessRouteImport; parentRoute: typeof rootRouteImport }
+  '/review-queue': { id: '/review-queue'; path: '/review-queue'; fullPath: '/review-queue'; preLoaderRoute: typeof ReviewQueueRouteImport; parentRoute: typeof rootRouteImport }
   '/reset-password': { id: '/reset-password'; path: '/reset-password'; fullPath: '/reset-password'; preLoaderRoute: typeof ResetPasswordRouteImport; parentRoute: typeof rootRouteImport }
   '/security': { id: '/security'; path: '/security'; fullPath: '/security'; preLoaderRoute: typeof SecurityRouteImport; parentRoute: typeof rootRouteImport }
   '/terms': { id: '/terms'; path: '/terms'; fullPath: '/terms'; preLoaderRoute: typeof TermsRouteImport; parentRoute: typeof rootRouteImport }
   '/validate': { id: '/validate'; path: '/validate'; fullPath: '/validate'; preLoaderRoute: typeof ValidateRouteImport; parentRoute: typeof rootRouteImport }
+  '/workspace': { id: '/workspace'; path: '/workspace'; fullPath: '/workspace'; preLoaderRoute: typeof WorkspaceRouteImport; parentRoute: typeof rootRouteImport }
 }}
-const rootRouteChildren = { IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute }
+const rootRouteChildren = { IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, FirmWorkflowRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ReviewQueueRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
