@@ -15,6 +15,9 @@ assert.match(route, /\/bulk/);
 assert.match(route, /Preview foundation only/);
 assert.match(route, /Base Preview/);
 assert.match(route, /Alleen Preview/);
+assert.match(route, /const selectedStatusCount = 1/);
+assert.match(route, /\{selectedStatusCount\}/);
+assert.match(route, /client\.status === "ready" \? c\.ready : c\.review/);
 
 // The top-level dashboard handoff is part of the localized workspace shell.
 // Keep all three locale values and the rendered copy lookup under regression.
