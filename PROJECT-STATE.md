@@ -1,6 +1,7 @@
 # Peppol Suite — Project State
 
 ## Current execution checkpoint
+- **2026-09-21 Phase 2 execution:** PR #107 (`feat: preserve accountant client context in review queue`) was re-verified at exact head `b54cf2a3dc761b2c0b892be5f51392f0f6187bb5`; GitHub Actions run #653 (`35567156972`) completed `success`. PR #107 was squash-merged into its isolated Phase 2 base `phase-2/accountant-review-queue` as merge commit `7a1e426f0ce2e2217a458a407c1978415617e866`. This is **not** a production `main` merge.
 - **Current `main` application checkpoint:** `a5acf5bbe91860509420747c0a149b5433128198` (PR #97 mobile sign-up discoverability regression guard merged; production deployment is READY).
 - **P1 Growth evidence third qualification pass:** PR #96 added five further public-source Belgian targets — My Catalyst, Niboo Belgium, EY Belgium, Arnold & Siedsma Belgium, and Guliel — with observed workflow-fit signals and founder-led discovery hypotheses. Research only; no customer contact, outbound, or paid prospecting.
 - **PR #96 exact-head verification:** head `924a9accf6e2a428e1ef2e421903abd08c1df509` passed GitHub Actions run #476 (`35422670597`) with conclusion `success`. Vercel status for the exact PR head was `success` with deployment completed.
@@ -37,7 +38,7 @@
 - **Current main application checkpoint:** `a5acf5bbe91860509420747c0a149b5433128198`; Vercel production deployment `dpl_2LwLLHfe81Rd86bYnQ43y8HRNUbo` is independently observed as `READY` on that exact SHA. The growth-evidence commit `a6cc32e8d70dcf3048c44db0bd5a73bb646e9852` changes internal documentation only and has not been represented as a new application deployment.
 - Public production smoke checks on 2026-09-17 returned HTTP 200 for `/`, `/readiness`, and `/login`.
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
-- **PR #107 latest exact-head CI:** run #649 (`35553905660`) on `002d2a7a836d4eb441ff2e59ce0fd5e92889f1e8` failed at `npm run typecheck`; lint/build/regression gates were skipped. The available job record confirms the failure but does not expose the compiler annotation text through the current connector. A fresh source diagnosis is still required before PR #107 can be called GREEN.
+- **PR #107 exact-head verification:** head `b54cf2a3dc761b2c0b892be5f51392f0f6187bb5` passed GitHub Actions run #653 (`35567156972`) with conclusion `success`; PR #107 was then squash-merged into isolated Phase 2 base `phase-2/accountant-review-queue` as `7a1e426f0ce2e2217a458a407c1978415617e866`. It has not been merged into production `main`.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
