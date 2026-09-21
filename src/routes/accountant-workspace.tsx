@@ -37,7 +37,7 @@ function AccountantWorkspace() {
             <p className="mt-1 font-mono text-xs text-muted">{item.vat}</p>
           </button>)}
         </div>
-        <div className="mt-5 rounded-xl border border-border bg-surface p-4"><p className="text-sm font-medium">{client.name}</p><p className="mt-1 text-sm text-muted">{client.status === "ready" ? c.ready : c.review}</p></div>
+        <div className="mt-5 rounded-xl border border-border bg-surface p-4" aria-live="polite"><p className="text-sm font-medium">{client.name}</p><p className="mt-1 text-sm text-muted">{client.status === "ready" ? c.ready : c.review}</p></div>
       </div>
       <div className="rounded-2xl border border-border bg-elevated p-5">
         <div className="flex items-center gap-2"><FileClock className="size-5 text-accent" /><h2 className="font-display text-2xl">{c.queue}</h2></div>
