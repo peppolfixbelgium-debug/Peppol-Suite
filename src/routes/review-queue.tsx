@@ -57,7 +57,7 @@ function ReviewQueue() {
   const ready = rows.filter((row) => row.status === "ok").length;
 
   if (!hydrated) return <main className="mx-auto max-w-5xl px-4 py-12"><div className="h-64 animate-pulse rounded-2xl bg-surface" /></main>;
-  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{c.title}</h1><p className="mt-3 text-muted">{c.signIn}</p><Button asChild className="mt-6"><Link to="/login">{lang === "fr" ? "Connexion" : lang === "nl" ? "Aanmelden" : "Sign in"} <ArrowRight className="size-4" /></Link></main>;
+  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{c.title}</h1><p className="mt-3 text-muted">{c.signIn}</p><Button asChild className="mt-6"><Link to="/login">{lang === "fr" ? "Connexion" : lang === "nl" ? "Aanmelden" : "Sign in"} <ArrowRight className="size-4" /></Link></Button></main>;
 
   return <main className="mx-auto max-w-5xl px-4 py-10">
     <div className="flex flex-wrap items-end justify-between gap-4">
