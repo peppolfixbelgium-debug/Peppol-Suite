@@ -60,3 +60,4 @@ jobs:
       - run: npm run test:pricing-baseline
       - run: npm run test:peppol-claims
       - run: npm run test:conversion-quality
+      - run: npm run test:accountant-review-queue
