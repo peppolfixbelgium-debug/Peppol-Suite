@@ -40,7 +40,8 @@
     "test:pricing-baseline": "node scripts/pricing-baseline-regression.js",
     "test:peppol-claims": "node scripts/peppol-claims-regression.js",
     "test:conversion-quality": "vite build --ssr scripts/conversion-quality-regression.ts --outDir .conversion-quality-dist && node .conversion-quality-dist/conversion-quality-regression.js",
-    "test:accountant-review-queue": "node scripts/accountant-review-queue-regression.js"
+    "test:accountant-review-queue": "node scripts/accountant-review-queue-regression.js",
+    "test:accountant-workflow": "node scripts/accountant-workflow-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

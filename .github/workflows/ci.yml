@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "compliance-hardening", "auth-database-foundation"]
+    branches: ["main", "compliance-hardening", "auth-database-foundation", "phase-2/**"]
   pull_request:
 
 permissions:
@@ -61,3 +61,4 @@ jobs:
       - run: npm run test:peppol-claims
       - run: npm run test:conversion-quality
       - run: npm run test:accountant-review-queue
+      - run: npm run test:accountant-workflow
