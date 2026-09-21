@@ -22,7 +22,7 @@ function AccountantWorkspace() {
     nl: { kicker:"ACCOUNTANT-WERKRUIMTE", title:"Verwerk klanten zonder de draad kwijt te raken", sub:"Een Phase 2-basis voor herhaalbare workflows. Klantwissel en reviewwachtrij zijn zichtbaar; persistentie en kantoorfacturatie volgen als aparte stappen.", client:"Klant", queue:"Reviewwachtrij", ready:"Klaar voor conversie", review:"Nakijken", open:"Converter openen", bulk:"Bulkconverter openen", accountDashboard:"Accountdashboard", note:"Alleen Preview-basis — dit scherm slaat geen nieuwe klant- of kantoorgegevens op." },
   } as const;
   const c = copy[lang];
-  const reviewCount = CLIENTS.filter((item) => item.status === "review").length;
+  const selectedStatusCount = 1;
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{c.kicker}</p><h1 className="mt-2 max-w-3xl font-display text-4xl tracking-tight">{c.title}</h1><p className="mt-3 max-w-3xl text-muted">{c.sub}</p></div>
@@ -41,8 +41,8 @@ function AccountantWorkspace() {
       </div>
       <div className="rounded-2xl border border-border bg-elevated p-5">
         <div className="flex items-center gap-2"><FileClock className="size-5 text-accent" /><h2 className="font-display text-2xl">{c.queue}</h2></div>
-        <div className="mt-4 flex items-end justify-between rounded-xl border border-border bg-surface p-4"><div><p className="text-3xl font-display">{reviewCount}</p><p className="text-sm text-muted">{c.review}</p></div><Users className="size-7 text-muted" /></div>
-        <div className="mt-4 grid gap-2"><Button asChild><Link to="/converter">{c.open} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline"><Link to="/bulk">{c.bulk} <ArrowRight className="size-4" /></Link></Button></div>
+        <div className="mt-4 flex items-end justify-between rounded-xl border border-border bg-surface p-4"><div><p className="text-3xl font-display">{selectedStatusCount}</p><p className="text-sm text-muted">{client.status === "ready" ? c.ready : c.review}</p></div><Users className="size-7 text-muted" /></div>
+        <div className="mt-4 grid gap-2"><Button asChild><Link to="/converter">{c.open} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline"><Link to="/bulk">{c.bulk} <ArrowRight className="size-4" /></Button></div>
       </div>
     </section>
     <p className="mt-5 rounded-xl border border-border bg-surface px-4 py-3 text-xs text-muted">{c.note}</p>
