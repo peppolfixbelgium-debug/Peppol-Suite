@@ -15,6 +15,13 @@ assert.match(route, /Preview foundation only/);
 assert.match(route, /Base Preview/);
 assert.match(route, /Alleen Preview/);
 
+// The top-level dashboard handoff is part of the localized workspace shell.
+// Keep all three locale values and the rendered copy lookup under regression.
+assert.match(route, /accountDashboard:"Account dashboard"/);
+assert.match(route, /accountDashboard:"Tableau de bord du compte"/);
+assert.match(route, /accountDashboard:"Accountdashboard"/);
+assert.match(route, /\{c\.accountDashboard\}/);
+
 // This Phase 2 slice is intentionally a preview-only foundation. Keep the
 // regression guard explicit so future edits cannot silently introduce browser
 // or backend persistence before the persistence design is approved.
