@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertCircle, ArrowRight, CheckCircle2, Clock3, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { listConversions, type ConversionRow } from "@/lib/peppol/conversions";
 import { usePrefs } from "@/lib/peppol/prefs";
@@ -73,11 +73,11 @@ function ReviewQueue() {
     </section>
     <section className="mt-6 space-y-3">
       {visible.map((row) => <article key={row.id} className="rounded-2xl border border-border bg-elevated p-5"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><p className="font-mono text-xs text-muted">{c.invoice}: {row.invoice_id}</p><h2 className="mt-1 truncate font-medium">{row.supplier || "—"} → {row.customer || "—"}</h2><p className="mt-2 text-sm text-muted">{new Date(row.created_at).toLocaleString(lang === "fr" ? "fr-BE" : lang === "nl" ? "nl-BE" : "en-BE")}</p></div><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${row.status === "ok" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300"}`}>{row.status === "ok" ? <CheckCircle2 className="size-3.5" /> : <AlertCircle className="size-3.5" />}{row.status === "ok" ? c.ok : c.issue}</span></div><div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><span>{row.total} {row.currency}</span>{row.issue_count ? <span className="text-muted">{row.issue_count} {lang === "fr" ? "contrôle(s)" : lang === "nl" ? "controle(s)" : "check(s)"}</span> : null}<Link className="ml-auto inline-flex items-center gap-1 text-accent" to="/dashboard">{c.open}<ArrowRight className="size-4" /></Link></div></article>)}
-      {!visible.length ? <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center"><p className="text-muted">{c.empty}</p><Button asChild className="mt-4"><Link to="/converter">{c.convert}<ArrowRight className="size-4" /></Button></div> : null}
+      {!visible.length ? <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center"><p className="text-muted">{c.empty}</p><Button asChild className="mt-4"><Link to="/converter">{c.convert}<ArrowRight className="size-4" /></Link></Button></div> : null}
     </section>
   </main>;
 }
 
-function Metric({ label, value, icon, active, onClick }: { label: string; value: number; icon: React.ReactNode; active: boolean; onClick: () => void }) {
+function Metric({ label, value, icon, active, onClick }: { label: string; value: number; icon: ReactNode; active: boolean; onClick: () => void }) {
   return <button type="button" onClick={onClick} className={`rounded-2xl border p-4 text-left transition ${active ? "border-accent bg-accent/5" : "border-border bg-elevated hover:border-accent/40"}`}><div className="flex items-center gap-2 text-muted">{icon}<span className="text-xs font-semibold uppercase tracking-wide">{label}</span></div><p className="mt-2 font-display text-3xl">{value}</p></button>;
 }
