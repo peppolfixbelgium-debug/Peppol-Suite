@@ -42,7 +42,7 @@ function AccountantWorkspace() {
       <div className="rounded-2xl border border-border bg-elevated p-5">
         <div className="flex items-center gap-2"><FileClock className="size-5 text-accent" /><h2 className="font-display text-2xl">{c.queue}</h2></div>
         <div className="mt-4 flex items-end justify-between rounded-xl border border-border bg-surface p-4"><div><p className="text-3xl font-display">{selectedStatusCount}</p><p className="text-sm text-muted">{client.status === "ready" ? c.ready : c.review}</p></div><Users className="size-7 text-muted" /></div>
-        <div className="mt-4 grid gap-2"><Button asChild><Link to="/converter">{c.open} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline"><Link to="/bulk">{c.bulk} <ArrowRight className="size-4" /></Button></div>
+        <div className="mt-4 grid gap-2"><Button asChild><Link to="/converter">{c.open} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline"><Link to="/bulk">{c.bulk} <ArrowRight className="size-4" /></Link></Button></div>
       </div>
     </section>
     <p className="mt-5 rounded-xl border border-border bg-surface px-4 py-3 text-xs text-muted">{c.note}</p>
