@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "compliance-hardening", "auth-database-foundation"]
+    branches: ["main", "compliance-hardening", "auth-database-foundation", "phase-2/**"]
   pull_request:
 
 permissions:
