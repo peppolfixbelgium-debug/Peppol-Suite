@@ -26,7 +26,7 @@ function firstAdjacentLabelValue(text: string, label: RegExp, value: RegExp): { 
 
 const INVOICE_NO_PATTERNS = [
   /\b(INV[-/]\d{2,4}[-/]?\d{2,})\b/i,
-  /(?:factuurnummer|factuurnr\.?|invoice\s*(?:number|no\.?|#)|n[°oº]\s*(?:de\s*)?facture|num[eé]ro\s*(?:de\s*)?facture)\s*[:#.\-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i,
+  /(?:factuurnummer|factuurnr\.?|invoice\s*(?:number|no\.?|#)|n[°oº]\s*(?:de\s*)?facture|num[eé]ro\s*(?:de\s*)?facture)\s*[:#\.\-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i,
 ];
 const ISSUE_DATE_PATTERNS = [/(?:factuurdatum|invoice\s*date|issue\s*date|date\s*(?:de\s*)?facture|(?<!verval)\bdate)\s*[:.]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}-\d{2}-\d{2})/i];
 const DUE_DATE_PATTERNS = [/(?:vervaldatum|due\s*date|date\s*[eé]ch[eé]ance|[eé]ch[eé]ance|betaaldatum|payment\s*due)\s*[:.]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}-\d{2}-\d{2})/i];
@@ -47,7 +47,9 @@ function collectVats(text: string): string[] {
 }
 
 function splitParties(text: string): { supplier: string; customer: string } {
-  const match = text.match(/(?:^|\n)\s*(?:klant|client|customer|factuur\s*aan|bill\s*to|facture\s*[aà]|destinataire)\s*[:\-]?\s*/i);
+  // Keep party-label matching on a single line. Using \s* here can cross a newline
+  // and interpret a supplier line such as "FACTURE" + "Atelier ..." as "facture a...".
+  const match = text.match(/(?:^|\n)[ \t]*(?:klant|client|customer|factuur\s*aan|bill[ \t]+to|facture[ \t]+[aà]|destinataire)[ \t]*[:\-]?[ \t]*/i);
   if (!match || match.index === undefined) return { supplier: text, customer: "" };
   return { supplier: text.slice(0, match.index), customer: text.slice(match.index + match[0].length) };
 }
