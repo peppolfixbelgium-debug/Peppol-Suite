@@ -9,6 +9,7 @@ assert.match(route, /createFileRoute\("\/accountant-workspace"\)/);
 assert.match(route, /Client Horizon BV/);
 assert.match(route, /Atelier Nord/);
 assert.match(route, /aria-pressed/);
+assert.match(route, /aria-live="polite"/);
 assert.match(route, /\/converter/);
 assert.match(route, /\/bulk/);
 assert.match(route, /Preview foundation only/);
