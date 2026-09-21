@@ -61,3 +61,10 @@
 
 ## Operating rule
 Execute → verify → commit → record evidence → move to next blocker. Never claim GREEN without verifiable evidence.
+
+
+## Phase 2 execution — current isolated checkpoint
+- Accountant/firm workflow foundation is implemented on the isolated Phase 2 branch, including firm workspace, client switching, review queue, repeat-use workflow, usage visibility, and activation checklist surfaces.
+- Conversion-quality P0 regression is implemented and mandatory CI-verified, including Belgian day-first/ISO dates, amounts, VAT, order references, UBL issue date, and Belgian IBAN extraction.
+- Phase 2 regression coverage includes accountant workflow, review queue, firm workspace, onboarding/activation, trust/security, and Stripe test-mode guardrails.
+- Production `main` remains unchanged by Phase 2. Integration remains gated on exact-head CI, Preview READY, desktop/mobile/localization/auth/data verification, evidence, and Founder acceptance.
