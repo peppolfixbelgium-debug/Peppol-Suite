@@ -61,6 +61,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/review-queue': typeof ReviewQueueRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
@@ -84,6 +85,7 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/pricing': { id: '/pricing'; path: '/pricing'; fullPath: '/pricing'; preLoaderRoute: typeof PricingRouteImport; parentRoute: typeof rootRouteImport }
   '/privacy': { id: '/privacy'; path: '/privacy'; fullPath: '/privacy'; preLoaderRoute: typeof PrivacyRouteImport; parentRoute: typeof rootRouteImport }
   '/readiness': { id: '/readiness'; path: '/readiness'; fullPath: '/readiness'; preLoaderRoute: typeof ReadinessRouteImport; parentRoute: typeof rootRouteImport }
+  '/review-queue': { id: '/review-queue'; path: '/review-queue'; fullPath: '/review-queue'; preLoaderRoute: typeof ReviewQueueRouteImport; parentRoute: typeof rootRouteImport }
   '/reset-password': { id: '/reset-password'; path: '/reset-password'; fullPath: '/reset-password'; preLoaderRoute: typeof ResetPasswordRouteImport; parentRoute: typeof rootRouteImport }
   '/security': { id: '/security'; path: '/security'; fullPath: '/security'; preLoaderRoute: typeof SecurityRouteImport; parentRoute: typeof rootRouteImport }
   '/terms': { id: '/terms'; path: '/terms'; fullPath: '/terms'; preLoaderRoute: typeof TermsRouteImport; parentRoute: typeof rootRouteImport }

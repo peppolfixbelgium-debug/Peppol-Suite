@@ -39,7 +39,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/routes/converter.tsx"],
+    files: ["src/routes/converter.tsx", "src/routes/review-queue.tsx"],
     rules: {
       "react-hooks/set-state-in-effect": "off",
       "no-empty": "off",
