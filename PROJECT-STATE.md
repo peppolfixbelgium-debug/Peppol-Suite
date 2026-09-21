@@ -43,6 +43,7 @@
 - PR #107 current exact-head CI diagnosis: run #645 (`35547079896`) failed at `npm run typecheck` on exact head `a32bdcf4bc93746f53d36888c250df52cdbc97fb`; lint/build/regression gates were skipped. The failing source used `React.ReactNode` without importing the React namespace in `review-queue.tsx`.
 - PR #107 current blocker fix: imported `ReactNode` as a type from `react` and replaced `React.ReactNode` with `ReactNode`; source commit `defded48a5516ef8ddb03e8290bf93a623aa0ec2`.
 - PR #107 regression-script hardening: corrected `scripts/accountant-review-queue-regression.js`, which contained literal `\\n` escape sequences between assertions instead of actual newlines. Source fix commit `3086f9480c1813223458e6b325f6d9a8d138c2ab`. Fresh exact-head CI is required.
+- PR #107 exact-head verification completed: head `28bdcf14e51929bc14d364d705be8eaa1709e540` passed GitHub Actions run #652 (`35560180858`) with conclusion `success`. PR #107 remains open against isolated `phase-2/accountant-review-queue`; no production merge is claimed.
 
 ## Current verification
 - PR #91 exact-head CI: run #454 (`35313081147`) passed successfully on `bfe615eb91593bc29221981246ec5c0b534948c0`.
@@ -55,6 +56,7 @@
 - Founder QA PASS evidence on 2026-09-17 confirms authenticated Account/Profile usage counters, independent bulk usage, single XML result with Copy/Download, 4-document bulk PASS/READY, report/ZIP controls, mobile Sign out, and responsive authenticated flows.
 - PR #102 exact-head CI: run #506 (`35453692294`) passed successfully on `e0e49c1fec0b4f6660be043d82a3c8de15153010`. The later fixture-hardening commit `56eea05090cb91ee796a9e652cef3eece4b59ab4` has no workflow result yet.
 - PR #107 CI: run #638 (`35534815210`) failed at typecheck on merge SHA `f54ab6112d64e321f0476f8b5d1fccf971149775`; run #639 on exact head `24e29fa22c5291eb248fc5f9670f10230012cd21` passed typecheck but failed lint; run #641 on exact head `7ab296dbf453e5e384dac81cb96f40069dfbdb17` passed typecheck but failed lint; run #645 on exact head `a32bdcf4bc93746f53d36888c250df52cdbc97fb` failed typecheck because `React.ReactNode` was not available; source fix `defded48a5516ef8ddb03e8290bf93a623aa0ec2` imports `ReactNode` directly. Run #647 on exact head `4cf1a49ecc2c065b294918395fd3c6f48207b759` again failed at typecheck; the available job record confirms typecheck failed and all later gates were skipped. Fresh exact-head CI after commit `3086f9480c1813223458e6b325f6d9a8d138c2ab` is required.
+- PR #107 latest exact-head CI: run #652 (`35560180858`) completed successfully on `28bdcf14e51929bc14d364d705be8eaa1709e540`. This clears the PR's CI verification gate; it does not authorize production merge.
 
 ## Launch posture
 - Pricing baseline is unchanged: Pro €14.90/month or €149/year; Business €44.90/month or €449/year; 16.7% annual discount. No live billing activation.
