@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus, Users, AlertTriangle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/local";
 import { getWorkspaceClients, saveWorkspaceClients, type WorkspaceClient } from "@/lib/peppol/client-workspace";
@@ -11,17 +11,18 @@ export const Route = createFileRoute("/workspace")({ component: WorkspacePage })
 function WorkspacePage() {
   const user = useAuth((s) => s.user);
   const { mode } = useAppMode();
-  const [clients, setClients] = useState<WorkspaceClient[]>([]);
+  void refresh;
+  const [refresh, setRefresh] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
-  useEffect(() => { if (user) setClients(getWorkspaceClients(user.id)); }, [user]);
+  const clients = user ? getWorkspaceClients(user.id) : [];
 
   function addClient() {
     const value = name.trim();
     if (!value || !user) return;
     const next = [...clients, { id: crypto.randomUUID(), name: value, email: email.trim() || undefined }];
-    setClients(next); saveWorkspaceClients(user.id, next); setName(""); setEmail("");
+    saveWorkspaceClients(user.id, next); setRefresh((value) => value + 1); setName(""); setEmail("");
   }
 
   if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><Users className="mx-auto size-8 text-accent" /><h1 className="mt-4 font-display text-3xl">Accountant Workspace</h1><p className="mt-2 text-muted">Sign in to manage multiple clients.</p></main>;
