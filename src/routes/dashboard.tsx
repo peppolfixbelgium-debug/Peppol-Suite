@@ -41,28 +41,6 @@ function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string
   </div>;
 }
 
-function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string) => string }) {
-  const [client, setClient] = useState("all");
-  const clients = useMemo(() => Array.from(new Set(rows.map((row) => row.customer.trim()).filter(Boolean))).sort(), [rows]);
-  const filtered = useMemo(() => client === "all" ? rows : rows.filter((row) => row.customer.trim() === client), [rows, client]);
-  const review = filtered.filter((row) => row.status !== "ok");
-  const ready = filtered.filter((row) => row.status === "ok");
-  return <div className="mt-5">
-    <div className="flex flex-wrap items-center gap-2">
-      <label className="text-sm font-medium" htmlFor="firm-client-filter">{tx("client_context")}</label>
-      <select id="firm-client-filter" value={client} onChange={(event) => setClient(event.target.value)} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
-        <option value="all">{tx("all_clients")}</option>
-        {clients.map((name) => <option key={name} value={name}>{name}</option>)}
-      </select>
-      <span className="ml-auto text-xs text-muted">{review.length} {tx("needs_review")} · {ready.length} {tx("ready")}</span>
-    </div>
-    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      <div className="rounded-xl border border-border bg-surface p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{tx("review_queue")}</p><p className="mt-1 font-display text-2xl">{review.length}</p>{review.slice(0, 3).map((row) => <div key={row.id} className="mt-3 rounded-lg border border-border p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono text-xs">{row.invoice_id}</span><span className="text-xs text-muted">{row.issue_count ?? 0} {tx("issues")}</span></div><p className="mt-1 truncate text-sm">{row.customer || tx("unknown_client")}</p></div>)}</div>
-      <div className="rounded-xl border border-border bg-surface p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{tx("ready_queue")}</p><p className="mt-1 font-display text-2xl">{ready.length}</p>{ready.slice(0, 3).map((row) => <div key={row.id} className="mt-3 rounded-lg border border-border p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono text-xs">{row.invoice_id}</span><span className="text-xs text-muted">{tx("ready")}</span></div><p className="mt-1 truncate text-sm">{row.customer || tx("unknown_client")}</p></div>)}</div>
-    </div>
-  </div>;
-}
-
 function Dashboard() {
   const lang = usePrefs((s) => s.lang); const tx = (key: string) => pageText(lang, key); const { user, hydrated, signOut } = useAuth(); const navigate = useNavigate();
   const [rows, setRows] = useState<ConversionRow[]>([]); const [historyFilter, setHistoryFilter] = useState<"all" | "review" | "ready">("all"); const [usage, setUsage] = useState<Usage | null>(null); const [deleting, setDeleting] = useState(false); const [signingOut, setSigningOut] = useState(false); const [daysUntilReset, setDaysUntilReset] = useState(1);
