@@ -16,7 +16,7 @@ assert.match(source, /row\.status === "ok"/);
 assert.match(source, /CLIENTS_KEY/);
 assert.match(source, /storageKey/);
 assert.match(source, /user\\?\\.id/);
-assert.match(source, /localStorage\\.setItem\\(storageKey/);
+assert.match(source, /localStorage\.setItem\(storageKey/);
 assert.match(source, /id="phase2-review-queue"/);
 assert.match(source, /href="#phase2-review-queue"/);
 assert.doesNotMatch(source, /to="\/review-queue"/);
