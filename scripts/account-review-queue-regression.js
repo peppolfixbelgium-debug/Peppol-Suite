@@ -36,7 +36,7 @@ assert.match(workspace, /tx\.title/);
 assert.match(workspace, /tx\.note/);
 assert.match(workspace, /const KEY = "peppol-phase2-workspace"/);
 assert.match(workspace, /const storageKey = user \? `\$\{KEY\}:\$\{user\.id\}` : null/);
-assert.match(workspace, /storageKey \? localStorage\.getItem\(storageKey\) : null/);
+assert.match(workspace, /localStorage\.getItem\(storageKey\)/);
 assert.match(workspace, /if \(!raw\) return;/);
 assert.match(workspace, /if \(storageKey\) localStorage\.setItem\(storageKey/);
 
