@@ -41,7 +41,7 @@ function ReviewQueue() {
 
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">PHASE 2 · P0</p><h1 className="mt-2 font-display text-4xl tracking-tight">{tx.title}</h1><p className="mt-2 max-w-2xl text-muted">{tx.sub}</p></div>
+      <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">ACCOUNTANT WORKFLOW</p><h1 className="mt-2 font-display text-4xl tracking-tight">{tx.title}</h1><p className="mt-2 max-w-2xl text-muted">{tx.sub}</p></div>
       <div className="flex gap-2"><Button asChild variant="outline"><Link to="/bulk">{tx.bulk}</Link></Button><Button type="button" variant="outline" onClick={() => void refresh()} disabled={loading}><RotateCcw className={loading ? "size-4 animate-spin" : "size-4"} />{tx.refresh}</Button></div>
     </div>
 
