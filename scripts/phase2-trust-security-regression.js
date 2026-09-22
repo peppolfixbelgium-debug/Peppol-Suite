@@ -5,6 +5,16 @@ const auth = fs.readFileSync("api/_lib/auth.ts", "utf8");
 const conversions = fs.readFileSync("api/conversions.ts", "utf8");
 const privacy = fs.readFileSync("src/lib/peppol/privacy-copy.ts", "utf8");
 const legal = fs.readFileSync("docs/LEGAL-LAUNCH-CHECKLIST.md", "utf8");
+const productionUi = [
+  fs.readFileSync("src/routes/workspace.tsx", "utf8"),
+  fs.readFileSync("src/routes/review-queue.tsx", "utf8"),
+  fs.readFileSync("src/routes/firm-workflow.tsx", "utf8"),
+  fs.readFileSync("src/routes/dashboard.tsx", "utf8"),
+  fs.readFileSync("src/components/firm-workspace.tsx", "utf8"),
+  fs.readFileSync("src/components/activation-checklist.tsx", "utf8"),
+  fs.readFileSync("src/components/accountant-workflow-panel.tsx", "utf8"),
+  fs.readFileSync("src/lib/peppol/page-copy.ts", "utf8"),
+].join("\n");
 
 const checks = [
   ["HttpOnly session cookie", auth.includes("HttpOnly") && auth.includes("SameSite=Lax")],
@@ -17,6 +27,7 @@ const checks = [
   ["security audit event on deletion", conversions.includes("conversion_history_deleted")],
   ["live payment disclosure", legal.includes("Live payment processing is disabled") && privacy.includes("paymentsBody")],
   ["professional GDPR gate", legal.toLowerCase().includes("professional review") || legal.includes("Professional")],
+  ["no customer-facing development labels", !/(Phase 2|preview-only|P0 ·|P1 ·|P2 ·|IN DEVELOPMENT|BUILDING|Open Preview|admin test mode|data model)/i.test(productionUi)],
 ];
 
 const failed = checks.filter(([, ok]) => !ok);
