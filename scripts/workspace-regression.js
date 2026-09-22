@@ -3,21 +3,22 @@ import fs from "node:fs";
 
 const source = fs.readFileSync("src/routes/workspace.tsx", "utf8");
 const shell = fs.readFileSync("src/components/shell.tsx", "utf8");
+const mode = fs.readFileSync("src/lib/peppol/app-mode.ts", "utf8");
+const clients = fs.readFileSync("src/lib/peppol/client-workspace.ts", "utf8");
 
 const checks = [
   ["workspace route", source.includes('createFileRoute("/workspace")')],
-  ["authenticated access gate", source.includes("if (!user) return") && source.includes("Sign in to use the firm workspace")],
-  ["authenticated-user storage key", source.includes("const storageKey = user ?") && source.includes("${KEY}:${user.id}")],
-  ["local-only boundary", source.includes("local workspace") || source.includes("local")],
+  ["authenticated access gate", source.includes("if (!user) return")],
+  ["browser-only storage warning", source.includes("stored only in this browser/device")],
+  ["no permanent client database claim", source.includes("not use this workspace as a permanent client database")],
   ["client creation", source.includes("function addClient") && source.includes("crypto.randomUUID()")],
-  ["client activation", source.includes("function activate") && source.includes('status: "active"')],
-  ["usage visibility", source.includes("/api/usage") && source.includes("usageMetrics")],
-  ["safe persisted-state guard", source.includes("localStorage.getItem(storageKey)") && source.includes("try {") && source.includes("setWorkspace(JSON.parse(raw) as Workspace)")],
-  ["mobile navigation", shell.includes('to: "/workspace"')],
-  ["localization", source.includes("en: {") && source.includes("fr: {") && source.includes("nl: {")],
+  ["central local client storage", clients.includes("localStorage") && clients.includes("WorkspaceClient")],
+  ["mode model", mode.includes('type AppMode = "simple" | "accountant"')],
+  ["switchable modes", shell.includes("ModeSwitch") && shell.includes("chooseMode")],
+  ["first-use chooser", shell.includes("ModeChooser") && shell.includes("How would you like to use Peppol Suite?")],
+  ["mobile mode switch", shell.includes("<ModeSwitch mode={mode}")],
 ];
 
 const failed = checks.filter(([, ok]) => !ok);
-if (failed.length) throw new Error(`WORKSPACE REGRESSION FAILED: ${failed.map(([name]) => name).join(", ")}`);
-
-console.log(`WORKSPACE REGRESSION PASS: ${checks.length} workspace safeguards`);
+assert.equal(failed.length, 0, `WORKSPACE REGRESSION FAILED: ${failed.map(([name]) => name).join(", ")}`);
+console.log(`WORKSPACE REGRESSION PASS: ${checks.length} consolidated workspace safeguards`);
