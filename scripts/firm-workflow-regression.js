@@ -10,7 +10,7 @@ const required = [
   ["review queue", route.includes("reviewRows") && route.includes("tx.queue")],
   ["usage visibility", route.includes("quota.bulkUsed") && route.includes("quota.bulkLimit")],
   ["account scoped data", route.includes("listConversions()") && route.includes("fetchQuota()")],
-  ["user-scoped client metadata", route.includes("const storageKey = user ? `peppol-suite:firm-clients:${user.id}` : null") && route.includes("localStorage.getItem(storageKey)") && route.includes("localStorage.setItem(storageKey")],
+  ["shared account client metadata", route.includes("const storageKey = user ? `peppol-phase2-workspace:${user.id}` : null") && route.includes("JSON.parse(saved)") && route.includes("typeof item === \"string\"") && route.includes("setClients(next)")],
   ["mobile navigation", shell.includes('to: "/firm-workflow"') && shell.includes("navLabel")],
 ];
 
