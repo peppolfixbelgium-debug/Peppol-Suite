@@ -101,8 +101,7 @@ function BulkPage() {
     }
     setRows(next); void fetchQuota().then(setQuota).catch(() => undefined); setBusy(false);
   }
-  async function zipAll() { const zip = new JSZip(); const summary = ["file,status,xml"]; const used = new Set<string>(); for (const row of rows) { const output = row.xml && row.invoice ? uniqueFilename(row.invoice, used) : ""; if (row.xml && output) zip.file(output, row.xml); summary.push([row.name, row.status, output].map(csvCell).join("
-")); } zip.file("summary.csv", summary.join("
+  async function zipAll() { const zip = new JSZip(); const summary = ["file,status,xml"]; const used = new Set<string>(); for (const row of rows) { const output = row.xml && row.invoice ? uniqueFilename(row.invoice, used) : ""; if (row.xml && output) zip.file(output, row.xml); summary.push([row.name, row.status, output].map(csvCell).join("\\n")); } zip.file("summary.csv", summary.join("
 ")); downloadBlob("peppol-bulk.zip", await zip.generateAsync({ type: "blob" })); }
   function downloadReport() { const blocking = new Map<string, number>(); for (const row of rows) for (const code of row.blockingCodes ?? []) blocking.set(code, (blocking.get(code) ?? 0) + 1); const ready = rows.filter(isReady).length; const unreadable = rows.filter(isUnreadable).length; const notInvoice = rows.filter(isNotInvoice).length; const blocked = rows.length - ready - unreadable - notInvoice; const lines = [["metric", "count"], [copy.readyCount, String(ready)], [copy.blockedCount, String(blocked)], [copy.invalidCount, String(unreadable)], [copy.noInvoiceCount, String(notInvoice)], [], [copy.blockingIssues, "count"], ...[...blocking.entries()].sort((a, b) => b[1] - a[1]).map(([code, count]) => [code, String(count)]), [], ["file", "status"], ...rows.map((row) => [row.name, row.status])]; downloadBlob("peppol-bulk-readiness-report.csv", new Blob([lines.map((line) => line.map(csvCell).join(",")).join("
 ")], { type: "text/csv;charset=utf-8" })); }
