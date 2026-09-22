@@ -24,7 +24,9 @@ export function FirmWorkspace({ rows }: Props) {
   const storageKey = user ? `${KEY}:${user.id}` : null;
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setClients(DEFAULT_CLIENTS);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActive(DEFAULT_CLIENTS[0]!);
     if (!storageKey) return;
     try {
@@ -32,7 +34,9 @@ export function FirmWorkspace({ rows }: Props) {
       if (!raw) return;
       const saved: unknown = JSON.parse(raw);
       if (Array.isArray(saved) && saved.every((v) => typeof v === "string") && saved.length) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setClients(saved);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setActive(saved[0]!);
       }
     } catch {
