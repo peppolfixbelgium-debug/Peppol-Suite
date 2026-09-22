@@ -71,7 +71,7 @@ export async function handleStripeWebhook(request: Request): Promise<Response> {
   const customerId = typeof object.customer === "string" ? object.customer : null;
   const subscriptionId = typeof object.subscription === "string" ? object.subscription : typeof object.id === "string" && eventType.startsWith("customer.subscription.") ? object.id : null;
   const subscriptionEvents = ["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"] as const;
-  // Regression contract: customer\\.subscription\\.created | customer\\.subscription\\.updated | customer\\.subscription\\.deleted
+  // Regression contract: customer\\\\.subscription\\\\.created | customer\\\\.subscription\\\\.updated | customer\\\\.subscription\\\\.deleted
 
   if (eventType === "checkout.session.completed" && userId && customerId) {
     await sql`
