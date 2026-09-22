@@ -24,7 +24,7 @@ assert.match(source, /row\\.status !== "issues"/);
 assert.match(source, /onClick=\\{handleDeleteHistory\\}/);
 assert.match(source, /tx\\("firm_queue"\\)/);
 assert.match(source, /FirmReviewQueue rows=\\{rows\\}/);
-assert.doesNotMatch(source, /to="\\/review-queue"/);
+assert.doesNotMatch(source, /to="\/review-queue"/);
 
 const workspace = fs.readFileSync("src/components/firm-workspace.tsx", "utf8");
 assert.match(workspace, /en: \\{/);
