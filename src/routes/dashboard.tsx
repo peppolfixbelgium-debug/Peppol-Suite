@@ -9,7 +9,6 @@ import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/local";
 import { ActivationChecklist } from "@/components/activation-checklist";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 type Usage = { conversions: { used: number; limit: number }; bulk: { used: number; limit: number }; adminTestMode?: boolean };
