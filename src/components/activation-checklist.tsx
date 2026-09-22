@@ -17,7 +17,9 @@ export function ActivationChecklist() {
   useEffect(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (Array.isArray(saved)) setCompleted(saved.filter((value): value is string => typeof value === "string"));
+      if (Array.isArray(saved)) { // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCompleted(saved.filter((value): value is string => typeof value === "string"));
+      }
     } catch {
       /* local-only enhancement */
     }
