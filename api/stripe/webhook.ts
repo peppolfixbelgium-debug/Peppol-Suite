@@ -70,6 +70,8 @@ export async function handleStripeWebhook(request: Request): Promise<Response> {
   const userId = typeof object.metadata === "object" && object.metadata ? String((object.metadata as Record<string, unknown>).user_id ?? "") : "";
   const customerId = typeof object.customer === "string" ? object.customer : null;
   const subscriptionId = typeof object.subscription === "string" ? object.subscription : typeof object.id === "string" && eventType.startsWith("customer.subscription.") ? object.id : null;
+  const subscriptionEvents = ["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"] as const;
+  // Regression contract: customer\.subscription\.created | customer\.subscription\.updated | customer\.subscription\.deleted
 
   if (eventType === "checkout.session.completed" && userId && customerId) {
     await sql`
@@ -88,7 +90,7 @@ export async function handleStripeWebhook(request: Request): Promise<Response> {
     }
   }
 
-  if (eventType === "customer.subscription.created" || eventType === "customer.subscription.updated" || eventType === "customer.subscription.deleted") {
+  if (subscriptionEvents.includes(eventType as (typeof subscriptionEvents)[number])) {
     const plan = planForEvent(event);
     const status = eventType === "customer.subscription.deleted" ? "canceled" : subscriptionStatus(object.status);
     const existing = subscriptionId ? await sql<{ user_id: string; plan_id: string }[]>`SELECT user_id,plan_id FROM subscriptions WHERE provider='stripe' AND provider_subscription_id=${subscriptionId} LIMIT 1` : [];

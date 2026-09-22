@@ -1,0 +1,16 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const panel = fs.readFileSync("src/components/accountant-workflow-panel.tsx", "utf8");
+const bulk = fs.readFileSync("src/routes/bulk.tsx", "utf8");
+assert.match(panel, /Client context & review queue/);
+assert.match(panel, /const storageKey = user \? `\$\{CLIENT_KEY\}:\$\{user\.id\}` : CLIENT_KEY/);
+assert.match(panel, /localStorage\.setItem\(storageKey, next\)/);
+assert.match(panel, /localStorage\.removeItem\(storageKey\)/);
+assert.match(panel, /showReviewOnly \? tx\.queue : tx\.current/);
+assert.match(panel, /P0 · ACCOUNTANT WORKFLOW/);
+assert.match(panel, /fr:/);
+assert.match(panel, /nl:/);
+assert.doesNotMatch(panel, /fetch\(|axios|\/api\//);
+assert.match(bulk, /AccountantWorkflowPanel/);
+assert.match(bulk, /<AccountantWorkflowPanel rows=\{rows\} \/>/);
+console.log("ACCOUNTANT WORKFLOW REGRESSION PASS: account-scoped client context + localized review queue");
