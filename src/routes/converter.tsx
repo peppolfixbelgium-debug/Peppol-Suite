@@ -16,6 +16,8 @@ import { validateInvoice } from "@/lib/peppol/validate";
 import { buildUblXml, suggestedFilename } from "@/lib/peppol/xml";
 import { useAuth } from "@/lib/auth/local";
 import { cn, downloadBlob } from "@/lib/utils";
+import { getWorkspaceClients, type WorkspaceClient } from "@/lib/peppol/client-workspace";
+import { suggestedClient } from "@/components/client-picker";
 
 type Search = { sample?: boolean };
 const READINESS_HANDOFF_KEY = "peppol-readiness-handoff";
@@ -57,6 +59,9 @@ function ConverterPage() {
   const [tab, setTab] = useState<"pdf" | "fields" | "xml">("pdf");
   const [conversionReady, setConversionReady] = useState(false);
   const [converting, setConverting] = useState(false);
+  const [clientSuggestion, setClientSuggestion] = useState<WorkspaceClient | null>(null);
+  const [selectedClient, setSelectedClient] = useState<WorkspaceClient | null>(null);
+  const [clientChoiceOpen, setClientChoiceOpen] = useState(false);
   const [checked, setChecked] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -128,6 +133,11 @@ function ConverterPage() {
     }
 
     const nextData = extractInvoice(extracted.fullText);
+    const clients = getWorkspaceClients(user?.id);
+    const suggestion = suggestedClient(clients, nextData.customerName.value);
+    setClientSuggestion(suggestion);
+    setSelectedClient(null);
+    setClientChoiceOpen(Boolean(suggestion));
     setData(nextData);
     setFileName(file.name);
     setChecked(true);
@@ -208,6 +218,8 @@ function ConverterPage() {
         <p className="text-sm text-muted">{t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
       </div>
 
+      <div className="mt-4 text-xs text-muted">{selectedClient ? `Client: ${selectedClient.name}` : "No client selected — you can continue without a client."}</div>
+
       <div className="mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden">
         {(["pdf", "fields", "xml"] as const).map((id) => (
           <button key={id} type="button" onClick={() => setTab(id)} className={cn("h-11 flex-1 rounded-md text-sm", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
@@ -216,7 +228,8 @@ function ConverterPage() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Possible client found</p><h2 className="mt-1 font-display text-xl">We found {clientSuggestion.name}</h2><p className="mt-1 text-sm text-muted">Is this the client you want to process this invoice for?</p><div className="mt-4 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); setClientChoiceOpen(false); }}>Confirm client</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); setClientChoiceOpen(false); }}>Choose another / continue without client</Button></div></section> : null}
+<div className="mt-6 grid gap-4 lg:grid-cols-3">
         <section className={cn("rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <h2 className="text-sm font-medium">{t(lang, "drop_title")}</h2>
           <p className="mt-1 text-xs text-muted">{t(lang, "drop_hint")}</p>
