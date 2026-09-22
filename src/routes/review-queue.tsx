@@ -28,6 +28,7 @@ function ReviewQueue() {
     try { setRows(await listConversions()); } finally { setLoading(false); }
   }
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => { if (hydrated && user) void refresh(); }, [hydrated, user]);
 
   const clients = useMemo(() => Array.from(new Set(rows.map((r) => r.customer).filter(Boolean))).sort((a,b)=>a.localeCompare(b)), [rows]);
