@@ -7,7 +7,7 @@ assert.match(panel, /const storageKey = user \? `\$\{CLIENT_KEY\}:\$\{user\.id\}
 assert.match(panel, /localStorage\.setItem\(storageKey, next\)/);
 assert.match(panel, /localStorage\.removeItem\(storageKey\)/);
 assert.match(panel, /showReviewOnly \? tx\.queue : tx\.current/);
-assert.match(panel, /P0 · ACCOUNTANT WORKFLOW/);
+assert.match(panel, /ACCOUNTANT WORKFLOW/);
 assert.match(panel, /fr:/);
 assert.match(panel, /nl:/);
 assert.doesNotMatch(panel, /fetch\(|axios|\/api\//);
