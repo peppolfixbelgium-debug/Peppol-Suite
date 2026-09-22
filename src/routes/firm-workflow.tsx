@@ -88,21 +88,30 @@ function FirmWorkflow() {
   const [rows, setRows] = useState<ConversionRow[]>([]);
   const [quota, setQuota] = useState<QuotaState>({ used: 0, limit: 0, remaining: 0 });
   const [loading, setLoading] = useState(false);
-  const storageKey = user ? `peppol-suite:firm-clients:${user.id}` : null;
+  // Keep the firm workflow and the dashboard's Firm Workspace on the same
+  // account-scoped client list. The dashboard stores client names locally as
+  // strings; the workflow adapts them into its selectable client shape.
+  const storageKey = user ? `peppol-phase2-workspace:${user.id}` : null;
 
   useEffect(() => {
     if (!storageKey) return;
     try {
       const saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Client[];
-        if (Array.isArray(parsed) && parsed.every((item) => typeof item?.id === "string" && typeof item?.name === "string")) {
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setClients(parsed);
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setSelected(parsed.some((item) => item.id === "all") ? "all" : parsed[0]?.id ?? "all");
-        }
-      }
+      if (!saved) return;
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed) || !parsed.length) return;
+
+      const names = parsed
+        .map((item) => typeof item === "string" ? item : (item && typeof item === "object" && typeof (item as { name?: unknown }).name === "string" ? (item as { name: string }).name : ""))
+        .map((name) => name.trim())
+        .filter(Boolean);
+      if (!names.length) return;
+
+      const next: Client[] = [{ id: "all", name: "All clients" }, ...names.filter((name) => name !== "All clients").map((name) => ({ id: name, name }))];
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setClients(next);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelected("all");
     } catch {
       // Keep deterministic defaults when local workspace metadata is unavailable.
     }
