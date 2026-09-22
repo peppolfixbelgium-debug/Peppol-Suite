@@ -48,11 +48,18 @@ function looksLikeInvoice(text: string): boolean {
   return strongIdentity && markers.invoice && supportingMarkers >= 2 && /\d/.test(normalized);
 }
 
+const clientCopy = {
+  en: { title: "Client for this invoice", optional: "Optional. Choose a client before upload, or let the invoice suggest one after extraction.", manage: "Manage clients", selected: "Selected client", found: "Possible client found", foundQuestion: "We found {name}. Is this the client you want to process this invoice for?", confirm: "Confirm client", continue: "Continue without client" },
+  fr: { title: "Client pour cette facture", optional: "Facultatif. Choisissez un client avant l’import ou laissez la facture en suggérer un après extraction.", manage: "Gérer les clients", selected: "Client sélectionné", found: "Client possible trouvé", foundQuestion: "Nous avons trouvé {name}. Est-ce le client pour lequel vous voulez traiter cette facture ?", confirm: "Confirmer le client", continue: "Continuer sans client" },
+  nl: { title: "Klant voor deze factuur", optional: "Optioneel. Kies een klant vóór het uploaden of laat de factuur er na extractie één voorstellen.", manage: "Klanten beheren", selected: "Geselecteerde klant", found: "Mogelijke klant gevonden", foundQuestion: "We hebben {name} gevonden. Is dit de klant waarvoor u deze factuur wilt verwerken?", confirm: "Klant bevestigen", continue: "Doorgaan zonder klant" },
+} as const;
+
 function ConverterPage() {
   const lang = usePrefs((s) => s.lang);
   const user = useAuth((s) => s.user);
   const { sample, client: clientId } = Route.useSearch();
   const { mode } = useAppMode();
+  const clientText = clientCopy[lang];
   const [data, setData] = useState<InvoiceData>(EMPTY_INVOICE);
   const [fileName, setFileName] = useState<string | null>(null);
   const [progress, setProgress] = useState<PdfProgress | null>(null);
@@ -233,17 +240,17 @@ function ConverterPage() {
         <section className="mt-5 rounded-2xl border border-border bg-elevated p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold">Client for this invoice</h2>
-              <p className="mt-1 text-xs text-muted">Optional. Choose a client before processing, or let the invoice suggest one after extraction.</p>
+              <h2 className="text-sm font-semibold">{clientText.title}</h2>
+              <p className="mt-1 text-xs text-muted">{clientText.optional}</p>
             </div>
-            <Link to="/workspace" className="text-xs font-medium text-accent hover:underline">Manage clients</Link>
+            <Link to="/workspace" className="text-xs font-medium text-accent hover:underline">{clientText.manage}</Link>
           </div>
           <div className="mt-3">
             <ClientPicker value={selectedClient} onChange={(client) => { setSelectedClient(client); if (user) setSelectedWorkspaceClient(user.id, client?.id ?? null); }} />
           </div>
         </section>
       ) : null}
-      {mode === "accountant" && selectedClient ? <div className="mt-2 text-xs text-accent">Selected client: {selectedClient.name}</div> : null}
+      {mode === "accountant" && selectedClient ? <div className="mt-2 text-xs text-accent">{clientText.selected}: {selectedClient.name}</div> : null}
 
       <div className="mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden">
         {(["pdf", "fields", "xml"] as const).map((id) => (
@@ -253,7 +260,7 @@ function ConverterPage() {
         ))}
       </div>
 
-      {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Possible client found</p><h2 className="mt-1 font-display text-xl">We found {clientSuggestion.name}</h2><p className="mt-1 text-sm text-muted">Is this the client you want to process this invoice for?</p><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>Confirm client</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>Continue without client</Button></div></section> : null}
+      {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
 <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <section className={cn("rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <h2 className="text-sm font-medium">{t(lang, "drop_title")}</h2>
