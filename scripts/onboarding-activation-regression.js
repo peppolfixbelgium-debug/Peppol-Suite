@@ -14,7 +14,7 @@ assert.ok(checklist.includes("window.localStorage.setItem(STORAGE_KEY"), "onboar
 assert.ok(checklist.includes("try {"), "onboarding regression: malformed local state must be safely ignored");
 assert.ok(checklist.includes("aria-pressed={isDone}"), "onboarding regression: activation toggle accessibility missing");
 assert.ok(checklist.includes("Progress is stored only in this browser"), "onboarding regression: local-only data handling disclosure missing");
-assert.ok(checklist.includes("PHASE 2 · ACTIVATION"), "onboarding regression: activation surface label missing");
+assert.ok(checklist.includes("GETTING STARTED"), "onboarding regression: activation surface label missing");
 assert.ok(checklist.includes("Get to your first useful result"), "onboarding regression: activation heading missing");
 assert.ok(checklist.includes("done === STEPS.length"), "onboarding regression: completion state missing");
 
