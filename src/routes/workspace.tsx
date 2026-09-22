@@ -32,7 +32,9 @@ function WorkspacePage() {
   const storageKey = user ? `${KEY}:${user.id}` : null;
 
   useEffect(() => {
-    try { const raw = storageKey ? localStorage.getItem(storageKey) : null; if (raw) setWorkspace(JSON.parse(raw) as Workspace); } catch {}
+    try { const raw = storageKey ? localStorage.getItem(storageKey) : null; if (raw) { // eslint-disable-next-line react-hooks/set-state-in-effect
+      setWorkspace(JSON.parse(raw) as Workspace);
+    } } catch { /* local-only enhancement */ }
     if (user) void fetch("/api/usage", { credentials: "include" }).then((r) => r.ok ? r.json() as Promise<Usage> : null).then(setUsage).catch(() => setUsage(null));
   }, [user, storageKey]);
 
