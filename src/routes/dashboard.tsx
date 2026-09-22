@@ -19,7 +19,27 @@ function planName(planId: string): string { if (planId === "business") return "B
 function planDetails(planId: string) { return PRICING.tiers.find((tier) => tier.id === planId) ?? PRICING.tiers[0]; }
 function UsageCard({ label, used, limit, remainingLabel }: { label: string; used: number; limit: number; remainingLabel: string }) { const remaining = Math.max(0, limit - used); const percent = limit > 0 ? Math.min(100, (used / limit) * 100) : 0; return <div className="rounded-xl border border-border bg-surface p-4"><div className="flex items-center justify-between gap-3"><p className="text-sm font-medium">{label}</p><p className="text-sm text-muted">{used.toLocaleString()} / {limit.toLocaleString()}</p></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-border" aria-hidden="true"><div className="h-full rounded-full bg-accent" style={{ width: `${percent}%` }} /></div><p className="mt-2 text-xs text-muted">{remaining.toLocaleString()} {remainingLabel}</p></div>; }
 
-function ActivationStep({ done, step, title, detail, href, action }: { done: boolean; step: string; title: string; detail: string; href: "/converter" | "/readiness"; action: string }) { return <article className="rounded-xl border border-border bg-elevated p-4"><div className="flex items-center gap-2">{done ? <CheckCircle2 className="size-5 text-accent" aria-hidden="true" /> : <span className="flex size-5 items-center justify-center rounded-full border border-border text-[11px] font-semibold">{step}</span>}<h3 className="font-medium">{title}</h3></div><p className="mt-2 text-sm text-muted">{detail}</p><Button asChild variant="outline" size="sm" className="mt-4"><Link to={href}>{action} <ArrowRight className="size-4" /></Link></Button></article>; }
+function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string) => string }) {
+  const [client, setClient] = useState("all");
+  const clients = useMemo(() => Array.from(new Set(rows.map((row) => row.customer.trim()).filter(Boolean))).sort(), [rows]);
+  const filtered = useMemo(() => client === "all" ? rows : rows.filter((row) => row.customer.trim() === client), [rows, client]);
+  const review = filtered.filter((row) => row.status !== "ok");
+  const ready = filtered.filter((row) => row.status === "ok");
+  return <div className="mt-5">
+    <div className="flex flex-wrap items-center gap-2">
+      <label className="text-sm font-medium" htmlFor="firm-client-filter">{tx("client_context")}</label>
+      <select id="firm-client-filter" value={client} onChange={(event) => setClient(event.target.value)} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
+        <option value="all">{tx("all_clients")}</option>
+        {clients.map((name) => <option key={name} value={name}>{name}</option>)}
+      </select>
+      <span className="ml-auto text-xs text-muted">{review.length} {tx("needs_review")} · {ready.length} {tx("ready")}</span>
+    </div>
+    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="rounded-xl border border-border bg-surface p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{tx("review_queue")}</p><p className="mt-1 font-display text-2xl">{review.length}</p>{review.slice(0, 3).map((row) => <div key={row.id} className="mt-3 rounded-lg border border-border p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono text-xs">{row.invoice_id}</span><span className="text-xs text-muted">{row.issue_count ?? 0} {tx("issues")}</span></div><p className="mt-1 truncate text-sm">{row.customer || tx("unknown_client")}</p></div>)}</div>
+      <div className="rounded-xl border border-border bg-surface p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{tx("ready_queue")}</p><p className="mt-1 font-display text-2xl">{ready.length}</p>{ready.slice(0, 3).map((row) => <div key={row.id} className="mt-3 rounded-lg border border-border p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono text-xs">{row.invoice_id}</span><span className="text-xs text-muted">{tx("ready")}</span></div><p className="mt-1 truncate text-sm">{row.customer || tx("unknown_client")}</p></div>)}</div>
+    </div>
+  </div>;
+}
 
 function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string) => string }) {
   const [client, setClient] = useState("all");
