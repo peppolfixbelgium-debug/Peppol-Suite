@@ -95,9 +95,8 @@ function CommandCenter() {
   const moving = TEAMS.filter((team) => teamState(team, issues).label === "MOVING").length;
   const blocked = TEAMS.filter((team) => teamState(team, issues).tone === "red").length;
   const completed = TEAMS.filter((team) => teamState(team, issues).label === "DONE / GATED").length;
-  const phase2Run = runs.find((r) => r.head_sha === "7eafe91bb7c608e41ff000c42d5ddf0d8fdeb5bf");
-  const bottleneck = !latestRun || latestRun.status !== "completed" ? "CI verification in progress" : failedRun ? "Repository CI failure" : phase2Run?.conclusion === "success" ? "Accountant workflow P0" : "Production authenticated E2E";
-  const bottleneckLabel = !latestRun || latestRun.status !== "completed" ? "TESTING" : failedRun ? "FIX NOW" : "EVIDENCE GAP";
+  const bottleneck = error ? "GitHub status unavailable" : !latestRun || latestRun.status !== "completed" ? "CI verification in progress" : failedRun ? "Repository CI failure" : "Production release monitoring";
+  const bottleneckLabel = error ? "UNAVAILABLE" : !latestRun || latestRun.status !== "completed" ? "TESTING" : failedRun ? "FIX NOW" : "MONITORING";
 
   if (!hydrated) return <main className="mx-auto max-w-6xl px-4 py-12"><div className="h-72 animate-pulse rounded-2xl bg-surface" /></main>;
   if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><ShieldAlert className="mx-auto size-8" /><h1 className="mt-4 font-display text-3xl">CEO Command Center</h1><p className="mt-2 text-muted">Sign in with an administrator account to view execution state.</p><Button asChild className="mt-6"><Link to="/login">Sign in</Link></Button></main>;
@@ -114,30 +113,16 @@ function CommandCenter() {
     <section className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">PHASE 2 · PREVIEW TRACK</p>
-          <h2 className="mt-1 font-display text-2xl">Next-release execution</h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted">This panel is the isolated Phase 2 workboard. Production remains unchanged until the Phase 2 release gate is accepted.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">PRODUCTION RELEASE</p>
+          <h2 className="mt-1 font-display text-2xl">Release execution</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">Live delivery status for the current repository state, CI evidence, and operational gates.</p>
         </div>
-        <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">IN DEVELOPMENT</span>
+        <span className="rounded-full border border-border bg-elevated px-3 py-1 text-xs font-semibold">LIVE</span>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          ["Accountant workflow", "Workspace, client switching, review queue", "P0"],
-          ["Conversion quality", "Belgian invoice fixtures and field-level regression", "P0"],
-          ["Onboarding / activation", "Upload → review → XML → download flow", "P0"],
-          ["Commercial readiness", "Stripe lifecycle in test mode only", "P1"],
-          ["Trust / security", "Security, data-handling and GDPR evidence", "P1"],
-          ["Customer discovery", "Founder-approved discovery evidence", "P2"],
-        ].map(([name, detail, priority]) => (
-          <article key={name} className="rounded-xl border border-border bg-elevated p-4">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-medium">{name}</h3>
-              <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold">{priority}</span>
-            </div>
-            <p className="mt-2 text-sm text-muted">{detail}</p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">BUILD → PREVIEW → VERIFY</p>
-          </article>
-        ))}
+        <article className="rounded-xl border border-border bg-elevated p-4"><h3 className="font-medium">CI verification</h3><p className="mt-2 text-sm text-muted">GitHub Actions is the source of CI status shown below.</p></article>
+        <article className="rounded-xl border border-border bg-elevated p-4"><h3 className="font-medium">Production deployment</h3><p className="mt-2 text-sm text-muted">Verify the deployed main commit in Vercel before calling a release complete.</p></article>
+        <article className="rounded-xl border border-border bg-elevated p-4"><h3 className="font-medium">Customer-facing workflow</h3><p className="mt-2 text-sm text-muted">Core conversion, validation, readiness, account, and firm workflows are tracked as live product surfaces.</p></article>
       </div>
     </section>
 
