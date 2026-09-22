@@ -15,7 +15,7 @@ import { downloadBlob } from "@/lib/utils";
 import { useAuth } from "@/lib/auth/local";
 
 import { ClientPicker } from "@/components/client-picker";
-import type { WorkspaceClient } from "@/lib/peppol/client-workspace";
+import { getSelectedWorkspaceClientId, getWorkspaceClients, type WorkspaceClient } from "@/lib/peppol/client-workspace";
 
 export const Route = createFileRoute("/bulk")({ component: BulkPage });
 type Row = { name: string; status: string; xml?: string; invoice?: string; blockingCodes?: string[] };
@@ -74,7 +74,7 @@ function BulkPage() {
   const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState(false);
   const [quota, setQuota] = useState<QuotaState>({ used: 0, limit: 0, remaining: 0 });
-  const [selectedClient, setSelectedClient] = useState<WorkspaceClient | null>(null);
+  const [selectedClient, setSelectedClient] = useState<WorkspaceClient | null>(() => {\n    const id = getSelectedWorkspaceClientId(useAuth.getState().user?.id);\n    return getWorkspaceClients(useAuth.getState().user?.id).find((client) => client.id === id) ?? null;\n  });
   useEffect(() => { if (user) void fetchQuota().then(setQuota).catch(() => undefined); }, [user]);
   async function run(inputFiles: File[]) {
     if (!user) return;
