@@ -115,13 +115,13 @@ export function Shell({ children }: { children: ReactNode }) {
           <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
             {links.map((item) => <Link key={item.to} to={item.to} className={cn("rounded-md px-3 py-2 text-sm whitespace-nowrap", pathname === item.to ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
           </nav>
-          <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1 sm:gap-2">
             <LanguagePicker lang={lang} setLang={setLang} mobile />
             <LanguagePicker lang={lang} setLang={setLang} />
             <button aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-elevated sm:size-11">
               {theme === "dark" ? <Sun className="size-4"/> : <Moon className="size-4"/>}
             </button>
-            {user ? <ModeSwitch mode={mode} chooseMode={chooseMode} /> : null}
+            {user ? <div className="hidden xl:flex"><ModeSwitch mode={mode} chooseMode={chooseMode} /></div> : null}
             <div className="hidden xl:block"><AuthSlot/></div>
             {!user ? <Link to="/login" className="inline-flex max-[380px]:hidden xl:hidden items-center rounded-md px-2 py-2 text-xs font-medium text-accent hover:bg-accent-soft">{t(lang, "nav_login")}</Link> : null}
             <button className="grid size-10 shrink-0 place-items-center rounded-md border border-border xl:hidden sm:size-11" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>{open ? <X className="size-4"/> : <Menu className="size-4"/>}</button>
@@ -130,7 +130,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {open ? (
           <div className="border-t border-border px-4 py-3 xl:hidden">
             <div className="mx-auto flex max-w-6xl flex-col gap-1">
-              {user ? <ModeSwitch mode={mode} chooseMode={chooseMode} /> : null}
+              {user ? <div className="rounded-xl border border-border bg-surface p-2"><p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">Workspace mode</p><ModeSwitch mode={mode} chooseMode={(next) => { chooseMode(next); setOpen(false); }} /></div> : null}
               {!user ? <Link to="/login" onClick={() => setOpen(false)} className="rounded-md bg-accent-soft px-3 py-3 text-sm font-semibold text-accent">{t(lang, "nav_login")}</Link> : null}
               {links.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("rounded-md px-3 py-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
               {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm">Account</Link> : null}
