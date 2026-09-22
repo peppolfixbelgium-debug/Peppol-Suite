@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/lib/auth/local";
 
 export type AppMode = "simple" | "accountant";
@@ -19,14 +19,10 @@ export function setStoredMode(userId: string | null | undefined, mode: AppMode) 
 
 export function useAppMode() {
   const user = useAuth((s) => s.user);
-  const [mode, setMode] = useState<AppMode>("simple");
-  const [chosen, setChosen] = useState(false);
-  useEffect(() => {
-    if (!user) { setMode("simple"); setChosen(false); return; }
-    const saved = getStoredMode(user.id);
-    setMode(saved ?? "simple");
-    setChosen(Boolean(saved));
-  }, [user]);
-  const chooseMode = (next: AppMode) => { setMode(next); setChosen(true); setStoredMode(user?.id, next); };
+  const [localMode, setLocalMode] = useState<AppMode | null>(null);
+  const saved = getStoredMode(user?.id);
+  const mode = localMode ?? saved ?? "simple";
+  const chosen = Boolean(localMode ?? saved);
+  const chooseMode = (next: AppMode) => { setLocalMode(next); setStoredMode(user?.id, next); };
   return { mode, chosen, chooseMode, user };
 }
