@@ -99,15 +99,14 @@ function FirmWorkflow() {
       const saved = window.localStorage.getItem(storageKey);
       if (!saved) return;
       const parsed: unknown = JSON.parse(saved);
-      if (!Array.isArray(parsed) || !parsed.length) return;
-
-      const names = parsed
-        .map((item) => typeof item === "string" ? item : (item && typeof item === "object" && typeof (item as { name?: unknown }).name === "string" ? (item as { name: string }).name : ""))
-        .map((name) => name.trim())
-        .filter(Boolean);
-      if (!names.length) return;
-
-      const next: Client[] = [{ id: "all", name: "All clients" }, ...names.filter((name) => name !== "All clients").map((name) => ({ id: name, name }))];
+      const workspace = parsed && typeof parsed === "object" ? parsed as { clients?: unknown } : null;
+      const rawClients = Array.isArray(workspace?.clients) ? workspace.clients : [];
+      const clients = rawClients
+        .filter((item): item is { id: string; name: string } => Boolean(item) && typeof item === "object" && typeof (item as { id?: unknown }).id === "string" && typeof (item as { name?: unknown }).name === "string")
+        .map((item) => ({ id: item.id, name: item.name.trim() }))
+        .filter((item) => item.name.length > 0);
+      if (!clients.length) return;
+      const next: Client[] = [{ id: "all", name: "All clients" }, ...clients.filter((client) => client.name !== "All clients")];
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setClients(next);
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -116,7 +115,6 @@ function FirmWorkflow() {
       // Keep deterministic defaults when local workspace metadata is unavailable.
     }
   }, [storageKey]);
-
   useEffect(() => {
     if (!user) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
