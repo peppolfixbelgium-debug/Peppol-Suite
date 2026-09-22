@@ -38,7 +38,7 @@ export function ActivationChecklist() {
     <section className="mt-7 rounded-2xl border border-accent/30 bg-accent/5 p-5" aria-label="Getting started checklist">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">PHASE 2 · ACTIVATION</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">GETTING STARTED</p>
           <h2 className="mt-1 font-display text-2xl">Get to your first useful result</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted">A short path from sign-in to repeatable invoice processing. Progress is stored only in this browser.</p>
         </div>

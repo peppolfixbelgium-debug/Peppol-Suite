@@ -9,9 +9,9 @@ const KEY = "peppol-phase2-workspace";
 const DEFAULT_CLIENTS = ["My workspace"];
 
 const copy = {
-  en: { title: "Firm workspace", sub: "Keep client labels and review counts together for repeat processing.", client: "Client", select: "Select client", addPlaceholder: "New client name", add: "Add client", active: "Active client", ready: "Ready", review: "Needs review", note: "Client labels are stored locally in this browser during Phase 2 preview." },
-  fr: { title: "Espace cabinet", sub: "Regroupez les clients et les éléments à contrôler pour les traitements répétés.", client: "Client", select: "Sélectionner un client", addPlaceholder: "Nom du nouveau client", add: "Ajouter", active: "Client actif", ready: "Prêtes", review: "À contrôler", note: "Les libellés clients sont stockés localement dans ce navigateur pendant la prévisualisation Phase 2." },
-  nl: { title: "Kantoorwerkruimte", sub: "Houd klanten en te controleren elementen samen voor herhaalde verwerking.", client: "Klant", select: "Klant selecteren", addPlaceholder: "Naam nieuwe klant", add: "Klant toevoegen", active: "Actieve klant", ready: "Klaar", review: "Controle nodig", note: "Klantlabels worden lokaal in deze browser opgeslagen tijdens de Phase 2-preview." },
+  en: { title: "Firm workspace", sub: "Keep client labels and review counts together for repeat processing.", client: "Client", select: "Select client", addPlaceholder: "New client name", add: "Add client", active: "Active client", ready: "Ready", review: "Needs review", note: "Client labels are stored locally in this browser." },
+  fr: { title: "Espace cabinet", sub: "Regroupez les clients et les éléments à contrôler pour les traitements répétés.", client: "Client", select: "Sélectionner un client", addPlaceholder: "Nom du nouveau client", add: "Ajouter", active: "Client actif", ready: "Prêtes", review: "À contrôler", note: "Les libellés clients sont stockés localement dans ce navigateur." },
+  nl: { title: "Kantoorwerkruimte", sub: "Houd klanten en te controleren elementen samen voor herhaalde verwerking.", client: "Klant", select: "Klant selecteren", addPlaceholder: "Naam nieuwe klant", add: "Klant toevoegen", active: "Actieve klant", ready: "Klaar", review: "Controle nodig", note: "Klantlabels worden lokaal in deze browser opgeslagen." },
 } as const;
 
 export function FirmWorkspace({ rows }: Props) {
