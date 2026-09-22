@@ -27,7 +27,7 @@ const checks = [
   ["security audit event on deletion", conversions.includes("conversion_history_deleted")],
   ["live payment disclosure", legal.includes("Live payment processing is disabled") && privacy.includes("paymentsBody")],
   ["professional GDPR gate", legal.toLowerCase().includes("professional review") || legal.includes("Professional")],
-  ["no customer-facing development labels", !/(Phase 2|preview-only|P0 ·|P1 ·|P2 ·|IN DEVELOPMENT|BUILDING|Open Preview|admin test mode|data model)/i.test(productionUi)],
+  ["no customer-facing development labels", !/(Phase 2|preview-only|P0 ·|P1 ·|P2 ·|\bIN DEVELOPMENT\b|\bBUILDING\b|Open Preview|admin test mode|data model)/i.test(productionUi)],
 ];
 
 const failed = checks.filter(([, ok]) => !ok);
