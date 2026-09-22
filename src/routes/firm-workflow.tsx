@@ -97,7 +97,9 @@ function FirmWorkflow() {
       if (saved) {
         const parsed = JSON.parse(saved) as Client[];
         if (Array.isArray(parsed) && parsed.every((item) => typeof item?.id === "string" && typeof item?.name === "string")) {
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setClients(parsed);
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setSelected(parsed.some((item) => item.id === "all") ? "all" : parsed[0]?.id ?? "all");
         }
       }
@@ -108,6 +110,7 @@ function FirmWorkflow() {
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     void Promise.all([
       listConversions().then(setRows).catch(() => setRows([])),
