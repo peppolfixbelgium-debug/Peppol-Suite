@@ -41,9 +41,9 @@ const portal = readFileSync("api/stripe/portal.ts", "utf8");
 assert.match(portal, /getSessionUser/, "Customer Portal must require an authenticated session");
 assert.match(portal, /requireSameOrigin/, "Customer Portal must enforce same-origin POST protection");
 assert.match(portal, /stripe_customer_id/, "Customer Portal must resolve the server-side Stripe customer id");
-assert.match(webhook, /customer\\.subscription\\.created|customer\\.subscription\\.updated|customer\\.subscription\\.deleted/, "Webhook must cover the subscription lifecycle");
+assert.match(webhook, /customer\.subscription\.created|customer\.subscription\.updated|customer\.subscription\.deleted/, "Webhook must cover the subscription lifecycle");
 assert.match(webhook, /status === "canceled"/, "Canceled subscriptions must downgrade entitlement to Free");
 assert.match(webhook, /status === "active" \|\| status === "trialing"/, "Active/trialing subscriptions must preserve paid entitlement");
-assert.match(webhook, /ON CONFLICT \\(provider,provider_subscription_id\\) DO UPDATE/, "Subscription lifecycle updates must be idempotent");
+assert.match(webhook, /ON CONFLICT \(provider,provider_subscription_id\) DO UPDATE/, "Subscription lifecycle updates must be idempotent");
 
 console.log("Stripe test-mode regression suite: PASS");
