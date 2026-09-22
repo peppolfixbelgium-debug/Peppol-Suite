@@ -6,17 +6,17 @@ const conversions = fs.readFileSync("api/conversions.ts", "utf8");
 const privacy = fs.readFileSync("src/lib/peppol/privacy-copy.ts", "utf8");
 const legal = fs.readFileSync("docs/LEGAL-LAUNCH-CHECKLIST.md", "utf8");
 
-const checks: Array<[string, boolean]> = [
-  ["HttpOnly session cookie", /HttpOnly/.test(auth) && /SameSite=Lax/.test(auth)],
-  ["production Secure session cookie", /NODE_ENV === "production" ? "; Secure" : ""/.test(auth)],
-  ["session token hashing", /sha256(token)/.test(auth) && /token_hash/.test(auth)],
-  ["password hashing cost", /PASSWORD_ITERATIONS = 600_000/.test(auth) && /PBKDF2/.test(auth)],
-  ["same-origin write protection", /requireSameOrigin(request)/.test(conversions)],
-  ["account-scoped conversion reads", /WHERE user_id = ${user\.id}/.test(conversions)],
-  ["account-scoped history deletion", /DELETE FROM conversions WHERE user_id = ${user\.id}/.test(conversions)],
-  ["security audit event on deletion", /conversion_history_deleted/.test(conversions)],
-  ["live payment disclosure", /Live payment processing is disabled/.test(legal) && /paymentsBody/.test(privacy)],
-  ["professional GDPR gate", /professional review/.test(legal) || /Professional/.test(legal)],
+const checks = [
+  ["HttpOnly session cookie", auth.includes("HttpOnly") && auth.includes("SameSite=Lax")],
+  ["production Secure session cookie", auth.includes('process.env.NODE_ENV === "production" ? "; Secure" : ""')],
+  ["session token hashing", auth.includes("sha256(token)") && auth.includes("token_hash")],
+  ["password hashing cost", auth.includes("PASSWORD_ITERATIONS = 600_000") && auth.includes('name: "PBKDF2"')],
+  ["same-origin write protection", conversions.includes("requireSameOrigin(request)")],
+  ["account-scoped conversion reads", conversions.includes("WHERE user_id = ${user.id} ORDER BY created_at")],
+  ["account-scoped history deletion", conversions.includes("DELETE FROM conversions WHERE user_id = ${user.id} RETURNING id")],
+  ["security audit event on deletion", conversions.includes("conversion_history_deleted")],
+  ["live payment disclosure", legal.includes("Live payment processing is disabled") && privacy.includes("paymentsBody")],
+  ["professional GDPR gate", legal.toLowerCase().includes("professional review") || legal.includes("Professional")],
 ];
 
 const failed = checks.filter(([, ok]) => !ok);
