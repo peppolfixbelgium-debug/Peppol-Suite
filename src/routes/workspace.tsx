@@ -11,8 +11,8 @@ export const Route = createFileRoute("/workspace")({ component: WorkspacePage })
 function WorkspacePage() {
   const user = useAuth((s) => s.user);
   const { mode } = useAppMode();
-  void refresh;
   const [refresh, setRefresh] = useState(0);
+  void refresh;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
