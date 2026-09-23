@@ -35,6 +35,7 @@ jobs:
           node-version: 24.x
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: npm run audit:dependencies
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/001_auth_database.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/002_stripe_billing.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/003_align_plan_entitlements.sql
@@ -48,6 +49,7 @@ jobs:
       - run: npm run test:mobile-xml-actions
       - run: npm run test:privacy
       - run: npm run test:oauth-security
+      - run: npm run test:security-abuse
       - run: npm run test:auth-regression
       - run: npm run test:vercel-api-esm
       - run: npm run test:vercel-usage-adapter
