@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+// Adversarial security gate: keep source checks deterministic and transaction-scoped.
+
 const apiFiles: string[] = [];
 function walk(dir: string) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
