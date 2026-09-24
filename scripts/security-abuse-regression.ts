@@ -26,7 +26,7 @@ const sourceChecks: Array<[string, boolean]> = [
   ["conversion history deletion is account scoped", /DELETE FROM conversions WHERE user_id\s*=\s*\$\{user\.id\}/.test(conversions)],
   ["API key reads are account scoped", /FROM api_keys WHERE user_id=\$\{user\.id\}/.test(apiKeys)],
   ["API key revocation is account scoped", /UPDATE api_keys SET revoked_at=now\(\) WHERE id=\$\{input\.id\} AND user_id=\$\{user\.id\}/.test(apiKeys)],
-  ["password reset invalidates existing sessions", /UPDATE sessions SET revoked_at = now\(\) WHERE user_id = \{rows\[0\]\.user_id\}/.test(authRoute)],
+  ["password reset invalidates existing sessions", /UPDATE sessions SET revoked_at = now\(\) WHERE user_id = \$\{rows\[0\]\.user_id\}/.test(authRoute)],
   ["signup/signin/password-reset are rate limited", /rateLimit\(request, "signup"/.test(authRoute) && /rateLimit\(request, "signin"/.test(authRoute) && /rateLimit\(request, "password-reset"/.test(authRoute)],
   ["conversion quota is atomic", /WITH quota AS \{[\s\S]*usage_quota[\s\S]*ON CONFLICT[\s\S]*WHERE usage_quota\.conversions_used < \{limit\}/.test(conversions)],
   ["bulk quota is atomic", /WITH quota AS \{[\s\S]*usage_quota[\s\S]*ON CONFLICT[\s\S]*WHERE usage_quota\.bulk_used < \{limit\}/.test(conversions)],
