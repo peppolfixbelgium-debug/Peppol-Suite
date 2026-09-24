@@ -38,9 +38,11 @@ const mutationFiles = apiFiles.filter(path => !path.includes("/_lib/") && !path.
 const missingOrigin = mutationFiles.filter(path => {
   const source = readFileSync(path, "utf8");
   const mutates = /(?:request\.)?method\s*===\s*["'](?:POST|PUT|PATCH|DELETE)["']/.test(source);
-  return mutates && !source.includes("requireSameOrigin");
+  const sameOriginProtected = source.includes("requireSameOrigin");
+  const independentlyAuthenticatedWebhook = source.includes("verifyStripeSignature");
+  return mutates && !sameOriginProtected && !independentlyAuthenticatedWebhook;
 });
-assert.deepEqual(missingOrigin, [], "SECURITY SOURCE CHECK FAILED: mutating API without requireSameOrigin: " + missingOrigin.join(", "));
+assert.deepEqual(missingOrigin, [], "SECURITY SOURCE CHECK FAILED: mutating API without same-origin or equivalent request authentication: " + missingOrigin.join(", "));
 
 const databaseUrl = process.env.DATABASE_URL;
 assert.ok(databaseUrl, "DATABASE_URL is required for abuse regression");
