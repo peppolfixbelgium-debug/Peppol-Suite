@@ -60,8 +60,8 @@ BEGIN
   SELECT id INTO b FROM users WHERE email='abuse-b@example.test';
 
   INSERT INTO conversions (user_id, invoice_id, supplier, customer, total, currency, status, issue_count)
-  VALUES (a, 'A-PRIVATE-' || fixtureSuffix, 'Seller A', 'Buyer A', 10.00, 'EUR', 'ok', 0),
-         (b, 'B-PRIVATE-' || fixtureSuffix, 'Seller B', 'Buyer B', 20.00, 'EUR', 'ok', 0);
+  VALUES (a, 'A-PRIVATE', 'Seller A', 'Buyer A', 10.00, 'EUR', 'ok', 0),
+         (b, 'B-PRIVATE', 'Seller B', 'Buyer B', 20.00, 'EUR', 'ok', 0);
 
   SELECT count(*) INTO rows_a FROM conversions WHERE user_id=a;
   SELECT count(*) INTO rows_b FROM conversions WHERE user_id=b;
@@ -75,7 +75,7 @@ BEGIN
   SELECT count(*) INTO key_b FROM api_keys WHERE user_id=b;
   IF key_a <> 1 OR key_b <> 1 THEN RAISE EXCEPTION 'api-key ownership fixture failed'; END IF;
 
-  IF EXISTS (SELECT 1 FROM conversions WHERE invoice_id=('B-PRIVATE-' || fixtureSuffix) AND user_id=a) THEN
+  IF EXISTS (SELECT 1 FROM conversions WHERE invoice_id='B-PRIVATE' AND user_id=a) THEN
     RAISE EXCEPTION 'cross-account conversion fixture leaked';
   END IF;
   IF EXISTS (SELECT 1 FROM api_keys WHERE name='B-key' AND user_id=a) THEN
