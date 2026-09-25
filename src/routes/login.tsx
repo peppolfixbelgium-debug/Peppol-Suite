@@ -19,7 +19,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false);\n  const returnTo = (() => { const value = new URLSearchParams(window.location.search).get("returnTo"); return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard"; })();
 
   const authCopy: Record<Lang, { google: string; microsoft: string; or: string; forgot: string; accountCreated: string; authFailed: string; serverSide: string; modePrompt: string }> = {
     en: { google: "Continue with Google", microsoft: "Continue with Microsoft", or: "or", forgot: "Forgot password?", accountCreated: "Account created. Check your email to verify your address, then sign in.", authFailed: "Authentication failed", serverSide: "Authentication is handled server-side. Sessions use HttpOnly cookies; passwords are never stored in the browser.", modePrompt: "Already have an account? Sign in" },
@@ -31,7 +31,7 @@ function Login() {
     e.preventDefault(); setBusy(true); setError(null);
     try {
       if (mode === "up") { await signUp(name, email, password); setMode("in"); setError(authCopy[lang].accountCreated); return; }
-      await signIn(email, password); await navigate({ to: "/dashboard" });
+      await signIn(email, password); window.location.assign(returnTo);
     } catch (e) { setError(e instanceof Error ? e.message : authCopy[lang].authFailed); }
     finally { setBusy(false); }
   }
