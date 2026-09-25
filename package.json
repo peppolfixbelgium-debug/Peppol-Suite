@@ -48,7 +48,8 @@
     "test:review-queue": "vite build --ssr scripts/review-queue-regression.ts --outDir .review-queue-dist && node .review-queue-dist/review-queue-regression.js",
     "test:phase2-trust-security": "node scripts/phase2-trust-security-regression.js",
     "test:security-abuse": "vite build --ssr scripts/security-abuse-regression.ts --outDir .security-abuse-dist && node .security-abuse-dist/security-abuse-regression.js",
-    "audit:dependencies": "npm audit --audit-level=high"
+    "audit:dependencies": "npm audit --audit-level=high",
+    "test:billing-e2e-preview": "node scripts/billing-e2e-preview-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
