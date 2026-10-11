@@ -39,6 +39,7 @@ jobs:
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/001_auth_database.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/002_stripe_billing.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/003_align_plan_entitlements.sql
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/004_internal_crm.sql
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
@@ -69,3 +70,4 @@ jobs:
       - run: npm run test:workspace
       - run: npm run test:onboarding-activation
       - run: npm run test:phase2-trust-security
+      - run: npm run test:crm
