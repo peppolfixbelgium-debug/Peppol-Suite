@@ -9,6 +9,7 @@ import { Route as BulkRouteImport } from './routes/bulk'
 import { Route as ConverterRouteImport } from './routes/converter'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CommandCenterRouteImport } from './routes/command-center'
+import { Route as CrmRouteImport } from './routes/crm'
 import { Route as FirmWorkflowRouteImport } from './routes/firm-workflow'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -27,6 +28,7 @@ const BulkRoute = BulkRouteImport.update({ id: '/bulk', path: '/bulk', getParent
 const ConverterRoute = ConverterRouteImport.update({ id: '/converter', path: '/converter', getParentRoute: () => rootRouteImport } as any)
 const DashboardRoute = DashboardRouteImport.update({ id: '/dashboard', path: '/dashboard', getParentRoute: () => rootRouteImport } as any)
 const CommandCenterRoute = CommandCenterRouteImport.update({ id: '/command-center', path: '/command-center', getParentRoute: () => rootRouteImport } as any)
+const CrmRoute = CrmRouteImport.update({ id: '/crm', path: '/crm', getParentRoute: () => rootRouteImport } as any)
 const FirmWorkflowRoute = FirmWorkflowRouteImport.update({ id: '/firm-workflow', path: '/firm-workflow', getParentRoute: () => rootRouteImport } as any)
 const LoginRoute = LoginRouteImport.update({ id: '/login', path: '/login', getParentRoute: () => rootRouteImport } as any)
 const PricingRoute = PricingRouteImport.update({ id: '/pricing', path: '/pricing', getParentRoute: () => rootRouteImport } as any)
@@ -47,6 +49,7 @@ export interface FileRoutesByFullPath {
   '/converter': typeof ConverterRoute
   '/dashboard': typeof DashboardRoute
   '/command-center': typeof CommandCenterRoute
+  '/crm': typeof CrmRoute
   '/firm-workflow': typeof FirmWorkflowRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -94,6 +97,7 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/converter': { id: '/converter'; path: '/converter'; fullPath: '/converter'; preLoaderRoute: typeof ConverterRouteImport; parentRoute: typeof rootRouteImport }
   '/dashboard': { id: '/dashboard'; path: '/dashboard'; fullPath: '/dashboard'; preLoaderRoute: typeof DashboardRouteImport; parentRoute: typeof rootRouteImport }
   '/command-center': { id: '/command-center'; path: '/command-center'; fullPath: '/command-center'; preLoaderRoute: typeof CommandCenterRouteImport; parentRoute: typeof rootRouteImport }
+  '/crm': { id: '/crm'; path: '/crm'; fullPath: '/crm'; preLoaderRoute: typeof CrmRouteImport; parentRoute: typeof rootRouteImport }
   '/firm-workflow': { id: '/firm-workflow'; path: '/firm-workflow'; fullPath: '/firm-workflow'; preLoaderRoute: typeof FirmWorkflowRouteImport; parentRoute: typeof rootRouteImport }
   '/login': { id: '/login'; path: '/login'; fullPath: '/login'; preLoaderRoute: typeof LoginRouteImport; parentRoute: typeof rootRouteImport }
   '/pricing': { id: '/pricing'; path: '/pricing'; fullPath: '/pricing'; preLoaderRoute: typeof PricingRouteImport; parentRoute: typeof rootRouteImport }
@@ -106,5 +110,5 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/validate': { id: '/validate'; path: '/validate'; fullPath: '/validate'; preLoaderRoute: typeof ValidateRouteImport; parentRoute: typeof rootRouteImport }
   '/workspace': { id: '/workspace'; path: '/workspace'; fullPath: '/workspace'; preLoaderRoute: typeof WorkspaceRouteImport; parentRoute: typeof rootRouteImport }
 }}
-const rootRouteChildren = { BillingPreviewRoute, IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, FirmWorkflowRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ReviewQueueRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute }
+const rootRouteChildren = { BillingPreviewRoute, IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, CrmRoute, FirmWorkflowRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ReviewQueueRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
