@@ -32,7 +32,7 @@ async function handle(request: Request): Promise<Response> {
   if (!input) return json({error:"Invalid JSON body."},400);
   if (request.method === "POST" && input.action === "activity") {
    const leadId=clean(input.lead_id,60), type=clean(input.activity_type,30), body=clean(input.body,5000);
-   if (!/^[0-9a-f-]{36}$/i.test(leadId)||!types.includes(type)||!body) return json({error:"Valid lead, activity type and note are required."},400);
+   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(leadId)||!types.includes(type)||!body) return json({error:"Valid lead, activity type and note are required."},400);
    const [lead]=await sql<any[]>`SELECT id FROM crm_leads WHERE id=${leadId}::uuid`;
    if(!lead)return json({error:"Lead not found."},404);
    const [activity]=await sql<any[]>`INSERT INTO crm_activities(lead_id,activity_type,body,created_by) VALUES(${leadId}::uuid,${type},${body},${user.id}) RETURNING *`;
@@ -48,7 +48,7 @@ async function handle(request: Request): Promise<Response> {
    const [lead]=await sql<any[]>`INSERT INTO crm_leads(company_name,contact_name,email,phone,website,segment,source,stage,notes,next_follow_up_at,created_by) VALUES(${company},${contact},${email},${phone},${website},${segment},${source},${stage},${notes},${date?date.toISOString():null},${user.id}) RETURNING *`;
    await securityEvent(request,"crm_lead_created",user.id,{leadId:lead.id,stage});return json({lead},201);
   }
-  const id=clean(input.id,60);if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Valid lead ID required."},400);
+  const id=clean(input.id,60);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return json({error:"Valid lead ID required."},400);
   const [existing]=await sql<any[]>`SELECT id,stage FROM crm_leads WHERE id=${id}::uuid`;if(!existing)return json({error:"Lead not found."},404);
   if(request.method==="DELETE"){await sql`DELETE FROM crm_leads WHERE id=${id}::uuid`;await securityEvent(request,"crm_lead_deleted",user.id,{leadId:id});return json({deleted:true});}
   const stage=clean(input.stage,40), notes=input.notes===undefined?null:clean(input.notes,10000), follow=input.next_follow_up_at===undefined?undefined:clean(input.next_follow_up_at,80);
