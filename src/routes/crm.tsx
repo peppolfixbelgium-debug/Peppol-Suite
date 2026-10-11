@@ -19,7 +19,7 @@ function CrmPage() {
  const [selected,setSelected]=useState(""), [showForm,setShowForm]=useState(false), [activityBody,setActivityBody]=useState("");
  const [form,setForm]=useState({company_name:"",contact_name:"",email:"",phone:"",website:"",segment:"Accountant",source:"Manual",stage:"Research",notes:"",next_follow_up_at:""});
  const refresh=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/crm",{credentials:"same-origin",headers:{Accept:"application/json"}});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to load CRM");setLeads(d.leads||[]);setActivities(d.activities||[]);setCounts(d.counts||{});setOverdue(d.overdue||0);setSelected((old:string)=>old||d.leads?.[0]?.id||"");}catch(e){setError(e instanceof Error?e.message:"CRM unavailable");}finally{setLoading(false);}},[]);
- useEffect(()=>{if(hydrated&&user?.role==="admin")void refresh();},[hydrated,user,refresh]);
+ useEffect(()=>{if(!hydrated||user?.role!=="admin")return;const timer=window.setTimeout(()=>void refresh(),0);return()=>window.clearTimeout(timer);},[hydrated,user,refresh]);
  const visible=useMemo(()=>leads.filter(l=>(stageFilter==="All"||l.stage===stageFilter)&&[l.company_name,l.contact_name,l.email,l.segment].join(" ").toLowerCase().includes(query.toLowerCase())),[leads,stageFilter,query]);
  const active=leads.find(l=>l.id===selected)||visible[0]||null;
  const logForActive=activities.filter(a=>a.lead_id===active?.id);
