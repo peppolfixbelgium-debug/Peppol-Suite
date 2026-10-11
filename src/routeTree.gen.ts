@@ -70,6 +70,7 @@ export interface FileRoutesById {
   '/converter': typeof ConverterRoute
   '/dashboard': typeof DashboardRoute
   '/command-center': typeof CommandCenterRoute
+  '/crm': typeof CrmRoute
   '/firm-workflow': typeof FirmWorkflowRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -97,6 +98,7 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/converter': { id: '/converter'; path: '/converter'; fullPath: '/converter'; preLoaderRoute: typeof ConverterRouteImport; parentRoute: typeof rootRouteImport }
   '/dashboard': { id: '/dashboard'; path: '/dashboard'; fullPath: '/dashboard'; preLoaderRoute: typeof DashboardRouteImport; parentRoute: typeof rootRouteImport }
   '/command-center': { id: '/command-center'; path: '/command-center'; fullPath: '/command-center'; preLoaderRoute: typeof CommandCenterRouteImport; parentRoute: typeof rootRouteImport }
+  '/crm': { id: '/crm'; path: '/crm'; fullPath: '/crm'; preLoaderRoute: typeof CrmRouteImport; parentRoute: typeof rootRouteImport }
   '/crm': { id: '/crm'; path: '/crm'; fullPath: '/crm'; preLoaderRoute: typeof CrmRouteImport; parentRoute: typeof rootRouteImport }
   '/firm-workflow': { id: '/firm-workflow'; path: '/firm-workflow'; fullPath: '/firm-workflow'; preLoaderRoute: typeof FirmWorkflowRouteImport; parentRoute: typeof rootRouteImport }
   '/login': { id: '/login'; path: '/login'; fullPath: '/login'; preLoaderRoute: typeof LoginRouteImport; parentRoute: typeof rootRouteImport }
