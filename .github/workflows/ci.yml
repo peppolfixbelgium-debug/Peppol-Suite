@@ -35,7 +35,6 @@ jobs:
           node-version: 24.x
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run audit:dependencies
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/001_auth_database.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/002_stripe_billing.sql
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/003_align_plan_entitlements.sql
@@ -71,3 +70,5 @@ jobs:
       - run: npm run test:onboarding-activation
       - run: npm run test:phase2-trust-security
       - run: npm run test:crm
+      # Keep dependency audit mandatory but run it after functional checks so audit findings do not hide test results.
+      - run: npm run audit:dependencies
