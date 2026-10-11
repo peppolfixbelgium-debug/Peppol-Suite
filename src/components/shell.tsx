@@ -135,6 +135,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {links.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("rounded-md px-3 py-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
               {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm">Account</Link> : null}
               {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Command Center</Link> : null}
+              {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Internal CRM</Link> : null}
               {user ? <button type="button" onClick={handleMobileSignOut} className="mt-1 flex w-full items-center gap-2 border-t border-border px-3 py-3 text-left text-sm text-muted hover:text-fg"><LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}</button> : null}
             </div>
           </div>
