@@ -20,6 +20,10 @@ for (const token of [
   ".crm-stats",
   ".crm-detail-panel.is-mobile-visible",
   ".footer-grid",
+  ".footer-logo.brand-logo-light { display:block; }",
+  ".footer-logo.brand-logo-dark { display:none; }",
+  ".dark .footer-logo.brand-logo-light { display:none; }",
+  ".dark .footer-logo.brand-logo-dark { display:block; }",
   ".workflow-progress",
 ]) {
   assert.ok(styles.includes(token), `Missing premium UI token or layout style: ${token}`);

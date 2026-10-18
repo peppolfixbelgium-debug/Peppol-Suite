@@ -425,3 +425,9 @@ pre { border:1px solid var(--border); }
 @media (min-width:1280px) { .hero-mobile-visual { display:none; } }
 
 .crm-metric-rail { height:3px; width:100%; border-radius:99px; background:linear-gradient(90deg, var(--accent) 0 34%, color-mix(in oklab, #a48aff 62%, var(--border)) 34% 63%, var(--border) 63%); opacity:.82; }
+
+/* Footer logo pair must follow theme visibility rules as well as sizing. */
+.footer-logo.brand-logo-light { display:block; }
+.footer-logo.brand-logo-dark { display:none; }
+.dark .footer-logo.brand-logo-light { display:none; }
+.dark .footer-logo.brand-logo-dark { display:block; }
