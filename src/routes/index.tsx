@@ -19,9 +19,9 @@ function Home() {
     nl: { monthly: "Maandelijks", annual: "Jaarlijks", save: "Bespaar 16,7%", saveYear: "Bespaar", effective: "effectief / maand", year: "jaar", month: "maand", billingPeriod: "Facturatieperiode", popular: "Populair" },
   } as const;
   const visualCopy = {
-    en: { invoice: "Invoice.pdf", standard: "Peppol BIS 3.0", valid: "Valid UBL 2.1", builtFor: "Built for European businesses", assurance: "Compliant · Connected · Confident" },
-    fr: { invoice: "Facture.pdf", standard: "Peppol BIS 3.0", valid: "UBL 2.1 valide", builtFor: "Conçu pour les entreprises européennes", assurance: "Conforme · Connecté · En confiance" },
-    nl: { invoice: "Factuur.pdf", standard: "Peppol BIS 3.0", valid: "Geldige UBL 2.1", builtFor: "Gebouwd voor Europese bedrijven", assurance: "Conform · Verbonden · Vertrouwd" },
+    en: { invoice: "Invoice.pdf", standard: "Peppol BIS 3.0", valid: "Valid UBL 2.1", builtFor: "Built for European businesses", assurance: "Compliant · Connected · Confident", pdfLabel: "PDF document", ready: "Ready" },
+    fr: { invoice: "Facture.pdf", standard: "Peppol BIS 3.0", valid: "UBL 2.1 valide", builtFor: "Conçu pour les entreprises européennes", assurance: "Conforme · Connecté · En confiance", pdfLabel: "Document PDF", ready: "Prêt" },
+    nl: { invoice: "Factuur.pdf", standard: "Peppol BIS 3.0", valid: "Geldige UBL 2.1", builtFor: "Gebouwd voor Europese bedrijven", assurance: "Conform · Verbonden · Vertrouwd", pdfLabel: "PDF-document", ready: "Gereed" },
   } as const;
   const visual = visualCopy[lang];
   return (
@@ -35,11 +35,11 @@ function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button asChild size="lg"><Link to="/converter">{t(lang, "hero_cta")}<ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/converter" search={{ sample: true }}>{t(lang, "hero_sample")}</Link></Button><Button asChild variant="ghost" size="lg"><Link to="/validate">{t(lang, "hero_validate")}</Link></Button></div>
             <div className="hero-mobile-visual mt-7" aria-label={`${visual.invoice} to ${visual.standard}`}>
               <div className="hero-mobile-file-icon"><FileText className="size-5" /></div>
-              <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{visual.invoice}</p><p className="mt-0.5 text-[11px] text-muted">PDF document</p></div>
+              <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{visual.invoice}</p><p className="mt-0.5 text-[11px] text-muted">{visual.pdfLabel}</p></div>
               <ArrowRight className="size-4 shrink-0 text-muted" />
               <div className="hero-mobile-xml-icon"><FileCheck2 className="size-5" /></div>
               <div className="hidden min-w-0 sm:block"><p className="truncate text-xs font-semibold">{visual.standard}</p><p className="mt-0.5 text-[11px] text-muted">{visual.valid}</p></div>
-              <span className="hero-mobile-status hidden sm:inline-flex"><CheckCircle2 className="size-3.5" />Ready</span>
+              <span className="hero-mobile-status hidden sm:inline-flex"><CheckCircle2 className="size-3.5" />{visual.ready}</span>
             </div>
             <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
           </div>
