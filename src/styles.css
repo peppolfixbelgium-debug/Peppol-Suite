@@ -373,3 +373,51 @@ pre { border:1px solid var(--border); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+
+/* Page compositions built on the shared design tokens. */
+.dashboard-plan-spotlight {
+  min-width:0; padding:1.2rem; border:1px solid color-mix(in oklab, var(--border) 90%, transparent); border-radius:1.35rem;
+  background:color-mix(in oklab, var(--elevated) 68%, transparent); backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 color-mix(in oklab, white 36%, transparent), 0 16px 40px color-mix(in oklab, #11183a 6%, transparent);
+}
+.dark .dashboard-plan-spotlight { background:linear-gradient(145deg, color-mix(in oklab, #242b4c 74%, transparent), color-mix(in oklab, #141d31 92%, transparent)); box-shadow:inset 0 1px 0 color-mix(in oklab, white 6%, transparent), 0 18px 44px color-mix(in oklab, #000 18%, transparent); }
+.status-dot { display:inline-block; width:.5rem; height:.5rem; flex:none; border-radius:50%; background:var(--fg-subtle); }
+.status-dot-ok { background:var(--ok); box-shadow:0 0 0 4px color-mix(in oklab, var(--ok) 12%, transparent); }
+.status-dot-warn { background:var(--warn); box-shadow:0 0 0 4px color-mix(in oklab, var(--warn) 12%, transparent); }
+.onboarding-panel { border-color:color-mix(in oklab, var(--accent) 25%, var(--border)); background:radial-gradient(ellipse at 92% 4%, color-mix(in oklab, #a48aff 11%, transparent), transparent 38%), linear-gradient(140deg, color-mix(in oklab, var(--accent-soft) 25%, var(--elevated)), var(--elevated) 70%); }
+.dark .onboarding-panel { background:radial-gradient(ellipse at 92% 4%, color-mix(in oklab, #a48aff 16%, transparent), transparent 38%), linear-gradient(140deg, #151f39, #121a2c 70%); }
+.converter-page { padding-top:clamp(1.3rem,3vw,2.5rem); }
+.converter-intro { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; }
+.converter-intro .page-title { margin-top:.35rem; }
+.converter-quota-chip { max-width:100%; border:1px solid var(--border); border-radius:99px; background:color-mix(in oklab, var(--elevated) 76%, transparent); padding:.6rem .9rem; font-size:.78rem; color:var(--fg-muted); box-shadow:0 6px 18px color-mix(in oklab, #11183a 4%, transparent); }
+.converter-panels > section { min-width:0; box-shadow:0 16px 38px color-mix(in oklab, #11183a 5%, transparent); }
+.dark .converter-panels > section { box-shadow:0 18px 42px color-mix(in oklab, #000 20%, transparent); }
+.converter-panels > section:first-child { background:linear-gradient(155deg, color-mix(in oklab, var(--accent) 4%, var(--elevated)), var(--elevated) 62%); }
+.converter-panels > section:nth-child(2) { background:linear-gradient(155deg, color-mix(in oklab, #a48aff 6%, var(--surface)), var(--surface) 62%); }
+.converter-panels > section:nth-child(3) { background:linear-gradient(155deg, color-mix(in oklab, var(--accent) 3%, var(--elevated)), var(--elevated) 62%); }
+.hero-mobile-file-icon { display:grid; width:2.8rem; height:2.8rem; place-items:center; flex:none; border:1px solid color-mix(in oklab, var(--accent) 24%, var(--border)); border-radius:.9rem; background:var(--accent-soft); color:var(--accent); }
+.hero-mobile-xml-icon { display:grid; width:2.8rem; height:2.8rem; place-items:center; flex:none; border:1px solid color-mix(in oklab, #a48aff 28%, var(--border)); border-radius:.9rem; background:color-mix(in oklab, #a48aff 12%, var(--elevated)); color:color-mix(in oklab, var(--accent) 55%, #a48aff); }
+.hero-mobile-status { display:inline-flex; align-items:center; gap:.35rem; width:fit-content; border:1px solid color-mix(in oklab, var(--ok) 22%, var(--border)); border-radius:99px; background:color-mix(in oklab, var(--ok) 8%, var(--elevated)); padding:.3rem .55rem; color:var(--ok); font-size:.65rem; font-weight:750; white-space:nowrap; }
+
+.home-trust-section { position:relative; background:linear-gradient(145deg, color-mix(in oklab, var(--accent) 4%, var(--surface)), var(--surface) 70%); }
+.dark .home-trust-section { background:linear-gradient(145deg, #11182b, #0d1424 72%); }
+.home-how-step { border:1px solid var(--border); border-radius:1.2rem; padding:1.2rem; background:linear-gradient(145deg, color-mix(in oklab, var(--accent) 4%, var(--elevated)), var(--elevated) 68%); box-shadow:0 12px 32px color-mix(in oklab, #11183a 4%, transparent); }
+.dark .home-how-step { background:linear-gradient(145deg, #161e34, #11192b 68%); box-shadow:0 16px 36px color-mix(in oklab, #000 18%, transparent); }
+.home-how-step-number { display:grid; width:2.1rem; height:2.1rem; place-items:center; border:1px solid color-mix(in oklab, var(--accent) 20%, var(--border)); border-radius:.75rem; background:var(--accent-soft); color:var(--accent); font-size:.72rem; font-weight:750; }
+.home-mandate-section { position:relative; }
+.home-pricing-section { position:relative; background:linear-gradient(145deg, color-mix(in oklab, var(--accent) 4%, var(--surface)), var(--surface) 70%); }
+.dark .home-pricing-section { background:linear-gradient(145deg, #10182a, #0d1322 70%); }
+.home-pricing-section > div > div > div { transition:transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.home-pricing-section > div > div > div:hover { transform:translateY(-3px); border-color:color-mix(in oklab, var(--accent) 36%, var(--border)); box-shadow:0 20px 48px color-mix(in oklab, var(--accent) 10%, transparent); }
+
+.crm-row-next { opacity:.65; transition:opacity 160ms ease, transform 160ms ease; }
+.crm-lead-row:hover .crm-row-next, .crm-lead-row.is-selected .crm-row-next { opacity:1; transform:translateX(2px); }
+.crm-lead-form { background:linear-gradient(145deg, color-mix(in oklab, var(--accent) 6%, var(--elevated)), var(--elevated)); }
+.dark .crm-lead-form { background:linear-gradient(145deg, #1a2440, #151e32); }
+.crm-hero-actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+.crm-detail-panel > .crm-field-label + .crm-field-label { margin-top:1rem; }
+.crm-detail-panel textarea { min-height:6rem; }
+.crm-detail-panel .crm-back-button:focus-visible { outline-offset:2px; }
+.crm-info-tile { transition:border-color 160ms ease, background-color 160ms ease; }
+.crm-info-tile:hover { border-color:color-mix(in oklab, var(--accent) 24%, var(--border)); background:color-mix(in oklab, var(--accent-soft) 18%, var(--surface)); }
