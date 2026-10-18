@@ -421,3 +421,5 @@ pre { border:1px solid var(--border); }
 .crm-detail-panel .crm-back-button:focus-visible { outline-offset:2px; }
 .crm-info-tile { transition:border-color 160ms ease, background-color 160ms ease; }
 .crm-info-tile:hover { border-color:color-mix(in oklab, var(--accent) 24%, var(--border)); background:color-mix(in oklab, var(--accent-soft) 18%, var(--surface)); }
+
+@media (min-width:1280px) { .hero-mobile-visual { display:none; } }
