@@ -50,7 +50,8 @@
     "test:security-abuse": "vite build --ssr scripts/security-abuse-regression.ts --outDir .security-abuse-dist && node .security-abuse-dist/security-abuse-regression.js",
     "audit:dependencies": "npm audit --audit-level=high",
     "test:billing-e2e-preview": "node scripts/billing-e2e-preview-regression.js",
-    "test:crm": "node scripts/crm-regression.js"
+    "test:crm": "node scripts/crm-regression.js",
+    "test:premium-ui": "node scripts/premium-ui-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
