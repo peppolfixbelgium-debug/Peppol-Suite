@@ -54,7 +54,7 @@ assert.ok(quota.includes("adminTestMode: true"), "Quota display metadata must pr
 for (const token of [".pricing-page", ".pricing-launch-note", ".pricing-interval-toggle", ".pricing-grid", ".pricing-card.is-popular", ".pricing-card-features li::before", "@media (prefers-reduced-motion: reduce)"]) {
   assert.ok(styles.includes(token), `Missing pricing/accessibility polish token: ${token}`);
 }
-for (const token of ["className=\"pricing-page\"", "className=\"pricing-grid mt-8\"", "className={cn(\"pricing-card\"", "role=\"group\"", "PRICING.tiers.map", "const loginPath = tier.id === \"free\" ? \"/converter\" : `/login?plan=${tier.id}&interval=${interval}`;"]) {
+for (const token of ["className=\"page-frame pricing-page\"", "className=\"pricing-grid mt-8\"", "className={cn(\"pricing-card\"", "role=\"group\"", "PRICING.tiers.map", "const loginPath = tier.id === \"free\" ? \"/converter\" : `/login?plan=${tier.id}&interval=${interval}`;"]) {
   assert.ok(pricing.includes(token), `Pricing UI/plan routing regression: ${token}`);
 }
 
