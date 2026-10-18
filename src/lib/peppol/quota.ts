@@ -3,7 +3,7 @@ export const ANONYMOUS_TRIAL_LIMIT = 3;
 const ANONYMOUS_QUOTA_KEY = "peppol-suite-anonymous-quota";
 
 type StoredAnonymousQuota = { period: string; used: number };
-export type QuotaState = { used: number; limit: number; remaining: number; bulkUsed?: number; bulkLimit?: number; bulkRemaining?: number };
+export type QuotaState = { used: number; limit: number; remaining: number; bulkUsed?: number; bulkLimit?: number; bulkRemaining?: number; adminTestMode?: boolean };
 
 function currentPeriod(): string {
   const now = new Date();
@@ -43,19 +43,19 @@ export function consumeAnonymousQuota(): QuotaState {
 export async function fetchQuota(): Promise<QuotaState> {
   const response = await fetch("/api/usage", { credentials: "include" });
   if (!response.ok) throw new Error("Unable to load usage quota.");
-  const data = await response.json() as { conversions: { used: number; limit: number }; bulk?: { used: number; limit: number } };
+  const data = await response.json() as { conversions: { used: number; limit: number }; bulk?: { used: number; limit: number }; adminTestMode?: boolean };
   const used = Number(data.conversions.used) || 0;
   const limit = Number(data.conversions.limit) || 0;
   const bulkUsed = Number(data.bulk?.used) || 0;
   const bulkLimit = Number(data.bulk?.limit) || 0;
-  return { used, limit, remaining: Math.max(0, limit - used), bulkUsed, bulkLimit, bulkRemaining: Math.max(0, bulkLimit - bulkUsed) };
+  return { used, limit, remaining: Math.max(0, limit - used), bulkUsed, bulkLimit, bulkRemaining: Math.max(0, bulkLimit - bulkUsed), ...(data.adminTestMode === true ? { adminTestMode: true } : {}) };
 }
 
 export async function consumeQuota(): Promise<QuotaState> {
   const response = await fetch("/api/usage", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "conversion" }) });
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => ({})) as { error?: unknown; used?: unknown; limit?: unknown; adminTestMode?: unknown };
   if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Monthly conversion limit reached.");
   const used = Number(data.used) || 0;
   const limit = Number(data.limit) || 0;
-  return { used, limit, remaining: Math.max(0, limit - used) };
+  return { used, limit, remaining: Math.max(0, limit - used), ...(data.adminTestMode === true ? { adminTestMode: true } : {}) };
 }

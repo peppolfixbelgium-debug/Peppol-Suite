@@ -237,7 +237,9 @@ function ConverterPage() {
           <h1 className="page-title font-display text-3xl tracking-tight">{t(lang, "convert_title")}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
         </div>
-        <p className="converter-quota-chip">{t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
+        <p className="converter-quota-chip">{quota.adminTestMode
+          ? (lang === "fr" ? `Mode test administrateur · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} unités de test` : lang === "nl" ? `Beheerder-testmodus · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} testeenheden` : `Admin test mode · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} test units`)
+          : t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
       </div>
 
       <section className="workflow-progress" aria-label={t(lang, "convert_title")}>

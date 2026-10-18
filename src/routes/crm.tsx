@@ -223,7 +223,7 @@ function CrmPage() {
 
 function Metric({ label, value, icon, warning = false }: { label:string; value:number; icon:"leads"|"trials"|"customers"|"overdue"; warning?:boolean }) {
   const Icon = icon === "leads" ? Users : icon === "trials" ? Sparkles : icon === "customers" ? Building2 : CalendarClock;
-  return <article className="crm-metric"><div className="flex items-start justify-between gap-2"><p className="crm-metric-label">{label}</p><span className="crm-metric-icon"><Icon className="size-4" /></span></div><p className={"crm-metric-value " + (warning ? "text-danger" : "")}>{value.toLocaleString()}</p><div className="crm-metric-rail mt-4" aria-hidden="true" /></article>;
+  return <article className="crm-metric"><div className="flex items-start justify-between gap-2"><p className="crm-metric-label">{label}</p><span className="crm-metric-icon"><Icon className="size-4" /></span></div><p className={"crm-metric-value " + (warning ? "text-danger" : "")}>{value.toLocaleString()}</p></article>;
 }
 
 function Field({ label, children }: { label:string; children:React.ReactNode }) { return <label className="crm-field-label">{label}<div>{children}</div></label>; }
