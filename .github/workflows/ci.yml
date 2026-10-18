@@ -70,5 +70,6 @@ jobs:
       - run: npm run test:onboarding-activation
       - run: npm run test:phase2-trust-security
       - run: npm run test:crm
+      - run: npm run test:premium-ui
       # Keep dependency audit mandatory but run it after functional checks so audit findings do not hide test results.
       - run: npm run audit:dependencies
