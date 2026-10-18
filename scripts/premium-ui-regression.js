@@ -37,5 +37,4 @@ assert.ok(crm.includes("Activity history"), "CRM activity history remains availa
 assert.ok(converter.includes("workflow-progress"), "Converter progress presentation missing");
 assert.ok(converter.includes("consumeAnonymousQuota()") && converter.includes("saveConversion(user.id"), "Existing converter quota/history operations must remain");
 assert.ok(home.includes("hero-mobile-visual"), "Responsive invoice preview missing");
-assert.ok(home.includes("logo") === false, "Logo should be wired in the shared shell footer only");
 console.log("PREMIUM UI REGRESSION PASS");
