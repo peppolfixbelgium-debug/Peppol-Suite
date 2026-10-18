@@ -15,7 +15,7 @@ assert.match(adminRouter, /handleAdminUsersRequest/);
 assert.match(adminRouter, /handleCrmRequest/);
 assert.match(adminRouter, /segments\[0\] === "crm"/);
 assert.match(page, /createFileRoute\("\/crm"\)/);
-assert.match(page, /user\.role!=="admin"/);
+assert.match(page, /user\.role\s*!==\s*"admin"/);
 assert.match(page, /api\/admin\/crm/);
 assert.match(page, /Activity history/);
 assert.match(migration, /ON DELETE CASCADE/);

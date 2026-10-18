@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Copy, Download, FileText, Loader2, Upload } from "lucide-react";
+import { CheckCircle2, Copy, Download, FileText, Loader2, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InvoiceForm } from "@/components/invoice-form";
 import { IssuesList } from "@/components/issues-list";
@@ -111,6 +111,9 @@ function ConverterPage() {
   const xml = useMemo(() => buildUblXml(data), [data]);
   const result = useMemo(() => validateInvoice(data), [data]);
   const blockingIssues = result.issues.filter((issue) => issue.severity === "error").length;
+  const pdfStepState = fileName ? "complete" : "current";
+  const fieldsStepState = checked ? "complete" : fileName ? "current" : "upcoming";
+  const xmlStepState = conversionReady ? "complete" : checked ? "current" : "upcoming";
 
   const loadSample = useCallback(() => {
     setData(extractInvoice(SAMPLE_INVOICE_TEXT));
@@ -227,14 +230,21 @@ function ConverterPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 converter-page">
+      <div className="converter-intro page-intro">
         <div>
-          <h1 className="font-display text-3xl tracking-tight">{t(lang, "convert_title")}</h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
+          <p className="eyebrow">{t(lang, "convert_title")}</p>
+          <h1 className="page-title font-display text-3xl tracking-tight">{t(lang, "convert_title")}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
         </div>
-        <p className="text-sm text-muted">{t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
+        <p className="converter-quota-chip">{t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
       </div>
+
+      <section className="workflow-progress" aria-label={t(lang, "convert_title")}>
+        <div className="workflow-step" data-state={pdfStepState}><span className="workflow-step-badge">{pdfStepState === "complete" ? <CheckCircle2 className="size-4" /> : "01"}</span><span className="workflow-step-label">PDF</span></div>
+        <div className="workflow-step" data-state={fieldsStepState}><span className="workflow-step-badge">{fieldsStepState === "complete" ? <CheckCircle2 className="size-4" /> : "02"}</span><span className="workflow-step-label">{t(lang, "fields")}</span></div>
+        <div className="workflow-step" data-state={xmlStepState}><span className="workflow-step-badge">{xmlStepState === "complete" ? <CheckCircle2 className="size-4" /> : "03"}</span><span className="workflow-step-label">{t(lang, "xml_preview")}</span></div>
+      </section>
 
       {mode === "accountant" ? (
         <section className="mt-5 rounded-2xl border border-border bg-elevated p-4">
@@ -261,7 +271,7 @@ function ConverterPage() {
       </div>
 
       {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
-<div className="mt-6 grid gap-4 lg:grid-cols-3">
+<div className="converter-panels mt-5 grid gap-4 lg:grid-cols-3">
         <section className={cn("rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <h2 className="text-sm font-medium">{t(lang, "drop_title")}</h2>
           <p className="mt-1 text-xs text-muted">{t(lang, "drop_hint")}</p>
