@@ -1,6 +1,6 @@
 import { Readable } from "node:stream";
 import apiKeysHandler from "../api/api-keys.js";
-import adminUsersHandler from "../api/admin/users.js";
+import adminUsersHandler from "../api/admin/[...path].js";
 
 function makeResponse() {
   const headers = new Map<string, string | string[]>();
