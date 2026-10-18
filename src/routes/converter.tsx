@@ -233,7 +233,7 @@ function ConverterPage() {
     <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 converter-page">
       <div className="converter-intro page-intro">
         <div>
-          <p className="eyebrow">Document workflow</p>
+          <p className="eyebrow">{t(lang, "convert_title")}</p>
           <h1 className="page-title font-display text-3xl tracking-tight">{t(lang, "convert_title")}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
         </div>
