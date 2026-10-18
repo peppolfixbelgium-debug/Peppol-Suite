@@ -104,9 +104,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const handleMobileSignOut = () => { useAuth.getState().signOut(); setOpen(false); };
 
   return (
-    <div className="flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-hidden">
+    <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-hidden">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+      <header className="app-header sticky top-0 z-40 border-b border-border backdrop-blur">
         <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
           <Link to="/" aria-label="Peppol Suite home" className="brand-logo-wrap shrink-0">
             <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
@@ -143,10 +143,39 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
       {user && !chosen ? <ModeChooser chooseMode={chooseMode} /> : null}
       <div id="main" className="min-w-0 flex-1">{children}</div>
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-start sm:justify-between">
-          <div><p className="font-display text-lg">{t(lang, "brand")}</p><p className="mt-1 max-w-md text-sm text-muted">{t(lang, "footer_copy")}</p></div>
-          <div className="flex flex-wrap gap-4 text-sm"><Link to="/terms" className="text-muted hover:text-fg">{t(lang, "footer_terms")}</Link><Link to="/privacy" className="text-muted hover:text-fg">{t(lang, "footer_privacy")}</Link><Link to="/security" className="text-muted hover:text-fg">{t(lang, "footer_security")}</Link></div>
+      <footer className="app-footer">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <Link to="/" aria-label="Peppol Suite home" className="inline-flex rounded-xl focus-visible:outline-offset-4">
+                <img src="/logo.svg" alt="Peppol Suite" className="footer-logo brand-logo-light" />
+                <img src="/logo-dark.svg" alt="Peppol Suite" className="footer-logo brand-logo-dark" />
+              </Link>
+              <p className="footer-blurb">{t(lang, "footer_copy")}</p>
+            </div>
+            <div className="footer-link-groups">
+              <div>
+                <p className="footer-link-heading">{lang === "fr" ? "Produit" : lang === "nl" ? "Product" : "Product"}</p>
+                <nav className="footer-link-list" aria-label="Product">
+                  <Link to="/converter">{t(lang, "nav_convert")}</Link>
+                  <Link to="/bulk">{t(lang, "nav_bulk")}</Link>
+                  <Link to="/pricing">{t(lang, "nav_pricing")}</Link>
+                </nav>
+              </div>
+              <div>
+                <p className="footer-link-heading">{lang === "fr" ? "Confiance" : lang === "nl" ? "Vertrouwen" : "Trust"}</p>
+                <nav className="footer-link-list" aria-label="Trust and policies">
+                  <Link to="/terms">{t(lang, "footer_terms")}</Link>
+                  <Link to="/privacy">{t(lang, "footer_privacy")}</Link>
+                  <Link to="/security">{t(lang, "footer_security")}</Link>
+                </nav>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} Peppol Suite</span>
+            <span>{lang === "fr" ? "Conçu pour des flux de facturation européens" : lang === "nl" ? "Gemaakt voor Europese factuurprocessen" : "Built for European invoice workflows"}</span>
+          </div>
         </div>
       </footer>
     </div>
