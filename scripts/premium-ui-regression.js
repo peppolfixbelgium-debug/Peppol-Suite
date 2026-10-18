@@ -8,6 +8,8 @@ const dashboard = read("src/routes/dashboard.tsx");
 const crm = read("src/routes/crm.tsx");
 const converter = read("src/routes/converter.tsx");
 const home = read("src/routes/index.tsx");
+const bulk = read("src/routes/bulk.tsx");
+const quota = read("src/lib/peppol/quota.ts");
 
 for (const token of [
   "--bg: #090d18;",
@@ -41,4 +43,10 @@ assert.ok(crm.includes("Activity history"), "CRM activity history remains availa
 assert.ok(converter.includes("workflow-progress"), "Converter progress presentation missing");
 assert.ok(converter.includes("consumeAnonymousQuota()") && converter.includes("saveConversion(user.id"), "Existing converter quota/history operations must remain");
 assert.ok(home.includes("hero-mobile-visual"), "Responsive invoice preview missing");
+assert.ok(!crm.includes("crm-metric-rail"), "CRM metrics must not imply progress with decorative rails");
+assert.ok(dashboard.includes("page-section-nav") && dashboard.includes('id="usage"'), "Account page section navigation missing");
+assert.ok(dashboard.includes("Administrator test mode") && dashboard.includes("usage?.adminTestMode"), "Admin test allowance must be identified in account usage");
+assert.ok(converter.includes("Admin test mode") && converter.includes("quota.adminTestMode"), "Admin test allowance must be identified in converter");
+assert.ok(bulk.includes("bulk-dropzone") && bulk.includes("quota.adminTestMode"), "Bulk upload workspace/admin quota context missing");
+assert.ok(quota.includes("adminTestMode: true"), "Quota display metadata must preserve the server-provided admin test flag");
 console.log("PREMIUM UI REGRESSION PASS");
