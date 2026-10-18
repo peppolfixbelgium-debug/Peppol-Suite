@@ -200,7 +200,7 @@ function CrmPage() {
           <Field label="Notes"><textarea rows={4} className={inputClass} defaultValue={active.notes} key={active.id + active.updated_at} onBlur={(event) => { if (event.target.value !== active.notes) void mutate("PATCH", { id:active.id, notes:event.target.value }); }} /></Field>
 
           <div className="mt-6 border-t border-border pt-5">
-            <div className="flex items-center justify-between gap-3"><div><h3 className="crm-panel-title">Activity timeline</h3><p className="mt-1 text-xs text-muted">Keep every follow-up in context.</p></div><span className="crm-lead-icon"><CalendarClock className="size-4" /></span></div>
+            <div className="flex items-center justify-between gap-3"><div><h3 className="crm-panel-title">Activity history</h3><p className="mt-1 text-xs text-muted">Keep every follow-up in context.</p></div><span className="crm-lead-icon"><CalendarClock className="size-4" /></span></div>
             <form onSubmit={addActivity} className="mt-4 grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
               <select aria-label="Activity type" className={inputClass + " sm:w-auto"} value={activityType} onChange={(event) => setActivityType(event.target.value)}>{["Note", "Call", "Email", "Meeting", "Reply"].map((type) => <option key={type}>{type}</option>)}</select>
               <input aria-label="Add activity note" className={inputClass} placeholder="Log a call, meeting, reply or note…" value={activityBody} onChange={(event) => setActivityBody(event.target.value)} />
@@ -223,8 +223,7 @@ function CrmPage() {
 
 function Metric({ label, value, icon, warning = false }: { label:string; value:number; icon:"leads"|"trials"|"customers"|"overdue"; warning?:boolean }) {
   const Icon = icon === "leads" ? Users : icon === "trials" ? Sparkles : icon === "customers" ? Building2 : CalendarClock;
-  const percent = Math.min(100, value ? Math.max(12, value * 7) : 4);
-  return <article className="crm-metric"><div className="flex items-start justify-between gap-2"><p className="crm-metric-label">{label}</p><span className="crm-metric-icon"><Icon className="size-4" /></span></div><p className={"crm-metric-value " + (warning ? "text-danger" : "")}>{value.toLocaleString()}</p><div className="mt-4 h-1 overflow-hidden rounded-full bg-border/70"><div className={"h-full rounded-full " + (warning ? "bg-danger" : "bg-accent")} style={{ width:percent + "%" }} /></div></article>;
+  return <article className="crm-metric"><div className="flex items-start justify-between gap-2"><p className="crm-metric-label">{label}</p><span className="crm-metric-icon"><Icon className="size-4" /></span></div><p className={"crm-metric-value " + (warning ? "text-danger" : "")}>{value.toLocaleString()}</p><div className="crm-metric-rail mt-4" aria-hidden="true" /></article>;
 }
 
 function Field({ label, children }: { label:string; children:React.ReactNode }) { return <label className="crm-field-label">{label}<div>{children}</div></label>; }
