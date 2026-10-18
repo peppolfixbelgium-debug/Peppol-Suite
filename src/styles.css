@@ -511,3 +511,63 @@ pre { border:1px solid var(--border); }
  .bulk-dropzone { min-height:12rem; padding:1.2rem; }
  .bulk-result-metric { padding:.7rem; }
 }
+
+
+/* Pricing: high-contrast, editorial plan cards without changing any prices or entitlements. */
+.pricing-page { max-width:1280px; }
+.pricing-intro { max-width:56rem; }
+.pricing-launch-note {
+  display:inline-flex; align-items:center; gap:.6rem; max-width:100%; margin-top:1rem;
+  border:1px solid color-mix(in oklab,var(--warn) 28%,var(--border)); border-radius:.9rem;
+  background:color-mix(in oklab,var(--warn) 5%,var(--elevated)); padding:.65rem .85rem;
+  color:var(--fg-muted); font-size:.82rem; line-height:1.5;
+}
+.pricing-launch-note::before { content:""; width:.45rem; height:.45rem; flex:none; border-radius:50%; background:var(--warn); box-shadow:0 0 0 3px color-mix(in oklab,var(--warn) 12%,transparent); }
+.pricing-interval-toggle {
+  display:inline-flex; flex-wrap:wrap; gap:.25rem; padding:.3rem; border:1px solid var(--border);
+  border-radius:999px; background:color-mix(in oklab,var(--elevated) 90%,transparent);
+  box-shadow:0 8px 24px color-mix(in oklab,var(--fg) 4%,transparent);
+}
+.pricing-interval-option {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:2.55rem;
+  padding:.55rem 1rem; border:1px solid transparent; border-radius:999px; background:transparent;
+  color:var(--fg-muted); font-size:.82rem; font-weight:650; transition:background-color 170ms ease,color 170ms ease,border-color 170ms ease,transform 170ms ease;
+}
+.pricing-interval-option:hover { color:var(--fg); background:color-mix(in oklab,var(--accent-soft) 45%,transparent); }
+.pricing-interval-option.is-active { border-color:color-mix(in oklab,var(--accent) 24%,transparent); background:linear-gradient(135deg,var(--accent),color-mix(in oklab,#a48aff 44%,var(--accent))); color:#fff; box-shadow:0 6px 18px color-mix(in oklab,var(--accent) 22%,transparent); }
+.pricing-interval-option:focus-visible { outline:2px solid color-mix(in oklab,var(--accent) 78%,transparent); outline-offset:3px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:1rem; }
+.pricing-card {
+  position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; isolation:isolate;
+  border:1px solid var(--border); border-radius:1.5rem; padding:clamp(1.15rem,2.2vw,1.65rem);
+  background:linear-gradient(150deg,color-mix(in oklab,var(--accent) 3.5%,var(--elevated)),var(--elevated) 62%);
+  box-shadow:0 14px 38px color-mix(in oklab,#101735 5%,transparent),inset 0 1px 0 color-mix(in oklab,#fff 45%,transparent);
+  transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease;
+}
+.dark .pricing-card { background:linear-gradient(150deg,color-mix(in oklab,#8290ff 6%,var(--elevated)),var(--elevated) 62%); box-shadow:0 18px 42px color-mix(in oklab,#000 18%,transparent),inset 0 1px 0 color-mix(in oklab,#fff 4%,transparent); }
+.pricing-card::before { content:""; position:absolute; z-index:-1; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--accent),#a48aff 70%,color-mix(in oklab,#e8c979 55%,var(--accent))); opacity:.0; transition:opacity 180ms ease; }
+.pricing-card:hover { transform:translateY(-3px); border-color:color-mix(in oklab,var(--accent) 35%,var(--border)); box-shadow:0 20px 48px color-mix(in oklab,var(--accent) 9%,transparent); }
+.pricing-card.is-popular { border-color:color-mix(in oklab,var(--accent) 55%,var(--border)); box-shadow:0 18px 44px color-mix(in oklab,var(--accent) 9%,transparent),inset 0 0 0 1px color-mix(in oklab,var(--accent) 12%,transparent); }
+.pricing-card.is-popular::before { opacity:1; }
+.pricing-card h2 { font-size:1.08rem; font-weight:750; letter-spacing:-.025em; }
+.pricing-card-price { min-height:2.5rem; margin-top:.9rem; color:var(--fg); font-size:clamp(1.65rem,2.4vw,2.15rem); font-weight:750; letter-spacing:-.055em; line-height:1.2; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.pricing-card-price span { color:var(--fg-muted); font-size:.78rem; font-weight:500; letter-spacing:0; }
+.pricing-savings { margin-top:.9rem; border-color:color-mix(in oklab,var(--accent) 25%,var(--border)); border-radius:1rem; background:color-mix(in oklab,var(--accent-soft) 43%,var(--elevated)); padding:.8rem .85rem; }
+.dark .pricing-savings { background:color-mix(in oklab,#202b50 66%,var(--elevated)); }
+.pricing-card-features { display:grid; align-content:start; gap:.7rem; margin-top:1.3rem; border-top:1px solid var(--border); padding-top:1.2rem; }
+.pricing-card-features li { position:relative; padding-left:1.25rem; line-height:1.5; overflow-wrap:anywhere; }
+.pricing-card-features li::before { content:"✓"; position:absolute; left:0; top:.02rem; color:var(--ok); font-weight:800; }
+.pricing-card-cta { width:100%; margin-top:auto; }
+@media (max-width:900px) { .pricing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pricing-card:last-child { grid-column:1 / -1; } }
+@media (max-width:600px) {
+  .pricing-page { padding-top:1.2rem; padding-bottom:2rem; }
+  .pricing-grid { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .pricing-card:last-child { grid-column:auto; }
+  .pricing-card { border-radius:1.2rem; padding:1.1rem; }
+  .pricing-interval-toggle { width:100%; border-radius:1rem; }
+  .pricing-interval-option { flex:1; min-width:0; padding:.55rem .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card, .pricing-card::before, .pricing-interval-option { transition:none !important; }
+  .pricing-card:hover { transform:none; }
+}

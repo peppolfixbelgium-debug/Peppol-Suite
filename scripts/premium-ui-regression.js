@@ -9,6 +9,7 @@ const crm = read("src/routes/crm.tsx");
 const converter = read("src/routes/converter.tsx");
 const home = read("src/routes/index.tsx");
 const bulk = read("src/routes/bulk.tsx");
+const pricing = read("src/routes/pricing.tsx");
 const quota = read("src/lib/peppol/quota.ts");
 
 for (const token of [
@@ -49,4 +50,12 @@ assert.ok(dashboard.includes("Administrator test mode") && dashboard.includes("u
 assert.ok(converter.includes("Admin test mode") && converter.includes("quota.adminTestMode"), "Admin test allowance must be identified in converter");
 assert.ok(bulk.includes("bulk-dropzone") && bulk.includes("quota.adminTestMode"), "Bulk upload workspace/admin quota context missing");
 assert.ok(quota.includes("adminTestMode: true"), "Quota display metadata must preserve the server-provided admin test flag");
+
+for (const token of [".pricing-page", ".pricing-launch-note", ".pricing-interval-toggle", ".pricing-grid", ".pricing-card.is-popular", ".pricing-card-features li::before", "@media (prefers-reduced-motion: reduce)"]) {
+  assert.ok(styles.includes(token), `Missing pricing/accessibility polish token: ${token}`);
+}
+for (const token of ["className=\"page-frame pricing-page\"", "className=\"pricing-grid mt-8\"", "className={cn(\"pricing-card\"", "role=\"group\"", "PRICING.tiers.map", "const loginPath = tier.id === \"free\" ? \"/converter\" : `/login?plan=${tier.id}&interval=${interval}`;"]) {
+  assert.ok(pricing.includes(token), `Pricing UI/plan routing regression: ${token}`);
+}
+
 console.log("PREMIUM UI REGRESSION PASS");
