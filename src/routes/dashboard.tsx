@@ -107,8 +107,16 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
        </div>
      </section> : null}
 
-     <section className="account-grid">
-       <div className="account-panel profile-panel">
+     <nav className="page-section-nav mt-5" aria-label={lang === "fr" ? "Sections du compte" : lang === "nl" ? "Accountsecties" : "Account sections"}>
+        <a href="#profile">{lang === "fr" ? "Profil" : lang === "nl" ? "Profiel" : "Profile"}</a>
+        <a href="#subscription">{tx("subscription")}</a>
+        <a href="#usage">{tx("usage")}</a>
+        <a href="#history">{tx("history")}</a>
+        <a href="#firm-queue">{tx("firm_queue")}</a>
+        <a href="#security">{tx("security")}</a>
+      </nav>
+      <section className="account-grid">
+       <div className="account-panel profile-panel" id="profile">
          <div className="account-card-head">
            <div className="account-icon-shell"><UserRound className="size-5" /></div>
            <div className="min-w-0 flex-1"><h2 className="account-panel-title">{tx("profile")}</h2><p className="account-panel-subtitle">{tx("profile_sub")}</p></div>
@@ -127,7 +135,7 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
          <div className="mt-5 border-t border-border pt-4"><Button type="button" variant="outline" onClick={() => void handleSignOut()} disabled={signingOut}><LogOut className="size-4" />{signingOut ? "…" : tx("signout")}</Button></div>
        </div>
 
-       <div className="account-panel plan-panel">
+       <div className="account-panel plan-panel" id="subscription">
          <div className="account-card-head">
            <div className="account-icon-shell"><CreditCard className="size-5" /></div>
            <div className="min-w-0 flex-1"><h2 className="account-panel-title">{tx("subscription")}</h2><p className="account-panel-subtitle">{tx("subscription_sub")}</p></div>
@@ -141,16 +149,17 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
        </div>
      </section>
 
-     <section className="account-section account-usage-panel">
+     <section className="account-section account-usage-panel" id="usage">
        <div className="flex flex-wrap items-start justify-between gap-3">
          <div className="account-card-head"><div className="account-icon-shell"><Zap className="size-5" /></div><div><h2 className="account-panel-title">{tx("usage")}</h2><p className="account-panel-subtitle">{tx("usage_sub")}</p></div></div>
          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted"><FileClock className="size-3.5" />{tx("resets")} {daysUntilReset} {daysUntilReset === 1 ? tx("days") : tx("days_plural")}</span>
        </div>
        {usage ? <div className="mt-5 grid gap-3 md:grid-cols-2"><UsageCard label={tx("conversions")} used={usage.conversions.used} limit={usage.conversions.limit} remainingLabel={tx("remaining")} /><UsageCard label={tx("bulk_docs")} used={usage.bulk.used} limit={usage.bulk.limit} remainingLabel={tx("remaining")} /></div> : <p className="mt-5 text-sm text-muted">{tx("usage_error")}</p>}
-       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted"><span className="inline-flex items-center gap-1.5"><Zap className="size-3.5" />{tx("each_doc")}</span><span>{tx("separate")}</span></div>
+       {usage?.adminTestMode ? <div className="usage-mode-notice"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" /><span>{lang === "fr" ? "Mode de test administrateur : allocations de test élevées. Cela ne modifie pas les limites du forfait pour les utilisateurs ordinaires." : lang === "nl" ? "Beheerder-testmodus: verhoogde testquota. Dit verandert de planlimieten voor gewone gebruikers niet." : "Administrator test mode: elevated test allowances are enabled for QA. This does not change plan limits for ordinary users."}</span></div> : null}
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted"><span className="inline-flex items-center gap-1.5"><Zap className="size-3.5" />{tx("each_doc")}</span><span>{tx("separate")}</span></div>
      </section>
 
-     <section className="account-section">
+     <section className="account-section" id="history">
        <div className="flex flex-wrap items-start justify-between gap-3">
          <div className="account-card-head"><div className="account-icon-shell"><FileClock className="size-5" /></div><div><h2 className="account-panel-title">{tx("history")}</h2><p className="account-panel-subtitle">{tx("history_sub")}</p></div></div>
          <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" onClick={() => exportConversions(rows)} disabled={!rows.length}><Download className="size-4" />{tx("export")}</Button><Button type="button" variant="outline" size="sm" onClick={handleDeleteHistory} disabled={deleting || !rows.length}><Trash2 className="size-4" />{deleting ? tx("deleting") : tx("delete")}</Button></div>
@@ -159,7 +168,7 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
        {visibleRows.length ? <div className="account-table-wrap mt-4"><table className="w-full text-sm"><thead><tr className="border-b border-border text-left text-muted"><th className="px-3 py-3">{tx("invoice")}</th><th className="px-3 py-3">{tx("customer")}</th><th className="px-3 py-3">{tx("status")}</th></tr></thead><tbody>{visibleRows.map((row) => <tr key={row.id} className="border-b border-border"><td className="px-3 py-3 font-mono text-xs">{row.invoice_id}</td><td className="px-3 py-3">{row.customer || tx("unknown_client")}</td><td className="px-3 py-3"><span className="crm-stage-pill" data-stage={row.status}>{row.status}</span></td></tr>)}</tbody></table></div> : <div className="crm-empty-state mt-4"><div className="crm-empty-symbol"><FileClock className="size-5" /></div><p className="mt-3 font-semibold">{tx("no_history")}</p><p className="mt-1 max-w-md text-sm text-muted">{tx("history_sub")}</p></div>}
      </section>
 
-     <section className="account-section">
+     <section className="account-section" id="firm-queue">
        <div className="flex flex-wrap items-start justify-between gap-3">
          <div><p className="eyebrow">{tx("firm_kicker")}</p><h2 className="mt-2 font-display text-2xl">{tx("firm_queue")}</h2><p className="mt-1 max-w-2xl text-sm text-muted">{tx("firm_queue_sub")}</p></div>
          <Button asChild variant="outline"><Link to="/bulk">{tx("next_batch")} <ArrowRight className="size-4" /></Link></Button>
@@ -167,7 +176,7 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
        {rows.length ? <FirmReviewQueue rows={rows} tx={tx} /> : <div className="crm-empty-state mt-5"><div className="crm-empty-symbol"><Sparkles className="size-5" /></div><p className="mt-3 font-semibold">{tx("firm_empty")}</p><p className="mt-1 max-w-md text-sm text-muted">{tx("firm_queue_sub")}</p></div>}
      </section>
 
-     <section className="mt-4 grid gap-4 sm:grid-cols-2">
+     <section className="mt-4 grid gap-4 sm:grid-cols-2" id="security">
        <div className="account-panel"><div className="account-card-head"><div className="account-icon-shell"><ShieldCheck className="size-5" /></div><div><h2 className="account-panel-title">{tx("security")}</h2><p className="account-panel-subtitle">{tx("security_sub")}</p></div></div><div className="mt-4 flex items-center gap-2 text-sm"><span className={user.emailVerified ? "status-dot status-dot-ok" : "status-dot status-dot-warn"} />{tx("email")}: <span className="font-medium">{user.emailVerified ? tx("verified") : tx("verification_pending")}</span></div></div>
        <div className="account-panel"><div className="account-card-head"><div className="account-icon-shell"><ArrowRight className="size-5" /></div><div><h2 className="account-panel-title">{tx("quick")}</h2><p className="account-panel-subtitle">{lang === "fr" ? "Accès rapide aux outils" : lang === "nl" ? "Snelle toegang tot tools" : "Shortcuts to your tools"}</p></div></div><div className="mt-4 grid gap-2"><Button asChild variant="outline" className="justify-between"><Link to="/validate">{tx("validate")} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" className="justify-between"><Link to="/pricing">{tx("compare")} <ArrowRight className="size-4" /></Link></Button></div></div>
      </section>
