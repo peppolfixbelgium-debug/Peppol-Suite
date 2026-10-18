@@ -78,7 +78,7 @@ function AuthSlot() {
   return (
     <div className="flex items-center gap-3">
       <Link to="/dashboard" className="hidden text-sm text-muted hover:text-fg 2xl:inline">{lang === "fr" ? "Compte" : lang === "nl" ? "Account" : "Account"}</Link>
-      {user.role === "admin" ? <Link to="/command-center" className="hidden text-sm font-medium text-accent hover:underline 2xl:inline">Command Center</Link> : null}
+      {user.role === "admin" ? <><Link to="/command-center" className="hidden text-sm font-medium text-accent hover:underline 2xl:inline">Command Center</Link><Link to="/crm" className="hidden text-sm font-medium text-accent hover:underline 2xl:inline">CRM</Link></> : null}
       <Link to="/dashboard" className="hidden max-w-32 truncate text-sm text-muted hover:text-fg 2xl:inline">{user.name || user.email}</Link>
       <button type="button" className="flex shrink-0 items-center gap-1.5 border-l border-border pl-3 text-sm font-medium text-muted hover:text-fg" onClick={() => useAuth.getState().signOut()}>
         <LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}
@@ -135,6 +135,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {links.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("rounded-md px-3 py-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
               {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm">Account</Link> : null}
               {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Command Center</Link> : null}
+              {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Internal CRM</Link> : null}
               {user ? <button type="button" onClick={handleMobileSignOut} className="mt-1 flex w-full items-center gap-2 border-t border-border px-3 py-3 text-left text-sm text-muted hover:text-fg"><LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}</button> : null}
             </div>
           </div>

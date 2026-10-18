@@ -29,3 +29,268 @@ body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); line
 @media (max-width:639px) { .brand-logo-wrap,.brand-logo { width:132px; min-width:132px; } .home-hero::before{opacity:.38;} .home-hero::after{width:24rem;height:24rem;right:-13rem;top:-8rem;} }
 @layer base { button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer;} *{border-color:var(--border);} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
+
+/* Premium Peppol Suite design system — visual layer only. */
+@theme {
+  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--fg) 7%, transparent), 0 18px 50px color-mix(in oklab, var(--fg) 7%, transparent);
+}
+:root {
+  --bg: #f2f6f1;
+  --surface: #e8f0e9;
+  --elevated: #fbfdf9;
+  --fg: #15251c;
+  --fg-muted: #596e61;
+  --fg-subtle: #819187;
+  --border: color-mix(in oklab, #214a35 16%, transparent);
+  --accent: #176747;
+  --accent-fg: #f6fff9;
+  --accent-soft: #d9ecdf;
+  --danger: #aa343e;
+  --warn: #8a6315;
+  --ok: #176747;
+}
+.dark {
+  --bg: #0b1110;
+  --surface: #111a16;
+  --elevated: #15211b;
+  --fg: #edf5ef;
+  --fg-muted: #a8b8ad;
+  --fg-subtle: #74877b;
+  --border: color-mix(in oklab, #a8e4c5 14%, transparent);
+  --accent: #a8e4c5;
+  --accent-fg: #102017;
+  --accent-soft: #1d382b;
+  --danger: #ff9a98;
+  --warn: #f0ca5c;
+  --ok: #93dfb7;
+}
+html { scroll-behavior: smooth; color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 8% -12%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 42%), radial-gradient(ellipse at 100% 12%, color-mix(in oklab, var(--accent) 5%, transparent), transparent 38%);
+}
+.dark body {
+  background-image: radial-gradient(ellipse at 8% -12%, color-mix(in oklab, #1d5a3d 22%, transparent), transparent 42%), radial-gradient(ellipse at 100% 12%, color-mix(in oklab, #204532 15%, transparent), transparent 38%);
+}
+::selection { background: color-mix(in oklab, var(--accent) 34%, transparent); color: var(--fg); }
+.font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; }
+h1, h2, h3 { text-wrap: pretty; }
+h1 { letter-spacing: -0.045em; }
+header.sticky {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--accent) 7%, transparent);
+}
+header nav a, header a, footer a { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+header nav a { border-radius: 0.8rem !important; }
+header nav a:hover { background: color-mix(in oklab, var(--accent-soft) 65%, transparent); }
+header nav a[data-status="active"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 14%, transparent); }
+.bg-elevated.border, .bg-surface.border, .bg-elevated.border-border, .bg-surface.border-border {
+  background-image: linear-gradient(145deg, color-mix(in oklab, var(--accent) 4%, transparent), transparent 68%);
+  box-shadow: 0 12px 34px color-mix(in oklab, var(--fg) 4%, transparent), inset 0 1px 0 color-mix(in oklab, white 10%, transparent);
+}
+.dark .bg-elevated.border, .dark .bg-surface.border, .dark .bg-elevated.border-border, .dark .bg-surface.border-border {
+  box-shadow: 0 16px 38px color-mix(in oklab, #000 18%, transparent), inset 0 1px 0 color-mix(in oklab, #d6f6e1 4%, transparent);
+}
+.rounded-md { border-radius: 0.8rem; }
+.rounded-lg { border-radius: 1rem; }
+.rounded-xl { border-radius: 1.25rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.rounded-3xl { border-radius: 1.8rem; }
+button, [role="button"], a, select { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+button:not(:disabled):active { transform: translateY(1px); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 72%, transparent);
+  outline-offset: 3px;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea, select {
+  border-radius: 0.9rem;
+  border-color: var(--border);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+textarea:focus, select:focus {
+  border-color: color-mix(in oklab, var(--accent) 68%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark textarea, .dark select { background-color: color-mix(in oklab, var(--surface) 82%, #000); }
+.home-hero {
+  background:
+    radial-gradient(circle at 83% 20%, color-mix(in oklab, #a8e4c5 16%, transparent), transparent 32%),
+    radial-gradient(circle at 70% 85%, color-mix(in oklab, #1e704a 14%, transparent), transparent 34%),
+    linear-gradient(132deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 86%, var(--accent)) 100%);
+}
+.dark .home-hero {
+  background:
+    radial-gradient(circle at 82% 20%, color-mix(in oklab, #a8e4c5 14%, transparent), transparent 32%),
+    radial-gradient(circle at 64% 100%, color-mix(in oklab, #1c6745 28%, transparent), transparent 38%),
+    linear-gradient(132deg, #0b1110 0%, #101d16 56%, #0d1712 100%);
+}
+.home-hero::before {
+  opacity: .65;
+  background: radial-gradient(circle at 80% 36%, transparent 0 8%, color-mix(in oklab, var(--accent) 14%, transparent) 8.1% 8.25%, transparent 8.35% 16%, color-mix(in oklab, var(--accent) 9%, transparent) 16.1% 16.2%, transparent 16.3%);
+}
+.home-hero::after {
+  background: conic-gradient(from 220deg, transparent, color-mix(in oklab, #a8e4c5 12%, transparent), transparent 28%, color-mix(in oklab, #1d7049 14%, transparent), transparent 60%);
+}
+.hero-visual {
+  border-color: color-mix(in oklab, var(--accent) 28%, var(--border));
+  box-shadow: 0 28px 90px color-mix(in oklab, var(--accent) 12%, transparent), inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+}
+.dark .hero-visual { background: color-mix(in oklab, var(--elevated) 84%, transparent); }
+hr { border-color: var(--border); }
+@media (max-width: 639px) {
+  .home-hero::before { opacity: .36; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+
+/* Premium V2: midnight navy, electric cobalt, soft violet and champagne. */
+:root {
+  --bg: #f4f5fb;
+  --surface: #eceef8;
+  --elevated: #ffffff;
+  --fg: #17192c;
+  --fg-muted: #5f647c;
+  --fg-subtle: #8a8fa5;
+  --border: color-mix(in oklab, #34395f 14%, transparent);
+  --accent: #4c5cff;
+  --accent-fg: #ffffff;
+  --accent-soft: #e4e8ff;
+  --danger: #c0344b;
+  --warn: #946515;
+  --ok: #168268;
+}
+.dark {
+  --bg: #090d18;
+  --surface: #101728;
+  --elevated: #151e32;
+  --fg: #f3f5ff;
+  --fg-muted: #a8b0c8;
+  --fg-subtle: #78829f;
+  --border: color-mix(in oklab, #a9b5ff 15%, transparent);
+  --accent: #8290ff;
+  --accent-fg: #0a1025;
+  --accent-soft: #202b50;
+  --danger: #ff8898;
+  --warn: #f0c978;
+  --ok: #70d3b4;
+}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 4% -8%, color-mix(in oklab, #6375ff 10%, transparent), transparent 34%),
+    radial-gradient(ellipse at 100% 6%, color-mix(in oklab, #ad8bff 8%, transparent), transparent 30%);
+}
+.dark body {
+  background-image:
+    radial-gradient(ellipse at 4% -8%, color-mix(in oklab, #465bff 16%, transparent), transparent 34%),
+    radial-gradient(ellipse at 100% 6%, color-mix(in oklab, #8a68dc 13%, transparent), transparent 32%);
+}
+::selection { background: color-mix(in oklab, var(--accent) 34%, transparent); color: var(--fg); }
+.font-display { font-family: var(--font-display); font-weight: 620; letter-spacing: -0.045em; }
+h1, h2, h3 { text-wrap: pretty; }
+h1 { letter-spacing: -0.055em; }
+header.sticky {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--accent) 10%, transparent), 0 10px 35px color-mix(in oklab, #080d20 4%, transparent);
+}
+header nav a, header a, footer a { transition: background-color 170ms ease, color 170ms ease, border-color 170ms ease; }
+header nav a { border-radius: 0.85rem !important; }
+header nav a:hover { background: color-mix(in oklab, var(--accent-soft) 70%, transparent); }
+header nav a[data-status="active"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent); }
+.bg-elevated.border, .bg-surface.border, .bg-elevated.border-border, .bg-surface.border-border,
+article.rounded-xl.border, section.rounded-2xl.border {
+  background-image: linear-gradient(145deg, color-mix(in oklab, var(--accent) 4%, transparent), transparent 62%);
+  box-shadow: 0 12px 34px color-mix(in oklab, #11183a 5%, transparent), inset 0 1px 0 color-mix(in oklab, white 54%, transparent);
+}
+.dark .bg-elevated.border, .dark .bg-surface.border, .dark .bg-elevated.border-border, .dark .bg-surface.border-border,
+.dark article.rounded-xl.border, .dark section.rounded-2xl.border {
+  background-image: linear-gradient(145deg, color-mix(in oklab, #8190ff 6%, transparent), transparent 58%);
+  box-shadow: 0 18px 44px color-mix(in oklab, #000 24%, transparent), inset 0 1px 0 color-mix(in oklab, #e8ebff 6%, transparent);
+}
+main .bg-elevated.rounded-xl.border, main .bg-surface.rounded-xl.border,
+main .bg-elevated.rounded-2xl.border, main .bg-surface.rounded-2xl.border {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+main .bg-elevated.rounded-xl.border:hover, main .bg-surface.rounded-xl.border:hover,
+main .bg-elevated.rounded-2xl.border:hover, main .bg-surface.rounded-2xl.border:hover {
+  border-color: color-mix(in oklab, var(--accent) 32%, var(--border));
+  box-shadow: 0 18px 44px color-mix(in oklab, var(--accent) 9%, transparent), inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
+}
+.dark main .bg-elevated.rounded-xl.border:hover, .dark main .bg-surface.rounded-xl.border:hover,
+.dark main .bg-elevated.rounded-2xl.border:hover, .dark main .bg-surface.rounded-2xl.border:hover {
+  box-shadow: 0 20px 48px color-mix(in oklab, #000 26%, transparent), 0 0 0 1px color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.rounded-md { border-radius: 0.8rem; }
+.rounded-lg { border-radius: 1rem; }
+.rounded-xl { border-radius: 1.25rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.rounded-3xl { border-radius: 1.8rem; }
+button, [role="button"], a, select { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { transition: transform 150ms ease, box-shadow 170ms ease, background-color 170ms ease, border-color 170ms ease, color 170ms ease; }
+button:not(:disabled):active { transform: translateY(1px); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 72%, transparent);
+  outline-offset: 3px;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select {
+  border-radius: 0.9rem;
+  border-color: var(--border);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus, textarea:focus, select:focus {
+  border-color: color-mix(in oklab, var(--accent) 68%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 15%, transparent);
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .dark textarea, .dark select {
+  background-color: color-mix(in oklab, var(--surface) 84%, #000);
+}
+button.bg-accent, a.bg-accent, .bg-accent.text-accent-fg {
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--accent) 18%, transparent), inset 0 1px 0 color-mix(in oklab, white 22%, transparent);
+}
+button.bg-accent:hover, a.bg-accent:hover { box-shadow: 0 12px 26px color-mix(in oklab, var(--accent) 25%, transparent); }
+.home-hero {
+  background:
+    radial-gradient(circle at 84% 12%, color-mix(in oklab, #a48aff 22%, transparent), transparent 28%),
+    radial-gradient(circle at 70% 80%, color-mix(in oklab, #536bff 15%, transparent), transparent 33%),
+    linear-gradient(132deg, #f7f8ff 0%, #f0f1fb 48%, #eceeff 100%);
+}
+.dark .home-hero {
+  background:
+    radial-gradient(circle at 82% 14%, color-mix(in oklab, #936cff 25%, transparent), transparent 30%),
+    radial-gradient(circle at 64% 100%, color-mix(in oklab, #5267ff 22%, transparent), transparent 38%),
+    linear-gradient(132deg, #090d18 0%, #11182b 55%, #15152b 100%);
+}
+.home-hero::before {
+  opacity: .68;
+  background:
+    radial-gradient(circle at 80% 36%, transparent 0 8%, color-mix(in oklab, #6475ff 16%, transparent) 8.1% 8.25%, transparent 8.35% 16%, color-mix(in oklab, #9b7eff 12%, transparent) 16.1% 16.2%, transparent 16.3%),
+    radial-gradient(circle at 89% 70%, transparent 0 10%, color-mix(in oklab, #e7c46f 11%, transparent) 10.1% 10.2%, transparent 10.3% 22%, color-mix(in oklab, #6475ff 8%, transparent) 22.1% 22.2%, transparent 22.3%);
+}
+.home-hero::after {
+  background: conic-gradient(from 220deg, transparent, color-mix(in oklab, #aa91ff 20%, transparent), transparent 28%, color-mix(in oklab, #536bff 18%, transparent), transparent 60%);
+}
+.hero-visual {
+  border-color: color-mix(in oklab, #6375ff 28%, var(--border));
+  box-shadow: 0 28px 90px color-mix(in oklab, #6375ff 15%, transparent), inset 0 1px 0 color-mix(in oklab, white 45%, transparent);
+}
+.dark .hero-visual {
+  background: color-mix(in oklab, var(--elevated) 84%, transparent);
+  border-color: color-mix(in oklab, #9e8bff 30%, var(--border));
+  box-shadow: 0 28px 100px color-mix(in oklab, #6c70ff 18%, transparent), inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+}
+hr { border-color: var(--border); }
+@media (max-width: 639px) { .home-hero::before { opacity: .36; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
