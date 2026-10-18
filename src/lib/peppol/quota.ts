@@ -48,7 +48,7 @@ export async function fetchQuota(): Promise<QuotaState> {
   const limit = Number(data.conversions.limit) || 0;
   const bulkUsed = Number(data.bulk?.used) || 0;
   const bulkLimit = Number(data.bulk?.limit) || 0;
-  return { used, limit, remaining: Math.max(0, limit - used), bulkUsed, bulkLimit, bulkRemaining: Math.max(0, bulkLimit - bulkUsed), adminTestMode: data.adminTestMode === true };
+  return { used, limit, remaining: Math.max(0, limit - used), bulkUsed, bulkLimit, bulkRemaining: Math.max(0, bulkLimit - bulkUsed), ...(data.adminTestMode === true ? { adminTestMode: true } : {}) };
 }
 
 export async function consumeQuota(): Promise<QuotaState> {
@@ -57,5 +57,5 @@ export async function consumeQuota(): Promise<QuotaState> {
   if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Monthly conversion limit reached.");
   const used = Number(data.used) || 0;
   const limit = Number(data.limit) || 0;
-  return { used, limit, remaining: Math.max(0, limit - used), adminTestMode: data.adminTestMode === true };
+  return { used, limit, remaining: Math.max(0, limit - used), ...(data.adminTestMode === true ? { adminTestMode: true } : {}) };
 }
