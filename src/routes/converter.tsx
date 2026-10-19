@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Copy, Download, FileText, Loader2, Upload } from "lucide-react";
+import { CheckCircle2, Copy, Download, FileText, Loader2, Lock, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InvoiceForm } from "@/components/invoice-form";
 import { IssuesList } from "@/components/issues-list";
@@ -273,7 +273,7 @@ function ConverterPage() {
       </div>
 
       {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
-<div className="converter-panels mt-5 grid gap-4 lg:grid-cols-3">
+<div className="converter-panels converter-workspace mt-5 grid gap-4 lg:grid-cols-3">
         <section className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <div className="converter-panel-heading">
             <div><p className="converter-panel-kicker">01 / SOURCE DOCUMENT</p><h2>{t(lang, "drop_title")}</h2></div>
