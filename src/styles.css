@@ -1267,3 +1267,122 @@ pre { border:1px solid var(--border); }
 @media(max-width:1279px){.converter-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.converter-fields-panel,.converter-xml-panel{grid-column:1/-1}.converter-fields-panel{grid-row:2}.converter-xml-panel{grid-row:3}.converter-xml-panel pre{min-height:26rem;max-height:52vh}}
 @media(max-width:1023px){.converter-workspace{grid-template-columns:minmax(0,1fr);gap:1rem}.converter-pdf-panel,.converter-fields-panel,.converter-xml-panel{grid-column:auto;grid-row:auto}.converter-xml-panel pre{min-height:22rem;max-height:55vh}}
 @media(max-width:639px){.converter-page{padding-inline:.75rem}.converter-workspace{gap:.8rem}.converter-panel{padding:.85rem;border-radius:1rem}.converter-xml-panel pre{min-height:18rem;max-height:52vh;padding:.75rem;font-size:.65rem}.workflow-progress{margin-top:1rem}}
+
+
+/* Desktop navigation: product destinations get a full, calm row instead of competing with account controls. */
+.app-header-inner { width:100%; }
+.app-header-actions { gap:.55rem; }
+.app-header-actions > button,.app-header-actions > a { flex:none; }
+.app-primary-nav { min-width:0; scrollbar-width:none; }
+.app-primary-nav::-webkit-scrollbar { display:none; }
+.app-primary-nav a {
+  flex:none;
+  border-radius:.65rem;
+  padding:.55rem .8rem;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:-.01em;
+  transition:background-color 150ms ease,color 150ms ease;
+}
+.app-primary-nav a[aria-current="page"] {
+  background:color-mix(in oklab,var(--accent-soft) 80%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 24%,transparent);
+}
+.app-nav-divider { align-self:center; width:1px; height:1.25rem; flex:none; margin-inline:.35rem; background:var(--border); }
+.app-account-link { gap:.4rem; white-space:nowrap; }
+@media (min-width:1280px) {
+  .app-header-inner {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:4.15rem 2.8rem;
+    align-items:center;
+    gap:0 1.25rem;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  .app-header-inner > .brand-logo-wrap { grid-area:1 / 1 / 2 / 2; }
+  .app-header-inner > .app-primary-nav {
+    grid-area:2 / 1 / 3 / 3;
+    display:flex;
+    width:100%;
+    height:2.8rem;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.2rem;
+    overflow-x:auto;
+    border-top:1px solid var(--border);
+    padding:.22rem 0 .12rem;
+  }
+  .app-header-inner > .app-header-actions { grid-area:1 / 2 / 2 / 3; }
+  .app-primary-nav a { padding:.48rem .73rem; }
+}
+@media (max-width:1279px) and (min-width:1024px) {
+  .app-primary-nav { justify-content:flex-start; overflow-x:auto; }
+}
+@media (max-width:639px) {
+  .app-header-inner { gap:.35rem; padding-inline:.7rem; }
+  .app-header-actions { gap:.35rem; }
+  .app-header-actions > button { width:2.65rem; height:2.65rem; }
+  .app-header-inner > .brand-logo-wrap { width:116px; min-width:116px; max-width:116px; }
+  .app-header-inner > .brand-logo-wrap .brand-logo { width:116px; min-width:116px; }
+}
+
+/* Invoice editor: every control stays inside its panel, even when the desktop grid is narrow. */
+.invoice-form { width:100%; min-width:0; }
+.invoice-form > *, .invoice-form section, .invoice-form label,
+.invoice-form label > span, .invoice-form .grid, .invoice-form .grid > * { min-width:0; }
+.invoice-form input, .invoice-form select, .invoice-form textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.invoice-form label > span { flex-wrap:wrap; overflow-wrap:anywhere; }
+.invoice-party-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.invoice-party-postal-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+.invoice-party-postal-grid label { min-width:0; }
+.invoice-party-postal-grid label > span { align-items:flex-start; }
+.invoice-line-row {
+  min-width:0;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.45rem;
+  padding:.65rem;
+  border-radius:.85rem;
+  background:color-mix(in oklab,var(--surface) 45%,var(--elevated));
+}
+.dark .invoice-line-row { background:color-mix(in oklab,#0d1c2e 76%,var(--elevated)); }
+.invoice-line-row .invoice-line-description { grid-column:1 / -1; }
+.invoice-line-row input {
+  width:100%;
+  min-width:0;
+  padding-inline:.5rem;
+  font-size:.73rem;
+}
+.invoice-line-remove {
+  width:100%;
+  min-height:2.65rem;
+  border:1px solid var(--border);
+  border-radius:.7rem;
+}
+.invoice-line-remove:hover { border-color:var(--danger); background:color-mix(in oklab,var(--danger) 8%,transparent); }
+@media (min-width:1280px) and (max-width:1450px) {
+  .converter-workspace { grid-template-columns:minmax(235px,.82fr) minmax(390px,1.2fr) minmax(295px,.96fr); gap:.8rem; }
+  .converter-workspace > .converter-panel { padding:.85rem !important; }
+  .invoice-party-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  .invoice-party-grid > section { padding:.7rem; }
+  .invoice-party-postal-grid { gap:.25rem; }
+}
+@media (max-width:1279px) {
+  .invoice-party-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .invoice-line-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:639px) {
+  .invoice-party-grid { grid-template-columns:minmax(0,1fr); }
+  .invoice-party-postal-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .invoice-line-row { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .invoice-line-row .invoice-line-description { grid-column:1/-1; }
+}
+@media (max-width:360px) {
+  .invoice-party-postal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .invoice-party-postal-grid label:last-child { grid-column:1/-1; }
+}
