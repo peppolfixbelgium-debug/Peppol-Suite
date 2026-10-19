@@ -15,10 +15,10 @@ const resetPassword = read("src/routes/reset-password.tsx");
 const authStory = read("src/components/auth-story.tsx");
 
 for (const token of [
-  "--bg: #090d18;",
-  "--accent: #8290ff;",
-  "--bg: #f4f5fb;",
-  "--accent: #4c5cff;",
+  "--bg: #0a1119;",
+  "--accent: #83a1ff;",
+  "--bg: #f7f7f3;",
+  "--accent: #315ee8;",
   ".app-shell",
   ".dashboard-hero",
   ".account-grid",
@@ -79,4 +79,16 @@ for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files"
   assert.ok(authStory.includes(phrase), "Missing auth product-story content: " + phrase);
 }
 assert.ok(styles.includes(".auth-page {\n  display:block;\n  min-height:0;"), "Auth page should not leave a viewport-sized blank gap above the footer");
+assert.ok(home.includes("home-workspace-preview") && home.includes("home-document-preview") && home.includes("home-xml-preview"), "Landing page needs a composed invoice-to-UBL split-view preview");
+for (const token of [".home-workspace-preview", ".home-document-preview", ".home-xml-preview", ".converter-workspace", ".pdf-paper-stage", ".pdf-empty-state", ".bulk-hero-flow", ".bulk-progress-track", ".bulk-file-row", "@media (min-width:1024px)"]) {
+  assert.ok(styles.includes(token), "Missing premium workspace / responsiveness style: " + token);
+}
+assert.ok(converter.includes("converter-workspace") && converter.includes("pdf-paper-stage") && converter.includes("pdf-upload-target"), "Converter must provide a designed PDF source panel beside fields and XML");
+assert.ok(converter.includes("consumeAnonymousQuota()") && converter.includes("saveConversion(user.id"), "Converter quota and history operations must remain unchanged");
+assert.ok(bulk.includes("bulk-hero-flow") && bulk.includes("bulk-file-list") && bulk.includes("bulk-progress-track"), "Bulk workspace needs a workflow overview, batch queue and progress indicator");
+assert.ok(bulk.includes("onDrop=") && bulk.includes("setBatchProgress({ current: index + 1"), "Bulk workspace must support dropping files and report processing progress");
+assert.ok(bulk.includes("saveBulkConversion(user.id") && bulk.includes("zipAll()") && bulk.includes("downloadReport"), "Bulk save, ZIP export and report actions must remain wired");
+assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styles.includes("--accent: #315ee8;") && styles.includes("--accent: #83a1ff;"), "Premium editorial typography and light/dark brand palette must be present");
+assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
+
 console.log("PREMIUM UI REGRESSION PASS");

@@ -43,15 +43,46 @@ function Home() {
             </div>
             <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
           </div>
-          <div className="hero-visual relative hidden min-h-[360px] overflow-hidden rounded-[28px] p-7 xl:block">
-            <div className="absolute -right-20 -top-20 size-72 rounded-full bg-blue-500/10 blur-3xl" />
-            <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-violet-400/12 blur-3xl" />
-            <div className="relative flex h-full min-h-[306px] items-center justify-center gap-4">
-              <div className="w-40 rounded-2xl border border-border bg-elevated/90 p-4 shadow-soft backdrop-blur"><div className="flex items-center gap-2"><FileText className="size-5 text-accent" /><span className="text-xs font-semibold">{visual.invoice}</span></div><div className="mt-5 space-y-2"><div className="h-2 w-24 rounded bg-border"/><div className="h-2 w-28 rounded bg-border"/><div className="h-2 w-20 rounded bg-border"/><div className="mt-4 h-2 w-full rounded bg-border"/><div className="h-2 w-5/6 rounded bg-border"/></div></div>
-              <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent-soft shadow-soft"><ArrowRight className="size-6 text-accent" /></div>
-              <div className="w-44 rounded-2xl border border-border bg-elevated/95 p-4 shadow-soft backdrop-blur"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><FileCheck2 className="size-5 text-accent"/><span className="text-xs font-semibold">{visual.standard}</span></div><CheckCircle2 className="size-5 text-emerald-500"/></div><div className="mt-4 rounded-lg bg-slate-950 p-3 font-mono text-[9px] leading-4 text-slate-200">&lt;Invoice&gt;<br/>&nbsp;&nbsp;&lt;cbc:ID&gt;...&lt;/cbc:ID&gt;<br/>&nbsp;&nbsp;&lt;cbc:IssueDate&gt;...&lt;/cbc:IssueDate&gt;<br/>&nbsp;&nbsp;...<br/>&lt;/Invoice&gt;</div><p className="mt-3 text-xs font-medium text-accent">{visual.valid}</p></div>
+          <div className="home-workspace-preview relative hidden min-h-[420px] overflow-hidden rounded-[28px] p-4 xl:block">
+            <div className="home-workspace-topbar">
+              <div className="home-workspace-window-dots"><i /><i /><i /></div>
+              <div className="home-workspace-topbar-title"><span className="home-brand-glyph">P</span><span>{visual.builtFor}</span></div>
+              <span className="home-workspace-live"><i />{visual.ready}</span>
             </div>
-            <div className="absolute bottom-5 left-5 rounded-xl border border-border bg-elevated/85 px-4 py-3 text-xs shadow-soft backdrop-blur"><span className="font-medium">{visual.builtFor}</span><span className="ml-2 text-muted">{visual.assurance}</span></div>
+            <div className="home-workspace-body">
+              <div className="home-document-preview">
+                <div className="home-document-head">
+                  <div className="home-document-brand"><span className="home-document-brand-mark">N</span><span><b>NORTHLINE STUDIO</b><small>INVOICE / BE-2026-0148</small></span></div>
+                  <span className="home-document-stamp">DEMO</span>
+                </div>
+                <div className="home-document-parties"><div><small>FROM</small><b>Northline Studio BV</b><span>Antwerp, Belgium</span><span>VAT BE 0734.123.456</span></div><div><small>BILL TO</small><b>Example Customer BV</b><span>Leuven, Belgium</span><span>VAT BE 0688.321.654</span></div></div>
+                <div className="home-document-table"><div className="home-document-table-head"><span>DESCRIPTION</span><span>QTY</span><span>AMOUNT</span></div><div><span>Consulting services</span><span>4 h</span><b>€ 480.00</b></div><div><span>Project support</span><span>2 h</span><b>€ 160.00</b></div></div>
+                <div className="home-document-total"><span>Amount due</span><strong>€ 774.40</strong></div>
+                <div className="home-document-meta"><span>Payment terms · 30 days</span><span>EUR · BE</span></div>
+              </div>
+              <div className="home-conversion-connector"><span><ArrowRight className="size-4" /></span><small>UBL</small></div>
+              <div className="home-xml-preview">
+                <div className="home-xml-header"><div><FileCheck2 className="size-4" /><span>{visual.standard}</span></div><span className="home-xml-version">2.1</span></div>
+                <div className="home-xml-code" aria-label="Example UBL XML">
+                  <div><em>01</em><span className="xml-punc">&lt;</span><b>Invoice</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>02</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:ID</b><span className="xml-punc">&gt;</span>BE-0148<span className="xml-punc">&lt;/</span><b>cbc:ID</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>03</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span>2026-10-16<span className="xml-punc">&lt;/</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>04</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>05</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:EndpointID</b><span className="xml-punc">&gt;</span>0208:0734123456</div>
+                  <div><em>06</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:CompanyID</b><span className="xml-punc">&gt;</span>BE0734123456</div>
+                  <div><em>07</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;/</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>08</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cac:LegalMonetaryTotal</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>09</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:PayableAmount</b><span className="xml-punc">&gt;</span>774.40</div>
+                  <div className="xml-code-muted"><em>10</em>&nbsp;…</div>
+                  <div><em>11</em><span className="xml-punc">&lt;/</span><b>Invoice</b><span className="xml-punc">&gt;</span></div>
+                </div>
+                <div className="home-xml-footer"><CheckCircle2 className="size-4" /><span>{visual.valid}</span><span className="home-xml-footer-badge">XML</span></div>
+              </div>
+            </div>
+            <div className="home-workspace-footer">
+              <span><Lock className="size-3.5" /> {visual.assurance}</span>
+              <span>{visual.pdfLabel} <ArrowRight className="size-3" /> UBL XML</span>
+            </div>
           </div>
         </div>
       </section>
