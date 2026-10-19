@@ -53,7 +53,7 @@ function Home() {
               <div className="home-document-preview">
                 <div className="home-document-head">
                   <div className="home-document-brand"><span className="home-document-brand-mark">N</span><span><b>NORTHLINE STUDIO</b><small>INVOICE / BE-2026-0148</small></span></div>
-                  <span className="home-document-stamp">INVOICE</span>
+                  <span className="home-document-stamp">DEMO</span>
                 </div>
                 <div className="home-document-parties"><div><small>FROM</small><b>Northline Studio BV</b><span>Antwerp, Belgium</span><span>VAT BE 0734.123.456</span></div><div><small>BILL TO</small><b>Example Customer BV</b><span>Leuven, Belgium</span><span>VAT BE 0688.321.654</span></div></div>
                 <div className="home-document-table"><div className="home-document-table-head"><span>DESCRIPTION</span><span>QTY</span><span>AMOUNT</span></div><div><span>Consulting services</span><span>4 h</span><b>€ 480.00</b></div><div><span>Project support</span><span>2 h</span><b>€ 160.00</b></div></div>
