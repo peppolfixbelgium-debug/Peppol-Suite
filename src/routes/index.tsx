@@ -65,15 +65,15 @@ function Home() {
                 <div className="home-xml-header"><div><FileCheck2 className="size-4" /><span>{visual.standard}</span></div><span className="home-xml-version">2.1</span></div>
                 <div className="home-xml-code" aria-label="Example UBL XML">
                   <div><em>01</em><span className="xml-punc">&lt;</span><b>Invoice</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>02</em><span className="xml-indent">　</span><span className="xml-punc">&lt;</span><b>cbc:ID</b><span className="xml-punc">&gt;</span>BE-0148<span className="xml-punc">&lt;/</span><b>cbc:ID</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>03</em><span className="xml-indent">　</span><span className="xml-punc">&lt;</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span>2026-10-16<span className="xml-punc">&lt;/</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>04</em><span className="xml-indent">　</span><span className="xml-punc">&lt;</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>05</em><span className="xml-indent">　　</span><span className="xml-punc">&lt;</span><b>cbc:EndpointID</b><span className="xml-punc">&gt;</span>0208:0734123456</div>
-                  <div><em>06</em><span className="xml-indent">　　</span><span className="xml-punc">&lt;</span><b>cbc:CompanyID</b><span className="xml-punc">&gt;</span>BE0734123456</div>
-                  <div><em>07</em><span className="xml-indent">　</span><span className="xml-punc">&lt;/</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>08</em><span className="xml-indent">　</span><span className="xml-punc">&lt;</span><b>cac:LegalMonetaryTotal</b><span className="xml-punc">&gt;</span></div>
-                  <div><em>09</em><span className="xml-indent">　　</span><span className="xml-punc">&lt;</span><b>cbc:PayableAmount</b><span className="xml-punc">&gt;</span>774.40</div>
-                  <div className="xml-code-muted"><em>10</em>　…</div>
+                  <div><em>02</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:ID</b><span className="xml-punc">&gt;</span>BE-0148<span className="xml-punc">&lt;/</span><b>cbc:ID</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>03</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span>2026-10-16<span className="xml-punc">&lt;/</span><b>cbc:IssueDate</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>04</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>05</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:EndpointID</b><span className="xml-punc">&gt;</span>0208:0734123456</div>
+                  <div><em>06</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:CompanyID</b><span className="xml-punc">&gt;</span>BE0734123456</div>
+                  <div><em>07</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;/</span><b>cac:AccountingSupplierParty</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>08</em><span className="xml-indent">&nbsp;</span><span className="xml-punc">&lt;</span><b>cac:LegalMonetaryTotal</b><span className="xml-punc">&gt;</span></div>
+                  <div><em>09</em><span className="xml-indent">&nbsp;&nbsp;</span><span className="xml-punc">&lt;</span><b>cbc:PayableAmount</b><span className="xml-punc">&gt;</span>774.40</div>
+                  <div className="xml-code-muted"><em>10</em>&nbsp;…</div>
                   <div><em>11</em><span className="xml-punc">&lt;/</span><b>Invoice</b><span className="xml-punc">&gt;</span></div>
                 </div>
                 <div className="home-xml-footer"><CheckCircle2 className="size-4" /><span>{visual.valid}</span><span className="home-xml-footer-badge">XML</span></div>
