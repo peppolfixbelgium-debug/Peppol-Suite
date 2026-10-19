@@ -274,25 +274,31 @@ function ConverterPage() {
 
       {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
 <div className="converter-panels mt-5 grid gap-4 lg:grid-cols-3">
-        <section className={cn("rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
-          <h2 className="text-sm font-medium">{t(lang, "drop_title")}</h2>
-          <p className="mt-1 text-xs text-muted">{t(lang, "drop_hint")}</p>
-          <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void onFile(f); }} className="mt-4 grid min-h-48 cursor-pointer place-items-center rounded-xl border border-dashed border-border bg-surface p-6 text-center">
-            <input ref={inputRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.currentTarget.value = ""; }} />
-            <Upload className="size-6 text-accent" />
-            <p className="mt-2 text-sm">{t(lang, "drop_browse")}</p>
-            {fileName ? <p className="mt-1 text-xs text-muted">{fileName}</p> : null}
-          </label>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>{t(lang, "drop_browse")}</Button>
-            <Button type="button" variant="ghost" size="sm" onClick={loadSample}><FileText className="size-4" />{t(lang, "sample")}</Button>
+        <section className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
+          <div className="converter-panel-heading">
+            <div><p className="converter-panel-kicker">01 / SOURCE DOCUMENT</p><h2>{t(lang, "drop_title")}</h2></div>
+            <span className={cn("converter-state-pill", fileName ? "is-loaded" : "is-empty")}>{fileName ? "PDF loaded" : "Awaiting PDF"}</span>
           </div>
-          {progress ? <p className="mt-3 flex items-center gap-2 text-sm text-muted"><Loader2 className="size-4 animate-spin" />{t(lang, "extracting", { page: progress.page, total: progress.total })}</p> : null}
+          <div className="pdf-viewer">
+            <div className="pdf-viewer-toolbar">
+              <span className="pdf-viewer-app-mark"><FileText className="size-3.5" /></span>
+              <span className="pdf-viewer-filename" title={fileName ?? undefined}>{fileName ?? (lang === "fr" ? "Aucun document sélectionné" : lang === "nl" ? "Geen document geselecteerd" : "No document selected")}</span>
+              <span className="pdf-viewer-page-chip">{fileName ? "PDF" : "—"}</span>
+            </div>
+            <div className={cn("pdf-paper-stage", fileName ? "has-document" : "is-empty")}>
+              {!fileName ? <div className="pdf-empty-state"><span className="pdf-empty-icon"><FileText className="size-7" /></span><strong>{lang === "fr" ? "Votre facture apparaîtra ici" : lang === "nl" ? "Uw factuur verschijnt hier" : "Your invoice will appear here"}</strong><p>{t(lang, "drop_hint")}</p><span className="pdf-empty-privacy"><Lock className="size-3.5" />{lang === "fr" ? "Traité dans le navigateur" : lang === "nl" ? "Verwerkt in de browser" : "Processed in your browser"}</span></div> : null}
+              <canvas ref={canvasRef} className="pdf-document-canvas" />
+            </div>
+          </div>
+          <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void onFile(f); }} className="pdf-upload-target mt-3">
+            <input ref={inputRef} type="file" accept=".pdf,application/pdf" className="hidden" disabled={converting} onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.currentTarget.value = ""; }} />
+            <Upload className="size-4" /><span>{t(lang, "drop_browse")}</span><small>PDF</small>
+          </label>
+          <div className="pdf-secondary-actions"><Button type="button" variant="ghost" size="sm" onClick={loadSample}><FileText className="size-4" />{t(lang, "sample")}</Button>{progress ? <span role="status" className="pdf-progress-copy"><Loader2 className="size-3.5 animate-spin" />{t(lang, "extracting", { page: progress.page, total: progress.total })}</span> : null}</div>
           {error ? <p role="alert" className="mt-3 text-sm text-danger">{error}</p> : null}
-          <canvas ref={canvasRef} className="mt-4 max-h-80 w-full rounded-lg border border-border bg-surface" />
         </section>
 
-        <section className={cn("max-h-[80vh] overflow-auto rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
+        <section className={cn("converter-panel converter-fields-panel max-h-[80vh] overflow-auto rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium">{t(lang, "fields")}</h2>
             {checked ? (
@@ -308,7 +314,7 @@ function ConverterPage() {
           <div className="mt-6"><h3 className="mb-2 text-sm font-medium">{t(lang, "issues")}</h3><IssuesList result={result} lang={lang} /></div>
         </section>
 
-        <section className={cn("flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
+        <section className={cn("converter-panel converter-xml-panel flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
           <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-border bg-elevated/95 px-4 pb-3 pt-4 backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
