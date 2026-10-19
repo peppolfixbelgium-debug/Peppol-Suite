@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AuthStory } from "@/components/auth-story";
 import { usePrefs } from "@/lib/peppol/prefs";
 import type { Lang } from "@/lib/peppol/i18n";
 
@@ -15,9 +16,9 @@ async function post(path: string, payload: unknown) {
 }
 
 const copy: Record<Lang, { newTitle: string; resetTitle: string; newSub: string; resetSub: string; newPassword: string; email: string; reset: string; send: string; resetDone: string; linkSent: string; requestFailed: string; signIn: string }> = {
-  en: { newTitle: "Set a new password", resetTitle: "Reset your password", newSub: "Choose a new password for your account.", resetSub: "Enter your email and we will send a reset link if the account exists.", newPassword: "New password", email: "Email", reset: "Reset password", send: "Send reset link", resetDone: "Your password was reset. You can now sign in.", linkSent: "If an account exists for that email, a reset link has been sent.", requestFailed: "Request failed.", signIn: "Back to sign in" },
-  fr: { newTitle: "Définir un nouveau mot de passe", resetTitle: "Réinitialiser votre mot de passe", newSub: "Choisissez un nouveau mot de passe pour votre compte.", resetSub: "Saisissez votre e-mail et nous enverrons un lien de réinitialisation si le compte existe.", newPassword: "Nouveau mot de passe", email: "E-mail", reset: "Réinitialiser le mot de passe", send: "Envoyer le lien de réinitialisation", resetDone: "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.", linkSent: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation a été envoyé.", requestFailed: "Échec de la demande.", signIn: "Retour à la connexion" },
-  nl: { newTitle: "Nieuw wachtwoord instellen", resetTitle: "Wachtwoord opnieuw instellen", newSub: "Kies een nieuw wachtwoord voor uw account.", resetSub: "Voer uw e-mailadres in. Als het account bestaat, sturen we een resetlink.", newPassword: "Nieuw wachtwoord", email: "E-mail", reset: "Wachtwoord opnieuw instellen", send: "Resetlink versturen", resetDone: "Uw wachtwoord is opnieuw ingesteld. U kunt zich nu aanmelden.", linkSent: "Als er een account voor dit e-mailadres bestaat, is een resetlink verzonden.", requestFailed: "Aanvraag mislukt.", signIn: "Terug naar aanmelden" },
+  en: { newTitle: "Set a new password", resetTitle: "Reset your password", newSub: "Choose a new password for your account.", resetSub: "Enter your email and we will send a reset link if the account exists.", newPassword: "New password", email: "Email", reset: "Reset password", send: "Send reset link", resetDone: "Your password was reset. You can now sign in.", linkSent: "If an account exists for that email, a reset link has been sent.", requestFailed: "We could not complete that request just now. Please try again shortly.", signIn: "Back to sign in" },
+  fr: { newTitle: "Définir un nouveau mot de passe", resetTitle: "Réinitialiser votre mot de passe", newSub: "Choisissez un nouveau mot de passe pour votre compte.", resetSub: "Saisissez votre e-mail et nous enverrons un lien de réinitialisation si le compte existe.", newPassword: "Nouveau mot de passe", email: "E-mail", reset: "Réinitialiser le mot de passe", send: "Envoyer le lien de réinitialisation", resetDone: "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.", linkSent: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation a été envoyé.", requestFailed: "Nous n’avons pas pu terminer cette demande. Veuillez réessayer dans un instant.", signIn: "Retour à la connexion" },
+  nl: { newTitle: "Nieuw wachtwoord instellen", resetTitle: "Wachtwoord opnieuw instellen", newSub: "Kies een nieuw wachtwoord voor uw account.", resetSub: "Voer uw e-mailadres in. Als het account bestaat, sturen we een resetlink.", newPassword: "Nieuw wachtwoord", email: "E-mail", reset: "Wachtwoord opnieuw instellen", send: "Resetlink versturen", resetDone: "Uw wachtwoord is opnieuw ingesteld. U kunt zich nu aanmelden.", linkSent: "Als er een account voor dit e-mailadres bestaat, is een resetlink verzonden.", requestFailed: "We konden deze aanvraag niet afronden. Probeer het zo meteen opnieuw.", signIn: "Terug naar aanmelden" },
 };
 
 function ResetPassword() {
@@ -52,7 +53,7 @@ function ResetPassword() {
     }
   }
 
-  return <main className="page-frame auth-page"><section className="auth-card" aria-labelledby="reset-title">
+  return <main className="page-frame auth-page"><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="reset-title">
     <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="reset-title" className="font-display">{token ? text.newTitle : text.resetTitle}</h1><p className="auth-subtitle">{token ? text.newSub : text.resetSub}</p></div>
     <form className="auth-form" onSubmit={submit} aria-busy={busy}>
       {token
@@ -63,5 +64,5 @@ function ResetPassword() {
       <Button disabled={busy}>{token ? text.reset : text.send}</Button>
     </form>
     <p className="auth-support-link"><Link to="/login">{text.signIn}</Link></p>
-  </section></main>;
+  </section></div></main>;
 }
