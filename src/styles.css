@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -26,36 +26,36 @@
 }
 
 :root {
-  --bg: #f4f5fb;
-  --surface: #eceef8;
+  --bg: #f7f7f3;
+  --surface: #edf0ee;
   --elevated: #ffffff;
-  --fg: #17192c;
-  --fg-muted: #5f647c;
-  --fg-subtle: #8a8fa5;
-  --border: color-mix(in oklab, #34395f 14%, transparent);
-  --accent: #4c5cff;
+  --fg: #17232e;
+  --fg-muted: #586773;
+  --fg-subtle: #7e8b93;
+  --border: color-mix(in oklab, #294656 15%, transparent);
+  --accent: #315ee8;
   --accent-fg: #ffffff;
-  --accent-soft: #e4e8ff;
-  --danger: #c0344b;
-  --warn: #946515;
-  --ok: #168268;
+  --accent-soft: #e6edff;
+  --danger: #c13d51;
+  --warn: #986a1c;
+  --ok: #13866f;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #090d18;
-  --surface: #101728;
-  --elevated: #151e32;
-  --fg: #f3f5ff;
-  --fg-muted: #a8b0c8;
-  --fg-subtle: #78829f;
-  --border: color-mix(in oklab, #a9b5ff 15%, transparent);
-  --accent: #8290ff;
-  --accent-fg: #0a1025;
-  --accent-soft: #202b50;
-  --danger: #ff8898;
-  --warn: #f0c978;
-  --ok: #70d3b4;
+  --bg: #0a1119;
+  --surface: #101c27;
+  --elevated: #162431;
+  --fg: #eff5f6;
+  --fg-muted: #a7b7c0;
+  --fg-subtle: #778b96;
+  --border: color-mix(in oklab, #a7c0d0 16%, transparent);
+  --accent: #83a1ff;
+  --accent-fg: #0b1520;
+  --accent-soft: #1a2d3f;
+  --danger: #ff929f;
+  --warn: #e9c67d;
+  --ok: #56d3af;
   color-scheme: dark;
 }
 
