@@ -7,6 +7,7 @@ const shell = read("src/components/shell.tsx");
 const dashboard = read("src/routes/dashboard.tsx");
 const crm = read("src/routes/crm.tsx");
 const converter = read("src/routes/converter.tsx");
+const invoiceForm = read("src/components/invoice-form.tsx");
 const home = read("src/routes/index.tsx");
 const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
@@ -95,4 +96,19 @@ assert.ok(!converter.includes("max-h-[80vh] overflow-auto"), "Invoice editor sho
 assert.ok(styles.includes(".converter-fields-panel{max-height:none;overflow:visible}"), "Invoice editor should follow natural page scrolling");
 assert.ok(styles.includes("minmax(23rem,1.12fr)"), "Desktop converter should reserve enough width for invoice fields");
 assert.ok(styles.includes(".converter-xml-panel pre{min-height:34rem;"), "XML output should have a generous reading area");
+
+for (const token of [".app-header-inner", ".app-primary-nav", ".app-header-actions", ".app-nav-divider", "grid-template-rows:4.15rem 2.8rem"]) {
+  assert.ok(styles.includes(token), "Missing responsive navigation style: " + token);
+}
+for (const token of ['className="app-header-inner', 'className="app-primary-nav', 'className="app-header-actions', 'aria-label="Primary navigation"', 'to="/command-center"', 'to="/crm"']) {
+  assert.ok(shell.includes(token), "Desktop navigation regression: " + token);
+}
+for (const token of ["invoice-line-row", "invoice-line-description", "invoice-line-remove", "invoice-party-grid", "invoice-party-postal-grid"]) {
+  assert.ok(invoiceForm.includes(token), "Missing responsive invoice form structure: " + token);
+}
+assert.ok(!invoiceForm.includes("md:grid-cols-[1fr_65px_70px_90px_70px_90px_90px_40px]"), "Invoice line editor must not use fixed widths that force horizontal scrolling");
+for (const token of [".invoice-line-row {", ".invoice-line-row .invoice-line-description", "grid-template-columns:repeat(4,minmax(0,1fr))", "@media (min-width:1280px) and (max-width:1450px)"]) {
+  assert.ok(styles.includes(token), "Missing responsive invoice line-item style: " + token);
+}
+
 console.log("PREMIUM UI REGRESSION PASS");
