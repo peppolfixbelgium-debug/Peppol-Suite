@@ -1258,3 +1258,58 @@ pre { border:1px solid var(--border); }
   .home-workspace-preview { display:block; }
   .hero-mobile-visual { display:none; }
 }
+
+
+/* Desktop converter polish: prevent form min-content widths from creating nested horizontal scrollbars. */
+.converter-workspace,
+.converter-workspace > .converter-panel,
+.converter-fields-panel,
+.converter-fields-panel form,
+.converter-fields-panel section,
+.converter-fields-panel label,
+.converter-fields-panel label > span {
+  min-width:0;
+}
+.converter-fields-panel {
+  overflow-x:clip;
+  overscroll-behavior:contain;
+}
+.converter-fields-panel input,
+.converter-fields-panel select,
+.converter-fields-panel textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.converter-fields-panel .grid {
+  min-width:0;
+}
+.converter-fields-panel .grid > * {
+  min-width:0;
+}
+.converter-fields-panel label > span {
+  overflow-wrap:anywhere;
+}
+.converter-xml-panel pre {
+  max-width:100%;
+  min-width:0;
+  overflow:auto;
+  overflow-wrap:normal;
+}
+@media (min-width:1280px) and (max-width:1519px) {
+  .converter-page { padding-inline:1.1rem; }
+  .converter-workspace {
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.12fr) minmax(0,1fr);
+    gap:.75rem;
+  }
+  .converter-workspace > .converter-panel { padding:.85rem !important; }
+  .converter-fields-panel .grid.gap-6 { gap:1.1rem; }
+  .converter-fields-panel .grid.gap-6 > .grid.gap-6 { gap:1rem; }
+  .converter-fields-panel .grid.gap-3 { gap:.65rem; }
+  .converter-panel-heading { gap:.45rem; }
+  .converter-state-pill { white-space:normal; text-align:right; }
+}
+@media (min-width:1520px) {
+  .converter-workspace { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) minmax(0,1fr); }
+}
