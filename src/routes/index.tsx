@@ -85,7 +85,6 @@ function Home() {
             </div>
           </div>
         </div>
-        </div>
       </section>
       <section className="home-trust-section border-y border-border bg-surface"><div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 xl:grid-cols-2"><div><h2 className="font-display text-3xl tracking-tight">{t(lang, "honest_title")}</h2><p className="mt-4 text-muted">{t(lang, "honest_is")}</p><p className="mt-4 flex items-start gap-2 text-muted"><ShieldOff className="mt-1 size-4 shrink-0 text-accent" />{t(lang, "honest_isnot")}</p></div><div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">{[{ t: "how_1_t", d: "how_1" },{ t: "how_2_t", d: "how_2" },{ t: "how_3_t", d: "how_3" }].map((item, i) => <div key={item.t} className="home-how-step rounded-xl border border-border bg-elevated p-4"><p className="home-how-step-number">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-1 font-medium">{t(lang, item.t as "how_1_t")}</h3><p className="mt-1 text-sm text-muted">{t(lang, item.d as "how_1")}</p></div>)}</div></div></section>
       <section className="home-mandate-section mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "mandate_title")}</h2><p className="mt-4 max-w-3xl text-muted">{t(lang, "mandate_body")}</p></section>
