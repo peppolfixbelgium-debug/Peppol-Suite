@@ -12,6 +12,7 @@ const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
 const quota = read("src/lib/peppol/quota.ts");
 const resetPassword = read("src/routes/reset-password.tsx");
+const authStory = read("src/components/auth-story.tsx");
 
 for (const token of [
   "--bg: #090d18;",
@@ -60,16 +61,22 @@ for (const token of ["className=\"page-frame pricing-page\"", "className=\"prici
 }
 
 const login = read("src/routes/login.tsx");
-for (const token of [".auth-page", ".auth-card", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)"]) {
+for (const token of [".auth-page", ".auth-layout", ".auth-card", ".auth-story", ".auth-product-preview", ".auth-flow-grid", ".auth-story-points", ".auth-google-mark", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)", "@media (max-width:900px)"]) {
   assert.ok(styles.includes(token), `Missing authentication responsive/accessibility style: ${token}`);
 }
-for (const token of ['className="page-frame auth-page"', 'className="auth-card"', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
+for (const token of ['className="page-frame auth-page"', 'className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'auth-google-mark', 'auth-microsoft-mark', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
   assert.ok(login.includes(token), `Login UI/auth integration regression: ${token}`);
 }
 
-for (const token of ['className="page-frame auth-page"', 'className="auth-card"', 'autoComplete="email"', 'autoComplete="new-password"', 'role="alert"', 'role="status"', 'Link to="/login"']) {
+for (const token of ['className="page-frame auth-page"', 'className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'autoComplete="email"', 'autoComplete="new-password"', 'role="alert"', 'role="status"', 'Link to="/login"']) {
   assert.ok(resetPassword.includes(token), "Password reset UI/accessibility regression: " + token);
 }
 assert.ok(resetPassword.includes('post("password-reset/request"'), "Password reset request endpoint must remain unchanged");
 assert.ok(resetPassword.includes('post("password-reset/complete"'), "Password reset completion endpoint must remain unchanged");
+assert.ok(resetPassword.includes("fallbackMessage: string"), "Password reset should surface a localized fallback when the API response is not JSON");
+assert.ok(resetPassword.includes("We could not complete that request just now."), "Password reset fallback should be actionable, not a generic Request failed message");
+for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files", "PDF · stays in browser", "Peppol UBL XML", "Single-file privacy"]) {
+  assert.ok(authStory.includes(phrase), "Missing auth product-story content: " + phrase);
+}
+assert.ok(styles.includes(".auth-page {\n  display:block;\n  min-height:0;"), "Auth page should not leave a viewport-sized blank gap above the footer");
 console.log("PREMIUM UI REGRESSION PASS");
