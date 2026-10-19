@@ -8,10 +8,10 @@ import type { Lang } from "@/lib/peppol/i18n";
 
 export const Route = createFileRoute("/reset-password")({ component: ResetPassword });
 
-async function post(path: string, payload: unknown) {
+async function post(path: string, payload: unknown, fallbackMessage: string) {
   const response = await fetch(`/api/auth/${path}`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Request failed.");
+  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : fallbackMessage);
   return data;
 }
 
@@ -39,11 +39,11 @@ function ResetPassword() {
     setMessage(null);
     try {
       if (token) {
-        await post("password-reset/complete", { token, password });
+        await post("password-reset/complete", { token, password }, text.requestFailed);
         setMessage(text.resetDone);
         setTimeout(() => void navigate({ to: "/login" }), 700);
       } else {
-        await post("password-reset/request", { email });
+        await post("password-reset/request", { email }, text.requestFailed);
         setMessage(text.linkSent);
       }
     } catch (e) {
