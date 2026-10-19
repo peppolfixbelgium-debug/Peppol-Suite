@@ -15,10 +15,10 @@ const resetPassword = read("src/routes/reset-password.tsx");
 const authStory = read("src/components/auth-story.tsx");
 
 for (const token of [
-  "--bg: #090d18;",
-  "--accent: #8290ff;",
-  "--bg: #f4f5fb;",
-  "--accent: #4c5cff;",
+  "--bg: #0a1119;",
+  "--accent: #83a1ff;",
+  "--bg: #f7f7f3;",
+  "--accent: #315ee8;",
   ".app-shell",
   ".dashboard-hero",
   ".account-grid",
