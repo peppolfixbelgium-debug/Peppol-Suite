@@ -11,6 +11,7 @@ const home = read("src/routes/index.tsx");
 const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
 const quota = read("src/lib/peppol/quota.ts");
+const resetPassword = read("src/routes/reset-password.tsx");
 
 for (const token of [
   "--bg: #090d18;",
@@ -58,8 +59,6 @@ for (const token of ["className=\"page-frame pricing-page\"", "className=\"prici
   assert.ok(pricing.includes(token), `Pricing UI/plan routing regression: ${token}`);
 }
 
-console.log("PREMIUM UI REGRESSION PASS");
-
 const login = read("src/routes/login.tsx");
 for (const token of [".auth-page", ".auth-card", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)"]) {
   assert.ok(styles.includes(token), `Missing authentication responsive/accessibility style: ${token}`);
@@ -67,3 +66,10 @@ for (const token of [".auth-page", ".auth-card", ".auth-provider-actions", ".aut
 for (const token of ['className="auth-page"', 'className="auth-card"', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
   assert.ok(login.includes(token), `Login UI/auth integration regression: ${token}`);
 }
+
+for (const token of ['className="page-frame auth-page"', 'className="auth-card"', 'autoComplete="email"', 'autoComplete="new-password"', 'role="alert"', 'role="status"', 'Link to="/login"']) {
+  assert.ok(resetPassword.includes(token), "Password reset UI/accessibility regression: " + token);
+}
+assert.ok(resetPassword.includes('post("password-reset/request"'), "Password reset request endpoint must remain unchanged");
+assert.ok(resetPassword.includes('post("password-reset/complete"'), "Password reset completion endpoint must remain unchanged");
+console.log("PREMIUM UI REGRESSION PASS");
