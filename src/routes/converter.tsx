@@ -230,7 +230,7 @@ function ConverterPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 converter-page">
+    <main className="page-frame converter-page">
       <div className="converter-intro page-intro">
         <div>
           <p className="eyebrow">{t(lang, "convert_title")}</p>
@@ -264,7 +264,7 @@ function ConverterPage() {
       ) : null}
       {mode === "accountant" && selectedClient ? <div className="mt-2 text-xs text-accent">{clientText.selected}: {selectedClient.name}</div> : null}
 
-      <div className="mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden">
+      <div className="converter-stage-tabs mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 xl:hidden">
         {(["pdf", "fields", "xml"] as const).map((id) => (
           <button key={id} type="button" onClick={() => setTab(id)} className={cn("h-11 flex-1 rounded-md text-sm", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
             {id === "pdf" ? "PDF" : id === "fields" ? t(lang, "fields") : t(lang, "xml_preview")}
@@ -273,8 +273,8 @@ function ConverterPage() {
       </div>
 
       {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
-<div className="converter-panels mt-5 grid gap-4 lg:grid-cols-3">
-        <section className={cn("rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
+<div className="converter-panels mt-5 grid gap-4 xl:grid-cols-3">
+        <section className={cn("converter-panel converter-source-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden xl:block")}>
           <h2 className="text-sm font-medium">{t(lang, "drop_title")}</h2>
           <p className="mt-1 text-xs text-muted">{t(lang, "drop_hint")}</p>
           <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void onFile(f); }} className="mt-4 grid min-h-48 cursor-pointer place-items-center rounded-xl border border-dashed border-border bg-surface p-6 text-center">
@@ -292,7 +292,7 @@ function ConverterPage() {
           <canvas ref={canvasRef} className="mt-4 max-h-80 w-full rounded-lg border border-border bg-surface" />
         </section>
 
-        <section className={cn("max-h-[80vh] overflow-auto rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
+        <section className={cn("converter-panel converter-fields-panel max-h-[80vh] overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden xl:block")}>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium">{t(lang, "fields")}</h2>
             {checked ? (
@@ -308,21 +308,21 @@ function ConverterPage() {
           <div className="mt-6"><h3 className="mb-2 text-sm font-medium">{t(lang, "issues")}</h3><IssuesList result={result} lang={lang} /></div>
         </section>
 
-        <section className={cn("flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
+        <section className={cn("converter-panel converter-xml-panel flex min-w-0 flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden xl:block")}>
           <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-border bg-elevated/95 px-4 pb-3 pt-4 backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="converter-xml-header flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-sm font-medium">{t(lang, "xml_preview")}</h2>
                 <p className="mt-1 text-xs text-muted">Usage is counted when a successful conversion is explicitly prepared.</p>
               </div>
-              <div data-mobile-xml-actions className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+              <div className="converter-xml-actions grid w-full grid-cols-1 gap-2" data-mobile-xml-actions>
                 <Button className="w-full sm:w-auto" type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : null}{converting ? "Converting…" : "Convert & prepare XML"}</Button>
                 <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()}><Copy className="size-4" />{t(lang, "copy_xml")}</Button>
                 <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>
               </div>
             </div>
           </div>
-          <pre className={cn("mt-3 max-h-[70vh] flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? "Generated UBL XML" : "XML preview locked until conversion"}>{conversionReady ? xml : "XML will be available after you review the extracted fields and explicitly convert the invoice."}</pre>
+          <pre className={cn("converter-xml-preview mt-3 max-h-[70vh] min-w-0 flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? "Generated UBL XML" : "XML preview locked until conversion"}>{conversionReady ? xml : "XML will be available after you review the extracted fields and explicitly convert the invoice."}</pre>
         </section>
       </div>
 
