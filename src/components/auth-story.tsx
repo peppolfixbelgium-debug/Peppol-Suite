@@ -37,7 +37,7 @@ const copy: Record<Lang, {
     description: "Zet leveranciers-pdf’s om in gestructureerde factuurgegevens en Peppol BIS 3.0 UBL-XML, in een werkplek voor controle en dagelijkse boekhouding.",
     workspace: "VOORBEELD VAN DE WERKPLEK", ready: "KLAAR VOOR CONTROLE",
     source: "BRONDOCUMENT", invoice: "Leveranciersfactuur", pdf: "PDF · blijft in de browser",
-    output: "GEStructureerde UITVOER", xml: "Peppol UBL-XML", format: "BIS 3.0 · downloadbaar",
+    output: "GESTRUCTUREERDE UITVOER", xml: "Peppol UBL-XML", format: "BIS 3.0 · downloadbaar",
     steps: "Uitlezen → controleren → exporteren",
     privateTitle: "Privacy per bestand", privateBody: "Een losse pdf wordt in uw browser verwerkt.",
     peppolTitle: "Gebouwd voor Peppol", peppolBody: "Genereer gestructureerde XML voor uw eigen controle- en verzendproces."
