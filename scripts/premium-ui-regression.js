@@ -91,4 +91,8 @@ assert.ok(bulk.includes("saveBulkConversion(user.id") && bulk.includes("zipAll()
 assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styles.includes("--accent: #315ee8;") && styles.includes("--accent: #83a1ff;"), "Premium editorial typography and light/dark brand palette must be present");
 assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
 
+assert.ok(!converter.includes("max-h-[80vh] overflow-auto"), "Invoice editor should use natural page scrolling");
+assert.ok(styles.includes(".converter-fields-panel{max-height:none;overflow:visible}"), "Invoice editor should follow natural page scrolling");
+assert.ok(styles.includes("minmax(23rem,1.12fr)"), "Desktop converter should reserve enough width for invoice fields");
+assert.ok(styles.includes(".converter-xml-panel pre{min-height:34rem;"), "XML output should have a generous reading area");
 console.log("PREMIUM UI REGRESSION PASS");
