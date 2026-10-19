@@ -298,7 +298,7 @@ function ConverterPage() {
           {error ? <p role="alert" className="mt-3 text-sm text-danger">{error}</p> : null}
         </section>
 
-        <section className={cn("converter-panel converter-fields-panel max-h-[80vh] overflow-auto rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
+        <section className={cn("converter-panel converter-fields-panel rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium">{t(lang, "fields")}</h2>
             {checked ? (
