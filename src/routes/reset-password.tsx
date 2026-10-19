@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,10 +14,10 @@ async function post(path: string, payload: unknown) {
   return data;
 }
 
-const copy: Record<Lang, { newTitle: string; resetTitle: string; newSub: string; resetSub: string; newPassword: string; email: string; reset: string; send: string; resetDone: string; linkSent: string; requestFailed: string }> = {
-  en: { newTitle: "Set a new password", resetTitle: "Reset your password", newSub: "Choose a new password for your account.", resetSub: "Enter your email and we will send a reset link if the account exists.", newPassword: "New password", email: "Email", reset: "Reset password", send: "Send reset link", resetDone: "Your password was reset. You can now sign in.", linkSent: "If an account exists for that email, a reset link has been sent.", requestFailed: "Request failed." },
-  fr: { newTitle: "Définir un nouveau mot de passe", resetTitle: "Réinitialiser votre mot de passe", newSub: "Choisissez un nouveau mot de passe pour votre compte.", resetSub: "Saisissez votre e-mail et nous enverrons un lien de réinitialisation si le compte existe.", newPassword: "Nouveau mot de passe", email: "E-mail", reset: "Réinitialiser le mot de passe", send: "Envoyer le lien de réinitialisation", resetDone: "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.", linkSent: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation a été envoyé.", requestFailed: "Échec de la demande." },
-  nl: { newTitle: "Nieuw wachtwoord instellen", resetTitle: "Wachtwoord opnieuw instellen", newSub: "Kies een nieuw wachtwoord voor uw account.", resetSub: "Voer uw e-mailadres in. Als het account bestaat, sturen we een resetlink.", newPassword: "Nieuw wachtwoord", email: "E-mail", reset: "Wachtwoord opnieuw instellen", send: "Resetlink versturen", resetDone: "Uw wachtwoord is opnieuw ingesteld. U kunt zich nu aanmelden.", linkSent: "Als er een account voor dit e-mailadres bestaat, is een resetlink verzonden.", requestFailed: "Aanvraag mislukt." },
+const copy: Record<Lang, { newTitle: string; resetTitle: string; newSub: string; resetSub: string; newPassword: string; email: string; reset: string; send: string; resetDone: string; linkSent: string; requestFailed: string; signIn: string }> = {
+  en: { newTitle: "Set a new password", resetTitle: "Reset your password", newSub: "Choose a new password for your account.", resetSub: "Enter your email and we will send a reset link if the account exists.", newPassword: "New password", email: "Email", reset: "Reset password", send: "Send reset link", resetDone: "Your password was reset. You can now sign in.", linkSent: "If an account exists for that email, a reset link has been sent.", requestFailed: "Request failed.", signIn: "Back to sign in" },
+  fr: { newTitle: "Définir un nouveau mot de passe", resetTitle: "Réinitialiser votre mot de passe", newSub: "Choisissez un nouveau mot de passe pour votre compte.", resetSub: "Saisissez votre e-mail et nous enverrons un lien de réinitialisation si le compte existe.", newPassword: "Nouveau mot de passe", email: "E-mail", reset: "Réinitialiser le mot de passe", send: "Envoyer le lien de réinitialisation", resetDone: "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.", linkSent: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation a été envoyé.", requestFailed: "Échec de la demande.", signIn: "Retour à la connexion" },
+  nl: { newTitle: "Nieuw wachtwoord instellen", resetTitle: "Wachtwoord opnieuw instellen", newSub: "Kies een nieuw wachtwoord voor uw account.", resetSub: "Voer uw e-mailadres in. Als het account bestaat, sturen we een resetlink.", newPassword: "Nieuw wachtwoord", email: "E-mail", reset: "Wachtwoord opnieuw instellen", send: "Resetlink versturen", resetDone: "Uw wachtwoord is opnieuw ingesteld. U kunt zich nu aanmelden.", linkSent: "Als er een account voor dit e-mailadres bestaat, is een resetlink verzonden.", requestFailed: "Aanvraag mislukt.", signIn: "Terug naar aanmelden" },
 };
 
 function ResetPassword() {
@@ -52,5 +52,16 @@ function ResetPassword() {
     }
   }
 
-  return <main className="mx-auto grid min-h-[70vh] max-w-md place-items-center px-4 py-12"><div className="w-full rounded-2xl border border-border bg-elevated p-6"><h1 className="font-display text-3xl tracking-tight">{token ? text.newTitle : text.resetTitle}</h1><p className="mt-2 text-sm text-muted">{token ? text.newSub : text.resetSub}</p><form className="mt-6 grid gap-3" onSubmit={submit}>{token ? <label className="grid gap-1 text-sm">{text.newPassword}<Input type="password" minLength={12} required value={password} onChange={e => setPassword(e.target.value)} /></label> : <label className="grid gap-1 text-sm">{text.email}<Input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>}{error && <p className="text-sm text-danger">{error}</p>}{message && <p className="text-sm text-accent">{message}</p>}<Button disabled={busy}>{token ? text.reset : text.send}</Button></form></div></main>;
+  return <main className="page-frame auth-page"><section className="auth-card" aria-labelledby="reset-title">
+    <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="reset-title" className="font-display">{token ? text.newTitle : text.resetTitle}</h1><p className="auth-subtitle">{token ? text.newSub : text.resetSub}</p></div>
+    <form className="auth-form" onSubmit={submit} aria-busy={busy}>
+      {token
+        ? <label>{text.newPassword}<Input id="reset-password" type="password" autoComplete="new-password" minLength={12} required value={password} onChange={e => setPassword(e.target.value)} aria-describedby={error ? "reset-feedback" : undefined} /></label>
+        : <label>{text.email}<Input id="reset-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} aria-describedby={error ? "reset-feedback" : undefined} /></label>}
+      {error && <p id="reset-feedback" className="auth-feedback" role="alert" aria-live="polite">{error}</p>}
+      {message && <p id="reset-success" className="auth-feedback auth-feedback-success" role="status" aria-live="polite">{message}</p>}
+      <Button disabled={busy}>{token ? text.reset : text.send}</Button>
+    </form>
+    <p className="auth-support-link"><Link to="/login">{text.signIn}</Link></p>
+  </section></main>;
 }
