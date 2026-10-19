@@ -112,9 +112,17 @@ function BulkPage() {
   const blockedCount = Math.max(0, rows.length - readyCount - unreadableCount - notInvoiceCount);
   return <main className="page-frame bulk-page">
     <section className="bulk-hero dashboard-hero">
-      <p className="eyebrow">{lang === "fr" ? "Traitement par lots" : lang === "nl" ? "Batchverwerking" : "Bulk workspace"}</p>
-      <h1 className="page-title mt-3">{t(lang, "bulk_title")}</h1>
-      <p className="page-subtitle">{t(lang, "bulk_sub")}</p>
+      <div className="bulk-hero-copy">
+        <p className="eyebrow">{lang === "fr" ? "Traitement par lots" : lang === "nl" ? "Batchverwerking" : "BATCH DOCUMENT WORKSPACE"}</p>
+        <h1 className="page-title mt-3">{t(lang, "bulk_title")}</h1>
+        <p className="page-subtitle">{t(lang, "bulk_sub")}</p>
+        <div className="bulk-hero-assurances"><span><ShieldCheck className="size-4" />{lang === "fr" ? "Traitement dans le navigateur" : lang === "nl" ? "Verwerking in de browser" : "Browser-side processing"}</span><span><FileText className="size-4" />PDF + ZIP</span></div>
+      </div>
+      <div className="bulk-hero-flow" aria-label={lang === "fr" ? "Étapes du traitement par lots" : lang === "nl" ? "Stappen voor batchverwerking" : "Batch workflow steps"}>
+        <div className="bulk-hero-step"><span>01</span><div><b>{lang === "fr" ? "Ajouter" : lang === "nl" ? "Toevoegen" : "Add files"}</b><small>PDF / ZIP</small></div></div>
+        <div className="bulk-hero-step"><span>02</span><div><b>{lang === "fr" ? "Vérifier" : lang === "nl" ? "Controleren" : "Validate"}</b><small>UBL / VAT</small></div></div>
+        <div className="bulk-hero-step"><span>03</span><div><b>{lang === "fr" ? "Exporter" : lang === "nl" ? "Exporteren" : "Export"}</b><small>ZIP + CSV</small></div></div>
+      </div>
     </section>
     {!user ? <p className="mt-4 rounded-xl border border-danger/25 bg-danger/5 p-4 text-sm text-danger">{copy.signIn}</p> : <>
       <section className="account-section bulk-setup mt-4">
