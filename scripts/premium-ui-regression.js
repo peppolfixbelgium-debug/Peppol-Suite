@@ -91,9 +91,7 @@ assert.ok(bulk.includes("saveBulkConversion(user.id") && bulk.includes("zipAll()
 assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styles.includes("--accent: #315ee8;") && styles.includes("--accent: #83a1ff;"), "Premium editorial typography and light/dark brand palette must be present");
 assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
 
-console.log("PREMIUM UI REGRESSION PASS");
-
 for (const token of [".converter-fields-panel {\n  overflow-x:clip;", ".converter-fields-panel input,", "grid-template-columns:minmax(0,.86fr) minmax(0,1.12fr) minmax(0,1fr);", ".converter-xml-panel pre {\n  max-width:100%;"]) {
   assert.ok(styles.includes(token), "Converter desktop layout regression: " + token);
 }
-console.log("CONVERTER DESKTOP LAYOUT REGRESSION PASS");
+console.log("PREMIUM UI AND CONVERTER LAYOUT REGRESSION PASS");
