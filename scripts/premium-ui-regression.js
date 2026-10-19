@@ -11,6 +11,7 @@ const home = read("src/routes/index.tsx");
 const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
 const quota = read("src/lib/peppol/quota.ts");
+const authStory = read("src/components/auth-story.tsx");
 const resetPassword = read("src/routes/reset-password.tsx");
 const authStory = read("src/components/auth-story.tsx");
 
@@ -61,6 +62,8 @@ for (const token of ["className=\"page-frame pricing-page\"", "className=\"prici
 }
 
 const login = read("src/routes/login.tsx");
+const resetPassword = read("src/routes/reset-password.tsx");
+const styles = read("src/styles.css");
 for (const token of [".auth-page", ".auth-layout", ".auth-card", ".auth-story", ".auth-product-preview", ".auth-flow-grid", ".auth-story-points", ".auth-google-mark", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)", "@media (max-width:900px)"]) {
   assert.ok(styles.includes(token), `Missing authentication responsive/accessibility style: ${token}`);
 }
@@ -91,4 +94,14 @@ assert.ok(bulk.includes("saveBulkConversion(user.id") && bulk.includes("zipAll()
 assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styles.includes("--accent: #315ee8;") && styles.includes("--accent: #83a1ff;"), "Premium editorial typography and light/dark brand palette must be present");
 assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
 
+
+
+for (const token of ['className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'auth-google-mark', 'auth-microsoft-mark']) assert.ok(login.includes(token), "Auth product experience regression: " + token);
+for (const token of ['className="auth-layout"', 'AuthStory lang={lang}', 'autoComplete="email"', 'autoComplete="new-password"', 'role="alert"', 'role="status"', 'Link to="/login"']) assert.ok(resetPassword.includes(token), "Password reset UI/accessibility regression: " + token);
+assert.ok(resetPassword.includes('post("password-reset/request"'), "Password reset request endpoint must remain unchanged");
+assert.ok(resetPassword.includes('post("password-reset/complete"'), "Password reset completion endpoint must remain unchanged");
+assert.ok(resetPassword.includes("We could not complete that request just now."), "Reset error fallback should be actionable");
+for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files", "PDF · stays in browser", "Peppol UBL XML", "Single-file privacy"]) assert.ok(authStory.includes(phrase), "Missing auth product-story content: " + phrase);
+assert.ok(styles.includes(".auth-layout {\n  display:grid;"), "Auth layout should use responsive grid composition");
+assert.ok(styles.includes("@media (max-width:900px)"), "Auth layout should define a mobile composition");
 console.log("PREMIUM UI REGRESSION PASS");
