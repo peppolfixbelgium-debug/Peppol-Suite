@@ -77,9 +77,9 @@ function AuthSlot() {
   if (!user) return <Button asChild variant="outline" size="sm"><Link to="/login">{t(lang, "nav_login")}</Link></Button>;
   return (
     <div className="flex items-center gap-3">
-      <Link to="/dashboard" className="hidden text-sm text-muted hover:text-fg 2xl:inline">{lang === "fr" ? "Compte" : lang === "nl" ? "Account" : "Account"}</Link>
-      {user.role === "admin" ? <><Link to="/command-center" className="hidden text-sm font-medium text-accent hover:underline 2xl:inline">Command Center</Link><Link to="/crm" className="hidden text-sm font-medium text-accent hover:underline 2xl:inline">CRM</Link></> : null}
-      <Link to="/dashboard" className="hidden max-w-32 truncate text-sm text-muted hover:text-fg 2xl:inline">{user.name || user.email}</Link>
+      <Link to="/dashboard" className="app-account-link inline-flex items-center rounded-full border border-border bg-elevated px-3 py-2 text-xs font-semibold text-fg hover:border-accent">{lang === "fr" ? "Compte" : lang === "nl" ? "Account" : "Account"}</Link>
+      {user.role === "admin" ? <></> : null}
+      <span className="app-user-identity hidden max-w-32 truncate text-xs text-muted 2xl:inline">{user.name || user.email}</span>
       <button type="button" className="flex shrink-0 items-center gap-1.5 border-l border-border pl-3 text-sm font-medium text-muted hover:text-fg" onClick={() => useAuth.getState().signOut()}>
         <LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}
       </button>
@@ -107,15 +107,18 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-hidden">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">Skip to content</a>
       <header className="app-header sticky top-0 z-40 border-b border-border backdrop-blur">
-        <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
+        <div className="app-header-inner mx-auto flex min-h-16 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
           <Link to="/" aria-label="Peppol Suite home" className="brand-logo-wrap shrink-0">
             <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
             <img src="/logo-dark.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-dark"/>
           </Link>
-          <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+          <nav aria-label="Primary navigation" className="app-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
             {links.map((item) => <Link key={item.to} to={item.to} className={cn("rounded-md px-3 py-2 text-sm whitespace-nowrap", pathname === item.to ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
+            {user?.role === "admin" ? <span className="app-nav-divider" aria-hidden="true" /> : null}
+            {user?.role === "admin" ? <Link to="/command-center" className={cn("rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap", pathname === "/command-center" ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>Command Center</Link> : null}
+            {user?.role === "admin" ? <Link to="/crm" className={cn("rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap", pathname === "/crm" ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>CRM</Link> : null}
           </nav>
-          <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1 sm:gap-2">
+          <div className="app-header-actions ml-auto flex min-w-0 shrink-0 items-center gap-1 sm:gap-2">
             <LanguagePicker lang={lang} setLang={setLang} mobile />
             <LanguagePicker lang={lang} setLang={setLang} />
             <button aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-elevated sm:size-11">
