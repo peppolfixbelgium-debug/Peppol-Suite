@@ -59,3 +59,11 @@ for (const token of ["className=\"page-frame pricing-page\"", "className=\"prici
 }
 
 console.log("PREMIUM UI REGRESSION PASS");
+
+const login = read("src/routes/login.tsx");
+for (const token of [".auth-page", ".auth-card", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)"]) {
+  assert.ok(styles.includes(token), `Missing authentication responsive/accessibility style: ${token}`);
+}
+for (const token of ['className="auth-page"', 'className="auth-card"', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
+  assert.ok(login.includes(token), `Login UI/auth integration regression: ${token}`);
+}

@@ -571,3 +571,37 @@ pre { border:1px solid var(--border); }
   .pricing-card, .pricing-card::before, .pricing-interval-option { transition:none !important; }
   .pricing-card:hover { transform:none; }
 }
+
+
+/* Authentication: align sign-in and sign-up with the product's premium surfaces. */
+.auth-page { display:grid; min-height:70dvh; place-items:center; max-width:100%; padding-top:clamp(2rem,6vw,4.5rem); padding-bottom:clamp(2rem,6vw,4.5rem); }
+.auth-card {
+  width:min(100%, 30rem); min-width:0; padding:clamp(1.25rem,4vw,2.1rem);
+  border:1px solid color-mix(in oklab,var(--accent) 18%,var(--border)); border-radius:1.6rem;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in oklab,#a48aff 9%,transparent),transparent 38%),linear-gradient(150deg,color-mix(in oklab,var(--accent) 3%,var(--elevated)),var(--elevated) 60%);
+  box-shadow:0 24px 65px color-mix(in oklab,#11183a 8%,transparent),inset 0 1px 0 color-mix(in oklab,#fff 45%,transparent);
+}
+.dark .auth-card { background:radial-gradient(ellipse at 100% 0%,color-mix(in oklab,#a48aff 12%,transparent),transparent 38%),linear-gradient(150deg,#17213a,#111a2d 66%); box-shadow:0 26px 70px color-mix(in oklab,#000 24%,transparent),inset 0 1px 0 color-mix(in oklab,#fff 5%,transparent); }
+.auth-card-heading { margin-bottom:1.1rem; }
+.auth-eyebrow { display:inline-flex; margin-bottom:.8rem; color:var(--accent); font-size:.68rem; font-weight:800; letter-spacing:.16em; }
+.auth-card-heading h1 { margin:0; font-size:clamp(1.8rem,5vw,2.35rem); line-height:1.12; }
+.auth-subtitle { margin-top:.65rem; color:var(--fg-muted); font-size:.9rem; line-height:1.6; }
+.auth-mode-toggle { width:100%; margin-top:.8rem; padding:.6rem 0; color:var(--accent); font-size:.82rem; text-align:left; text-decoration:underline; text-decoration-color:color-mix(in oklab,var(--accent) 35%,transparent); text-underline-offset:4px; }
+.auth-provider-actions { display:grid; gap:.65rem; margin-top:1.2rem; }
+.auth-provider-actions > button { min-height:2.9rem; justify-content:center; border-color:var(--border); background:color-mix(in oklab,var(--elevated) 86%,transparent); }
+.auth-divider { display:flex; align-items:center; gap:.85rem; margin:1.25rem 0; color:var(--fg-subtle); font-size:.72rem; }
+.auth-divider::before,.auth-divider::after { content:""; height:1px; flex:1; background:var(--border); }
+.auth-form { display:grid; gap:.9rem; }
+.auth-form label { display:grid; gap:.4rem; color:var(--fg); font-size:.8rem; font-weight:650; }
+.auth-form input { min-height:2.9rem; width:100%; }
+.auth-form button[type="submit"] { min-height:2.9rem; margin-top:.15rem; }
+.auth-feedback { border:1px solid color-mix(in oklab,var(--danger) 35%,var(--border)); border-radius:.8rem; padding:.75rem .85rem; background:color-mix(in oklab,var(--danger) 7%,var(--elevated)); color:var(--danger); font-size:.82rem; line-height:1.5; overflow-wrap:anywhere; }
+.auth-feedback-success { border-color:color-mix(in oklab,var(--ok) 35%,var(--border)); background:color-mix(in oklab,var(--ok) 7%,var(--elevated)); color:var(--ok); }
+.auth-form a { padding:.25rem; color:var(--fg-muted); font-size:.8rem; text-align:center; text-underline-offset:4px; }
+.auth-security-note { margin-top:1.2rem; border-top:1px solid var(--border); padding-top:1rem; color:var(--fg-subtle); font-size:.72rem; line-height:1.65; }
+.auth-card :is(a,button,input):focus-visible { outline:2px solid color-mix(in oklab,var(--accent) 80%,transparent); outline-offset:3px; }
+@media (max-width:600px) {
+  .auth-page { min-height:0; padding:1.2rem .85rem 2rem; }
+  .auth-card { border-radius:1.2rem; padding:1.15rem; }
+}
+@media (prefers-reduced-motion:reduce) { .auth-card *, .auth-card *::before, .auth-card *::after { transition:none !important; animation:none !important; } }
