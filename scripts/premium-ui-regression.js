@@ -85,6 +85,8 @@ for (const token of [".home-workspace-preview", ".home-document-preview", ".home
   assert.ok(styles.includes(token), "Missing premium workspace / responsiveness style: " + token);
 }
 assert.ok(converter.includes("converter-workspace") && converter.includes("pdf-paper-stage") && converter.includes("pdf-upload-target"), "Converter must provide a designed PDF source panel beside fields and XML");
+assert.ok(converter.includes("aria-pressed={tab === id}") && converter.includes("data-active={String(tab === id)}"), "Mobile converter panel selection must be exposed accessibly");
+assert.ok(converter.includes("id=\"converter-source-panel\"") && converter.includes("id=\"converter-fields-panel\"") && converter.includes("id=\"converter-xml-panel\""), "Mobile panel controls must point to their corresponding workspace regions");
 assert.ok(converter.includes("consumeAnonymousQuota()") && converter.includes("saveConversion(user.id"), "Converter quota and history operations must remain unchanged");
 assert.ok(bulk.includes("bulk-hero-flow") && bulk.includes("bulk-file-list") && bulk.includes("bulk-progress-track"), "Bulk workspace needs a workflow overview, batch queue and progress indicator");
 assert.ok(bulk.includes("onDrop=") && bulk.includes("setBatchProgress({ current: index + 1"), "Bulk workspace must support dropping files and report processing progress");
@@ -96,6 +98,10 @@ assert.ok(!converter.includes("max-h-[80vh] overflow-auto"), "Invoice editor sho
 assert.ok(styles.includes(".converter-fields-panel{max-height:none;overflow:visible}"), "Invoice editor should follow natural page scrolling");
 assert.ok(styles.includes("minmax(23rem,1.12fr)"), "Desktop converter should reserve enough width for invoice fields");
 assert.ok(styles.includes(".converter-xml-panel pre{min-height:34rem;"), "XML output should have a generous reading area");
+assert.ok(styles.includes("--ok: #1678a5;") && styles.includes("--ok: #67c8ef;"), "Success states should use the cool blue family, not green branding");
+assert.ok(styles.includes(".converter-mobile-tabs button[data-active=\"true\"]"), "Mobile converter controls need a clear selected state");
+assert.ok(styles.includes("linear-gradient(90deg,#638bff,#a48aff)"), "Batch progress should follow the blue-violet product palette");
+assert.ok(!styles.includes("#4b9b90") && !styles.includes("#2b7e6e"), "Converter source/privacy surfaces must not reintroduce green/teal branding");
 
 for (const token of [".app-header-inner", ".app-primary-nav", ".app-header-actions", ".app-nav-divider", "grid-template-rows:4.15rem 2.8rem"]) {
   assert.ok(styles.includes(token), "Missing responsive navigation style: " + token);
