@@ -1258,3 +1258,12 @@ pre { border:1px solid var(--border); }
   .home-workspace-preview { display:block; }
   .hero-mobile-visual { display:none; }
 }
+
+/* Converter: improve desktop proportions and remove the nested invoice-editor scroll. */
+.converter-workspace{grid-template-columns:minmax(15rem,.82fr) minmax(23rem,1.12fr) minmax(20rem,.96fr);align-items:start;gap:1.15rem}
+.converter-fields-panel{max-height:none;overflow:visible}
+.converter-xml-panel pre{min-height:34rem;max-height:68vh;scrollbar-gutter:stable;tab-size:2}
+.pdf-paper-stage{overscroll-behavior:contain;scrollbar-gutter:stable}
+@media(max-width:1279px){.converter-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.converter-fields-panel,.converter-xml-panel{grid-column:1/-1}.converter-fields-panel{grid-row:2}.converter-xml-panel{grid-row:3}.converter-xml-panel pre{min-height:26rem;max-height:52vh}}
+@media(max-width:1023px){.converter-workspace{grid-template-columns:minmax(0,1fr);gap:1rem}.converter-pdf-panel,.converter-fields-panel,.converter-xml-panel{grid-column:auto;grid-row:auto}.converter-xml-panel pre{min-height:22rem;max-height:55vh}}
+@media(max-width:639px){.converter-page{padding-inline:.75rem}.converter-workspace{gap:.8rem}.converter-panel{padding:.85rem;border-radius:1rem}.converter-xml-panel pre{min-height:18rem;max-height:52vh;padding:.75rem;font-size:.65rem}.workflow-progress{margin-top:1rem}}
