@@ -92,3 +92,8 @@ assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styl
 assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
 
 console.log("PREMIUM UI REGRESSION PASS");
+
+for (const token of [".converter-fields-panel {\n  overflow-x:clip;", ".converter-fields-panel input,", "grid-template-columns:minmax(0,.86fr) minmax(0,1.12fr) minmax(0,1fr);", ".converter-xml-panel pre {\n  max-width:100%;"]) {
+  assert.ok(styles.includes(token), "Converter desktop layout regression: " + token);
+}
+console.log("CONVERTER DESKTOP LAYOUT REGRESSION PASS");
