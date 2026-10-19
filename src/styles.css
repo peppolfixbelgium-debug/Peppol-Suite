@@ -605,3 +605,7 @@ pre { border:1px solid var(--border); }
   .auth-card { border-radius:1.2rem; padding:1.15rem; }
 }
 @media (prefers-reduced-motion:reduce) { .auth-card *, .auth-card *::before, .auth-card *::after { transition:none !important; animation:none !important; } }
+
+.auth-support-link { margin-top:1rem; text-align:center; font-size:.8rem; }
+.auth-support-link a { color:var(--accent); text-underline-offset:4px; }
+.auth-support-link a:hover { text-decoration:underline; }
