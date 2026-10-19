@@ -1253,3 +1253,8 @@ pre { border:1px solid var(--border); }
   .bulk-results-heading { align-items:flex-start; padding:.9rem; }
   .bulk-file-list { padding:.55rem; }
 }
+
+@media (min-width:1024px) {
+  .home-workspace-preview { display:block; }
+  .hero-mobile-visual { display:none; }
+}
