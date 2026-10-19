@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthStory } from "@/components/auth-story";
+import { AuthStory } from "@/components/auth-story";
 import { usePrefs } from "@/lib/peppol/prefs";
 import type { Lang } from "@/lib/peppol/i18n";
 
