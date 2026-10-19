@@ -61,10 +61,10 @@ export function InvoiceForm({
   };
 
   return (
-    <div className="grid gap-6">
-      <section className="grid gap-3">
+    <div className="invoice-form grid gap-6">
+      <section className="invoice-form-section grid gap-3">
         <h3 className="text-sm font-medium">{t(lang, "f_invoice")}</h3>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="invoice-main-fields grid gap-3 sm:grid-cols-2">
           <Field id="invoice-field-invoiceNumber" label={t(lang, "f_invoice")} field={data.invoiceNumber} lang={lang} onChange={(f) => set("invoiceNumber", f)} />
           <label className="grid gap-1">
             <span className="text-xs font-medium text-muted">Document type</span>
@@ -85,13 +85,13 @@ export function InvoiceForm({
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="invoice-party-grid grid gap-6 lg:grid-cols-2">
         <section className="grid gap-3 rounded-xl border border-border bg-elevated p-4">
           <h3 className="text-sm font-medium">{t(lang, "supplier")}</h3>
           <Field id="invoice-field-supplierName" label={t(lang, "f_name")} field={data.supplierName} lang={lang} onChange={(f) => set("supplierName", f)} />
           <Field id="invoice-field-supplierVat" label={t(lang, "f_vat")} field={data.supplierVat} lang={lang} onChange={(f) => set("supplierVat", f)} />
           <Field id="invoice-field-supplierStreet" label={t(lang, "f_street")} field={data.supplierStreet} lang={lang} onChange={(f) => set("supplierStreet", f)} />
-          <div className="grid grid-cols-3 gap-2">
+          <div className="invoice-party-postal-grid grid grid-cols-3 gap-2">
             <Field id="invoice-field-supplierPostal" label={t(lang, "f_postal")} field={data.supplierPostal} lang={lang} onChange={(f) => set("supplierPostal", f)} />
             <Field id="invoice-field-supplierCity" label={t(lang, "f_city")} field={data.supplierCity} lang={lang} onChange={(f) => set("supplierCity", f)} />
             <Field id="invoice-field-supplierCountry" label={t(lang, "f_country")} field={data.supplierCountry} lang={lang} onChange={(f) => set("supplierCountry", f)} />
@@ -159,9 +159,10 @@ export function InvoiceForm({
           {data.lines.map((line, i) => (
             <div
               key={i}
-              className={cn("grid gap-2 rounded-lg border border-border bg-elevated p-3 md:grid-cols-[1fr_65px_70px_90px_70px_90px_90px_40px]")}
+              className={cn("invoice-line-row grid min-w-0 gap-2 rounded-lg border border-border bg-elevated p-3")}
             >
               <Input
+                className="invoice-line-description"
                 value={line.description}
                 placeholder={t(lang, "f_desc")}
                 onChange={(e) => setLine(i, { description: e.target.value })}
@@ -174,7 +175,7 @@ export function InvoiceForm({
               <Input value={line.lineTotal} aria-label={t(lang, "f_line")} onChange={(e) => setLine(i, { lineTotal: e.target.value })} />
               <button
                 type="button"
-                className="grid size-11 place-items-center text-muted hover:text-danger"
+                className="invoice-line-remove grid size-11 place-items-center text-muted hover:text-danger"
                 onClick={() => onChange({ ...data, lines: data.lines.filter((_, idx) => idx !== i) })}
                 aria-label="Remove line"
               >
