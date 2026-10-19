@@ -7,6 +7,7 @@ const shell = read("src/components/shell.tsx");
 const dashboard = read("src/routes/dashboard.tsx");
 const crm = read("src/routes/crm.tsx");
 const converter = read("src/routes/converter.tsx");
+const invoiceForm = read("src/components/invoice-form.tsx");
 const home = read("src/routes/index.tsx");
 const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
@@ -79,4 +80,32 @@ for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files"
   assert.ok(authStory.includes(phrase), "Missing auth product-story content: " + phrase);
 }
 assert.ok(styles.includes(".auth-page {\n  display:block;\n  min-height:0;"), "Auth page should not leave a viewport-sized blank gap above the footer");
+
+for (const token of [
+  '--font-display:"Fraunces", Georgia, serif;',
+  "--accent:#2b6fe8;",
+  ".app-header-inner",
+  ".app-primary-nav",
+  ".app-nav-divider",
+  ".converter-panels",
+  ".converter-source-panel",
+  ".converter-fields-panel",
+  ".converter-xml-panel",
+  ".converter-xml-actions",
+  ".converter-xml-preview",
+  ".invoice-line-row",
+  "@media (min-width:1280px)",
+  "@media (max-width:720px)"
+]) {
+  assert.ok(styles.includes(token), "Missing premium product/workspace styling token: " + token);
+}
+for (const token of ['className="app-header-inner', 'className="app-primary-nav', 'className="app-header-actions', 'aria-label="Primary navigation"', 'to="/command-center"', 'to="/crm"']) {
+  assert.ok(shell.includes(token), "Desktop navigation structure regression: " + token);
+}
+for (const token of ['className="converter-page"', 'converter-stage-tabs', 'converter-source-panel', 'converter-fields-panel', 'converter-xml-panel', 'converter-xml-actions', 'converter-xml-preview']) {
+  assert.ok(converter.includes(token), "Converter responsive structure regression: " + token);
+}
+assert.ok(invoiceForm.includes("invoice-line-row"), "Invoice line editor must use responsive field layout");
+assert.ok(!invoiceForm.includes("md:grid-cols-[1fr_65px_70px_90px_70px_90px_90px_40px]"), "Fixed-width invoice fields must not cause horizontal overflow");
+
 console.log("PREMIUM UI REGRESSION PASS");
