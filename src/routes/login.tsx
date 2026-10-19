@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth/local";
+import { AuthStory } from "@/components/auth-story";
 import { t } from "@/lib/peppol/i18n";
 import { usePrefs } from "@/lib/peppol/prefs";
 
@@ -39,12 +40,12 @@ function Login() {
 
   const toggleMode = () => { setError(null); setMode(mode === "up" ? "in" : "up"); };
 
-  return <main className="page-frame auth-page"><section className="auth-card" aria-labelledby="auth-title">
+  return <main className="page-frame auth-page"><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="auth-title">
     <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="auth-title" className="font-display">{t(lang, "login_title")}</h1><p className="auth-subtitle">{t(lang, "login_sub")}</p></div>
     <button type="button" className="auth-mode-toggle" onClick={toggleMode} aria-label={mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}>{mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}</button>
-    <div className="auth-provider-actions"><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/google/start" }}>{authCopy[lang].google}</Button><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/microsoft/start" }}>{authCopy[lang].microsoft}</Button></div>
+    <div className="auth-provider-actions"><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/google/start" }}><span className="auth-google-mark" aria-hidden="true">G</span><span>{authCopy[lang].google}</span></Button><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/microsoft/start" }}><span className="auth-microsoft-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>{authCopy[lang].microsoft}</span></Button></div>
     <div className="auth-divider"><span>{authCopy[lang].or}</span></div>
     <form className="auth-form" onSubmit={submit} aria-busy={busy}>{mode === "up" && <label className="grid gap-1 text-sm">{t(lang, "login_name")}<Input autoComplete="name" value={name} onChange={e => setName(e.target.value)} required /></label>}<label className="grid gap-1 text-sm">{t(lang, "login_email")}<Input id="auth-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} aria-describedby={error && mode === "in" ? "auth-feedback" : undefined} /></label><label className="grid gap-1 text-sm">{t(lang, "login_password")}<Input id="auth-password" type="password" autoComplete={mode === "up" ? "new-password" : "current-password"} required minLength={12} value={password} onChange={e => setPassword(e.target.value)} aria-describedby={error && mode === "in" ? "auth-feedback" : undefined} /></label>{error && <p id="auth-feedback" className={error === authCopy[lang].accountCreated ? "auth-feedback auth-feedback-success" : "auth-feedback"} role={error === authCopy[lang].accountCreated ? "status" : "alert"} aria-live="polite">{error}</p>}<Button disabled={busy}>{mode === "up" ? t(lang, "signup_with_email") : t(lang, "login_with_email")}</Button>{mode === "in" && <Link to="/reset-password" className="text-center text-sm text-muted underline-offset-4 hover:underline">{authCopy[lang].forgot}</Link>}</form>
     <p className="auth-security-note">{authCopy[lang].serverSide}</p>
-    </section></main>;
+    </section></div></main>;
 }
