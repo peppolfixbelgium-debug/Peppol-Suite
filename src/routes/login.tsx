@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth/local";
 import { AuthStory } from "@/components/auth-story";
+import { AuthStory } from "@/components/auth-story";
 import { t } from "@/lib/peppol/i18n";
 import { usePrefs } from "@/lib/peppol/prefs";
 
