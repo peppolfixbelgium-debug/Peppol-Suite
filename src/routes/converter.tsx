@@ -264,9 +264,9 @@ function ConverterPage() {
       ) : null}
       {mode === "accountant" && selectedClient ? <div className="mt-2 text-xs text-accent">{clientText.selected}: {selectedClient.name}</div> : null}
 
-      <div className="mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden">
+      <div className="converter-mobile-tabs mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden" role="group" aria-label={lang === "fr" ? "Panneaux de conversion" : lang === "nl" ? "Conversievensters" : "Conversion panels"}>
         {(["pdf", "fields", "xml"] as const).map((id) => (
-          <button key={id} type="button" onClick={() => setTab(id)} className={cn("h-11 flex-1 rounded-md text-sm", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
+          <button key={id} type="button" onClick={() => setTab(id)} className={cn("h-11 flex-1 rounded-md text-sm", tab === id ? "bg-accent text-accent-fg" : "text-muted")} aria-pressed={tab === id} aria-controls={id === "pdf" ? "converter-source-panel" : id === "fields" ? "converter-fields-panel" : "converter-xml-panel"} data-active={String(tab === id)}>
             {id === "pdf" ? "PDF" : id === "fields" ? t(lang, "fields") : t(lang, "xml_preview")}
           </button>
         ))}
@@ -274,7 +274,7 @@ function ConverterPage() {
 
       {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
 <div className="converter-panels converter-workspace mt-5 grid gap-4 lg:grid-cols-3">
-        <section className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
+        <section id="converter-source-panel" aria-label={lang === "fr" ? "Document source" : lang === "nl" ? "Bronbestand" : "Source document"} className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <div className="converter-panel-heading">
             <div><p className="converter-panel-kicker">01 / SOURCE DOCUMENT</p><h2>{t(lang, "drop_title")}</h2></div>
             <span className={cn("converter-state-pill", fileName ? "is-loaded" : "is-empty")}>{fileName ? "PDF loaded" : "Awaiting PDF"}</span>
@@ -298,7 +298,7 @@ function ConverterPage() {
           {error ? <p role="alert" className="mt-3 text-sm text-danger">{error}</p> : null}
         </section>
 
-        <section className={cn("converter-panel converter-fields-panel rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
+        <section id="converter-fields-panel" aria-label={lang === "fr" ? "Champs de facture" : lang === "nl" ? "Factuurvelden" : "Invoice fields"} className={cn("converter-panel converter-fields-panel rounded-2xl border border-border bg-surface p-4", tab !== "fields" && "hidden lg:block")}>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-sm font-medium">{t(lang, "fields")}</h2>
             {checked ? (
@@ -314,7 +314,7 @@ function ConverterPage() {
           <div className="mt-6"><h3 className="mb-2 text-sm font-medium">{t(lang, "issues")}</h3><IssuesList result={result} lang={lang} /></div>
         </section>
 
-        <section className={cn("converter-panel converter-xml-panel flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
+        <section id="converter-xml-panel" aria-label={lang === "fr" ? "Aperçu XML" : lang === "nl" ? "XML-voorbeeld" : "XML preview"} className={cn("converter-panel converter-xml-panel flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
           <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-border bg-elevated/95 px-4 pb-3 pt-4 backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
