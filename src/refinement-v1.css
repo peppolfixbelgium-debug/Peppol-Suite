@@ -189,3 +189,33 @@
   .auth-page { padding-block: .15rem; }
   .auth-card { padding-block: .78rem; }
 }
+
+
+/* Wide desktop: OAuth providers share one row, preserving a full sign-in card at 100% zoom. */
+@media (min-width: 1280px) {
+  .auth-provider-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: .45rem;
+  }
+  .auth-provider-actions > button {
+    min-width: 0;
+    min-height: 2.55rem;
+    gap: .38rem;
+    padding-inline: .45rem;
+    font-size: .73rem;
+    white-space: nowrap;
+  }
+  .auth-provider-actions > button > span:last-child {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1450px) {
+  .auth-provider-actions > button {
+    gap: .28rem;
+    padding-inline: .32rem;
+    font-size: .67rem;
+  }
+  .auth-google-mark { width: 1.2rem; height: 1.2rem; font-size: .78rem; }
+  .auth-microsoft-mark { width: .9rem; height: .9rem; grid-template-columns: repeat(2, .38rem); grid-template-rows: repeat(2, .38rem); }
+}
