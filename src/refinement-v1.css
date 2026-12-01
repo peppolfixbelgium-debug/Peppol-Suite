@@ -1,0 +1,131 @@
+/* Peppol Suite — Version 1 UI refinement preview.
+   Scoped to presentation only: preserve existing routes, data flows and entitlements. */
+
+.auth-page {
+  display: flex;
+  min-height: calc(100dvh - 7rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vh, 1.65rem) clamp(1rem, 3vw, 2.25rem);
+}
+.auth-layout {
+  width: min(100%, 1320px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(25rem, .88fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.auth-story-heading h2 {
+  max-width: 13.5ch;
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  line-height: 1.02;
+}
+.auth-story-heading > p {
+  max-width: 35rem;
+  margin-top: .85rem;
+  font-size: .94rem;
+  line-height: 1.62;
+}
+.auth-product-preview {
+  margin-top: 1.35rem;
+  padding: .85rem;
+}
+.auth-flow-card { min-height: 8.7rem; }
+.auth-flow-label { margin-top: .65rem; }
+.auth-preview-foot { margin-top: .65rem; padding-top: .6rem; }
+.auth-story-points { gap: .8rem; margin-top: .95rem; }
+.auth-card {
+  max-width: 29rem;
+  padding: clamp(1.2rem, 2vw, 1.65rem);
+  border-radius: 1.3rem;
+}
+.auth-card-heading { margin-bottom: .85rem; }
+.auth-subtitle { margin-top: .45rem; line-height: 1.5; }
+.auth-mode-toggle { margin-top: 0; padding-block: .3rem; }
+.auth-provider-actions { margin-top: .8rem; gap: .5rem; }
+.auth-provider-actions > button { min-height: 2.7rem; }
+.auth-divider { margin: .85rem 0; }
+.auth-form { gap: .65rem; }
+.auth-form label { gap: .3rem; }
+.auth-form input { min-height: 2.75rem; padding: .58rem .8rem; }
+.auth-form button[type="submit"] { min-height: 2.8rem; }
+.auth-security-note { margin-top: .85rem; padding-top: .75rem; line-height: 1.5; }
+
+/* Short desktop viewports (e.g. 1366×768): keep the complete sign-in action in view. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .auth-page { min-height: calc(100dvh - 7rem); padding-block: .65rem; }
+  .auth-layout { gap: clamp(1.5rem, 3vw, 2.8rem); }
+  .auth-story-heading h2 { margin-top: .75rem; font-size: clamp(2.15rem, 3.5vw, 3.15rem); }
+  .auth-story-heading > p { margin-top: .65rem; font-size: .86rem; line-height: 1.48; }
+  .auth-product-preview { margin-top: .95rem; padding: .7rem; }
+  .auth-preview-chrome { padding-bottom: .65rem; }
+  .auth-flow-grid { margin-top: .7rem; }
+  .auth-flow-card { min-height: 7.25rem; padding: .65rem; }
+  .auth-flow-file-icon { width: 2.1rem; height: 2.1rem; }
+  .auth-flow-label { margin-top: .5rem; }
+  .auth-story-points { gap: .65rem; margin-top: .7rem; }
+  .auth-story-point-icon { width: 1.9rem; height: 1.9rem; }
+  .auth-story-point p { font-size: .62rem; line-height: 1.35; }
+  .auth-card { padding: 1.15rem 1.3rem; }
+  .auth-card-heading { margin-bottom: .65rem; }
+  .auth-card-heading h1 { font-size: 2rem; }
+  .auth-subtitle { font-size: .83rem; }
+  .auth-provider-actions { margin-top: .6rem; }
+  .auth-provider-actions > button { min-height: 2.45rem; }
+  .auth-divider { margin: .65rem 0; }
+  .auth-form { gap: .5rem; }
+  .auth-form input { min-height: 2.45rem; }
+  .auth-form button[type="submit"] { min-height: 2.55rem; }
+  .auth-security-note { margin-top: .65rem; padding-top: .55rem; font-size: .65rem; }
+}
+@media (min-width: 901px) and (max-height: 680px) {
+  .auth-story-points { display: none; }
+  .auth-product-preview { margin-top: .7rem; }
+  .auth-flow-card { min-height: 6.4rem; }
+  .auth-card { padding-block: .9rem; }
+  .auth-security-note { display: none; }
+}
+
+/* More predictable width behaviour at common laptop resolutions. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(23rem, .95fr);
+    gap: 1.8rem;
+  }
+  .auth-story-heading h2 { font-size: clamp(2.15rem, 3.6vw, 3rem); }
+  .auth-story-points { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+}
+@media (min-width: 901px) and (max-width: 1024px) {
+  .auth-page { padding-inline: 1.1rem; }
+  .auth-layout { grid-template-columns: minmax(0, .9fr) minmax(22rem, 1fr); gap: 1.2rem; }
+  .auth-card { padding: 1.1rem; }
+}
+@media (max-width: 900px) {
+  .auth-page { display: block; min-height: 0; padding: 1rem .9rem 1.5rem; }
+  .auth-layout { max-width: 31.5rem; gap: .55rem; }
+  .auth-card { padding: 1.15rem; }
+}
+
+/* Keep navigation legible without forcing users to zoom out. */
+.app-header-inner { min-width: 0; }
+.app-primary-nav { min-width: 0; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--accent) 35%, transparent) transparent; }
+.app-primary-nav a { white-space: nowrap; }
+@media (min-width: 1280px) {
+  .app-header-inner { grid-template-rows: 3.8rem 2.65rem; }
+  .app-header-inner > .app-primary-nav { height: 2.65rem; }
+  .app-primary-nav a { padding-inline: .62rem; font-size: .75rem; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app-header-inner { align-items: center; }
+  .app-primary-nav { gap: .15rem; }
+  .app-primary-nav a { padding: .45rem .6rem; font-size: .74rem; }
+}
+
+/* Dashboard: make the first useful actions and account health easier to scan. */
+.account-dashboard { padding-top: clamp(1.25rem, 2.5vh, 2rem) !important; }
+.account-dashboard .dashboard-hero { padding: clamp(1.15rem, 2.5vw, 1.8rem); }
+.account-dashboard .dashboard-hero-title { line-height: 1.08; }
+.account-dashboard .dashboard-action-row { gap: .65rem; }
+.account-dashboard .page-section-nav { position: sticky; top: .5rem; z-index: 10; }
+.account-dashboard :is(#profile, #subscription, #usage, #history, #firm-queue, #security) { scroll-margin-top: 5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page *, .auth-page *::before, .auth-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
