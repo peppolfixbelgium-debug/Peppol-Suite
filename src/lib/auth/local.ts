@@ -44,7 +44,7 @@ export const useAuth = create<AuthState>((set) => ({
     set({ user: data.user ?? null, hydrated: true });
   },
   signOut: async () => {
-    if (isPreviewDemoActive()) {
+    if (isPreviewDemoHost()) {
       deactivatePreviewDemo();
       set({ user: null, hydrated: true });
       return;
