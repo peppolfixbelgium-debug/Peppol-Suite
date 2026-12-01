@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { AuthStory } from "@/components/auth-story";
 import { usePrefs } from "@/lib/peppol/prefs";
 import type { Lang } from "@/lib/peppol/i18n";
+import { isPreviewDemoHost } from "@/lib/preview-demo";
 
 export const Route = createFileRoute("/reset-password")({ component: ResetPassword });
 
@@ -23,6 +24,7 @@ const copy: Record<Lang, { newTitle: string; resetTitle: string; newSub: string;
 
 function ResetPassword() {
   const lang = usePrefs((s) => s.lang);
+  const demoPreview = isPreviewDemoHost();
   const text = copy[lang];
   const navigate = useNavigate();
   const token = new URLSearchParams(window.location.search).get("token") ?? "";
@@ -52,6 +54,8 @@ function ResetPassword() {
       setBusy(false);
     }
   }
+
+  if (demoPreview) return <main className="page-frame"><section className="surface-card mx-auto max-w-xl p-8 text-center"><h1 className="font-display text-2xl">Password reset disabled in preview</h1><p className="mt-3 text-sm text-muted">The isolated demo has no real accounts or email delivery. Return to the preview sign-in page to enter the demo workspace.</p><Button asChild className="mt-5"><Link to="/login">Back to preview</Link></Button></section></main>;
 
   return <main className="page-frame auth-page"><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="reset-title">
     <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="reset-title" className="font-display">{token ? text.newTitle : text.resetTitle}</h1><p className="auth-subtitle">{token ? text.newSub : text.resetSub}</p></div>
