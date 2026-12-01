@@ -7,6 +7,7 @@ import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAppMode, type AppMode } from "@/lib/peppol/app-mode";
+import { isPreviewDemoActive } from "@/lib/preview-demo";
 
 const NAV: { to: string; key: MsgKey }[] = [
   { to: "/", key: "nav_home" },
@@ -96,6 +97,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const user = useAuth((s) => s.user);
+  const demoActive = isPreviewDemoActive();
   const { mode, chosen, chooseMode } = useAppMode();
 
   useEffect(() => { hydrate(); }, [hydrate]);
@@ -144,6 +146,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         ) : null}
       </header>
+      {demoActive ? <div role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-b border-accent/20 bg-accent/5 px-4 py-2 text-center text-xs text-muted"><span className="rounded-full border border-accent/25 bg-accent-soft px-2 py-0.5 font-bold uppercase tracking-[0.12em] text-accent">Preview demo</span><span>{lang === "fr" ? "Données fictives · stockage local au navigateur · aucune écriture serveur" : lang === "nl" ? "Voorbeeldgegevens · lokaal in de browser · geen serverwijzigingen" : "Sample data · stored in this browser · no server-side writes"}</span></div> : null}
       {user && !chosen ? <ModeChooser chooseMode={chooseMode} /> : null}
       <div id="main" className="min-w-0 flex-1">{children}</div>
       <footer className="app-footer">
