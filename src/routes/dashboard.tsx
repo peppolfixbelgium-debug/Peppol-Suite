@@ -9,6 +9,8 @@ import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/local";
 import { ActivationChecklist } from "@/components/activation-checklist";
+import { isPreviewDemoActive } from "@/lib/preview-demo";
+import { fetchQuota } from "@/lib/peppol/quota";
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 type Usage = { conversions: { used: number; limit: number }; bulk: { used: number; limit: number }; adminTestMode?: boolean };
@@ -61,7 +63,7 @@ function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string
 function Dashboard() {
   const lang = usePrefs((s) => s.lang); const tx = (key: string) => pageText(lang, key); const { user, hydrated, signOut } = useAuth(); const navigate = useNavigate();
   const [rows, setRows] = useState<ConversionRow[]>([]); const [historyFilter, setHistoryFilter] = useState<"all" | "review" | "ready">("all"); const [usage, setUsage] = useState<Usage | null>(null); const [deleting, setDeleting] = useState(false); const [signingOut, setSigningOut] = useState(false); const [daysUntilReset, setDaysUntilReset] = useState(1);
-  useEffect(() => { if (!user) return; void listConversions().then(setRows).catch(() => setRows([])); void fetch("/api/usage", { credentials: "include" }).then(async (response) => { if (!response.ok) throw new Error("Unable to load usage."); return response.json() as Promise<Usage>; }).then(setUsage).catch(() => setUsage(null)); }, [user]);
+  useEffect(() => { if (!user) return; void listConversions().then(setRows).catch(() => setRows([])); if (isPreviewDemoActive()) { void fetchQuota().then((quota) => setUsage({ conversions: { used: quota.used, limit: quota.limit }, bulk: { used: quota.bulkUsed ?? 0, limit: quota.bulkLimit ?? 0 } })).catch(() => setUsage(null)); return; } void fetch("/api/usage", { credentials: "include" }).then(async (response) => { if (!response.ok) throw new Error("Unable to load usage."); return response.json() as Promise<Usage>; }).then(setUsage).catch(() => setUsage(null)); }, [user]);
   useEffect(() => { const updateResetCountdown = () => { const now = new Date(); const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1); setDaysUntilReset(Math.max(1, Math.ceil((nextMonth.getTime() - now.getTime()) / 86400000))); }; updateResetCountdown(); const timer = window.setInterval(updateResetCountdown, 60000); return () => window.clearInterval(timer); }, []);
   async function handleDeleteHistory() { if (!window.confirm(lang === "fr" ? "Supprimer votre historique de conversion ?" : lang === "nl" ? "Uw conversiegeschiedenis verwijderen?" : "Delete your conversion history?")) return; setDeleting(true); try { await deleteConversionHistory(); setRows([]); } catch (error) { window.alert(error instanceof Error ? error.message : tx("delete_error")); } finally { setDeleting(false); } }
   async function handleSignOut() { setSigningOut(true); try { await signOut(); await navigate({ to: "/" }); } catch (error) { window.alert(error instanceof Error ? error.message : tx("signout_error")); } finally { setSigningOut(false); } }

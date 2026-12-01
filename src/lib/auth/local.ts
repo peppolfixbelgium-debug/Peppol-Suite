@@ -1,6 +1,7 @@
 import { create } from "zustand";
+import { activatePreviewDemo, deactivatePreviewDemo, isPreviewDemoActive, isPreviewDemoHost, PREVIEW_DEMO_USER } from "@/lib/preview-demo";
 
-type User = { id: string; name: string | null; email: string; role: "user" | "admin"; planId: string; emailVerified: boolean };
+type User = { id: string; name: string | null; email: string; role: "user" | "admin"; planId: string; emailVerified: boolean; isDemo?: boolean };
 
 type AuthState = {
   user: User | null;
@@ -9,6 +10,7 @@ type AuthState = {
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  enterDemo: () => void;
 };
 
 async function request(path: string, init?: RequestInit): Promise<{ user?: User | null }> {
@@ -22,6 +24,8 @@ export const useAuth = create<AuthState>((set) => ({
   user: null,
   hydrated: false,
   hydrate: async () => {
+    if (isPreviewDemoActive()) { set({ user: PREVIEW_DEMO_USER, hydrated: true }); return; }
+    if (isPreviewDemoHost()) { set({ user: null, hydrated: true }); return; }
     try {
       const data = await request("session", { headers: {} });
       set({ user: data.user ?? null, hydrated: true });
@@ -30,15 +34,26 @@ export const useAuth = create<AuthState>((set) => ({
     }
   },
   signUp: async (name, email, password) => {
+    if (isPreviewDemoHost()) throw new Error("Real account creation is disabled in this isolated preview. Enter the demo workspace instead.");
     const data = await request("signup", { method: "POST", body: JSON.stringify({ name, email, password }) });
     set({ user: data.user ?? null, hydrated: true });
   },
   signIn: async (email, password) => {
+    if (isPreviewDemoHost()) throw new Error("Real sign-in is disabled in this isolated preview. Enter the demo workspace instead.");
     const data = await request("signin", { method: "POST", body: JSON.stringify({ email, password }) });
     set({ user: data.user ?? null, hydrated: true });
   },
   signOut: async () => {
+    if (isPreviewDemoHost()) {
+      deactivatePreviewDemo();
+      set({ user: null, hydrated: true });
+      return;
+    }
     await request("signout", { method: "POST", body: "{}" });
     set({ user: null, hydrated: true });
+  },
+  enterDemo: () => {
+    const user = activatePreviewDemo();
+    set({ user, hydrated: true });
   },
 }));
