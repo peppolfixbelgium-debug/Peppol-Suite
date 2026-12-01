@@ -1,3 +1,5 @@
+import { getPreviewDemoUsage, incrementPreviewDemoUsage, isPreviewDemoActive } from "@/lib/preview-demo";
+
 export const FREE_LIMIT = 5;
 export const ANONYMOUS_TRIAL_LIMIT = 3;
 const ANONYMOUS_QUOTA_KEY = "peppol-suite-anonymous-quota";
@@ -41,6 +43,10 @@ export function consumeAnonymousQuota(): QuotaState {
 }
 
 export async function fetchQuota(): Promise<QuotaState> {
+  if (isPreviewDemoActive()) {
+    const usage = getPreviewDemoUsage();
+    return { used: usage.conversions, limit: 100, remaining: Math.max(0, 100 - usage.conversions), bulkUsed: usage.bulk, bulkLimit: 50, bulkRemaining: Math.max(0, 50 - usage.bulk) };
+  }
   const response = await fetch("/api/usage", { credentials: "include" });
   if (!response.ok) throw new Error("Unable to load usage quota.");
   const data = await response.json() as { conversions: { used: number; limit: number }; bulk?: { used: number; limit: number }; adminTestMode?: boolean };
@@ -52,6 +58,10 @@ export async function fetchQuota(): Promise<QuotaState> {
 }
 
 export async function consumeQuota(): Promise<QuotaState> {
+  if (isPreviewDemoActive()) {
+    const usage = incrementPreviewDemoUsage("conversion");
+    return { used: usage.conversions, limit: 100, remaining: Math.max(0, 100 - usage.conversions) };
+  }
   const response = await fetch("/api/usage", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "conversion" }) });
   const data = await response.json().catch(() => ({})) as { error?: unknown; used?: unknown; limit?: unknown; adminTestMode?: unknown };
   if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Monthly conversion limit reached.");
