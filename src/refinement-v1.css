@@ -219,3 +219,38 @@
   .auth-google-mark { width: 1.2rem; height: 1.2rem; font-size: .78rem; }
   .auth-microsoft-mark { width: .9rem; height: .9rem; grid-template-columns: repeat(2, .38rem); grid-template-rows: repeat(2, .38rem); }
 }
+
+
+/* Laptop display scaling can reduce a 1920px physical screen to ~1280 CSS px.
+   Start the compact OAuth row earlier so common scaled laptop displays receive it. */
+@media (min-width: 1100px) {
+  .auth-provider-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: .4rem;
+  }
+  .auth-provider-actions > button {
+    min-width: 0;
+    min-height: 2.35rem;
+    gap: .3rem;
+    padding-inline: .35rem;
+    font-size: .72rem;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, .95fr);
+    gap: 1.1rem;
+  }
+  .auth-card { padding-inline: .95rem; }
+  .auth-provider-actions > button { font-size: .68rem; }
+  .auth-google-mark { width: 1.2rem; height: 1.2rem; font-size: .8rem; }
+  .auth-microsoft-mark {
+    width: .9rem;
+    height: .9rem;
+    grid-template-columns: repeat(2, .38rem);
+    grid-template-rows: repeat(2, .38rem);
+  }
+}
