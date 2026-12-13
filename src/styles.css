@@ -1727,8 +1727,8 @@ pre { border:1px solid var(--border); }
    broken while scrolling the long fields form. */
 @media (max-width:1023px){
   .converter-panels > .converter-panel.hidden { display:none !important; }
-  .converter-mobile-tabs { position:sticky; top:4.5rem; z-index:30; box-shadow:0 10px 28px color-mix(in oklab,#000 28%,transparent); backdrop-filter:blur(10px); }
-  .converter-panel { scroll-margin-top:8.5rem; }
+  .converter-mobile-tabs { position:sticky; top:5.4rem; z-index:30; box-shadow:0 10px 28px color-mix(in oklab,#000 28%,transparent); backdrop-filter:blur(10px); }
+  .converter-panel { scroll-margin-top:9.5rem; }
 }
 .plan-context-banner { border:1px solid color-mix(in oklab,var(--accent) 45%,var(--border)); background:color-mix(in oklab,var(--accent) 10%,transparent); border-radius:1rem; padding:.85rem 1rem; margin-bottom:1rem; }
 .plan-context-banner strong { display:block; font-size:.95rem; }
