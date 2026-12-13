@@ -57,6 +57,7 @@ const ISSUE_COPY: Record<string, LocalizedIssue> = {
   "PEPPOL-EN16931-R004": { fr: ["CustomizationID n’est pas l’identifiant exact Peppol BIS Billing 3.0.", "Attendu : {v}"], nl: ["CustomizationID is niet de exacte Peppol BIS Billing 3.0-identificatie.", "Verwacht: {v}"] },
   "PEPPOL-EN16931-R001": { fr: ["ProfileID n’est pas l’identifiant de processus Billing 3.0 attendu.", "Attendu : {v}"], nl: ["ProfileID is niet de verwachte Billing 3.0-procesidentificatie.", "Verwacht: {v}"] },
   "PEPPOL-EN16931-R010/R020": { fr: ["Les adresses électroniques du vendeur et de l’acheteur ne sont pas toutes deux présentes comme points de terminaison belges 0208.", "Les deux parties nécessitent une adresse électronique valide."], nl: ["Elektronische adressen van verkoper en koper zijn niet beide aanwezig als Belgische 0208-eindpunten.", "Beide partijen hebben een geldig elektronisch adres nodig."] },
+  "PEPPOL-COMMON-R062": { fr: ["Le numéro de TVA/d’entreprise belge {v} ne satisfait pas au contrôle R062 (format/modulo 97).", "Utilisez BE suivi d’un numéro d’entreprise de 10 chiffres commençant par 0 ou 1, sans espaces ni points, satisfaisant au modulo 97. Avertissement maintenant, fatal en mai 2027."], nl: ["Belgisch btw-/ondernemingsnummer {v} voldoet niet aan de R062-controle (formaat/mod-97).", "Gebruik BE gevolgd door een ondernemingsnummer van 10 cijfers dat begint met 0 of 1, zonder spaties of punten, dat aan mod-97 voldoet. Nu een waarschuwing, fataal in mei 2027."] },
   "PEPPOL-EN16931-R008": { fr: ["Le XML contient un élément vide.", "Peppol BIS interdit les éléments XML vides."], nl: ["XML bevat een leeg element.", "Peppol BIS verbiedt lege XML-elementen."] },
 };
 
@@ -87,6 +88,8 @@ function fill(template: string, issue: ValidationIssue, lang: "fr" | "nl"): stri
   const value =
     issue.message.match(/(?:document type code|unit code|identifier) (\S+)/i)?.[1] ??
     issue.message.match(/VAT (\S+) (?:is not|fails)/)?.[1] ??
+    issue.message.match(/VAT number (\S+)/)?.[1] ??
+    issue.message.match(/enterprise number (\S+)/)?.[1] ??
     issue.hint.match(/^Expected (\S+)$/)?.[1] ??
     "";
   return template

@@ -101,6 +101,19 @@ export function isValidBeVat(vat: string): boolean {
   return 97 - (first8 % 97) === check;
 }
 
+/** Belgian enterprise number (ICD 0208): 10 digits, first digit 0 or 1, mod-97 check digits. */
+export function isValidBelgianEnterprise0208(value: string): boolean {
+  const digits = value.trim();
+  if (!/^[01]\d{9}$/.test(digits)) return false;
+  return 97 - (Number(digits.slice(0, 8)) % 97) === Number(digits.slice(8));
+}
+
+/** PEPPOL-COMMON-R062: Belgian VAT ID is BE + enterprise number, no spaces/dots. */
+export function isValidBelgianVatR062(value: string): boolean {
+  const vat = value.trim();
+  return /^BE[01]\d{9}$/i.test(vat) && isValidBelgianEnterprise0208(vat.slice(2));
+}
+
 export function enterpriseNumber(vat: string): string {
   return normalizeBeVat(vat).replace(/^BE/, "");
 }

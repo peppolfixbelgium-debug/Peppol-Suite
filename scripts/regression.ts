@@ -57,6 +57,14 @@ assert.match(xml, /<cbc:BuyerReference>PO-2026-0412<\/cbc:BuyerReference>/);
 assert.match(xml, /<cbc:EndpointID schemeID="0208">1234567894<\/cbc:EndpointID>/);
 assert.match(xml, /<cbc:EndpointID schemeID="0208">9876543265<\/cbc:EndpointID>/);
 assert.equal(validateUblXml(xml).ok, true);
+// R062 additive warning: buyer enterprise 9876543265 passes mod-97 but
+// starts with 9, so readiness warns without blocking conversion.
+assert.ok(validateInvoice(data).issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
+assert.ok(validateUblXml(xml).issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
+const r062Spaced = validateUblXml(xml.replace(/BE9876543265/g, "BE 9876.543.265"));
+assert.ok(r062Spaced.issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
+const r062Valid = validateUblXml(xml.replace(/9876543265/g, "0987654394"));
+assert.ok(!r062Valid.issues.some((i) => i.code === "PEPPOL-COMMON-R062"));
 assert.equal(isValidIban("BE68 5390 0754 7034"), true);
 
 const bpost = extractInvoice(`BPOST NV\nMuntstraat 1, 1000 Brussels\nBE 0200.123.456\nInvoice #INV-2026-001\nDate: 15/08/2026\nBill to: Jan Peeters, BE 0550.123.456\nIBAN: BE71 0961 2345 6789\nDescription: Postal services\nAmount excl VAT: 100 EUR\nVAT 21%: 21 EUR\nTotal: 121 EUR`);

@@ -49,4 +49,12 @@ for (const required of ["Your path to Peppol-ready", "Votre parcours vers Peppol
   assert.ok(route.includes(required), `Missing onboarding requirement: ${required}`);
 }
 
+const r062Data = structuredClone(data);
+r062Data.customerVat.value = "BE9876543265";
+const r062Validation = validateInvoice(r062Data);
+const r062Summary = buildReadinessSummary(r062Data, { ok: true, issues: r062Validation.issues.filter((issue) => issue.severity === "warning") });
+assert.ok(r062Validation.issues.some((issue) => issue.code === "PEPPOL-COMMON-R062" && issue.severity === "warning"));
+assert.ok(r062Summary.nextAction.includes("R062"));
+assert.ok(r062Summary.items.find((item) => item.area === "validation")?.detail.includes("R062"));
+
 console.log("READINESS REGRESSION PASS", { score: summary.score, completed: summary.completed, nextAction: summary.nextAction });

@@ -58,7 +58,11 @@ export function buildReadinessSummary(data: InvoiceData, validation: ValidationR
       area: "validation",
       label: "Peppol validation",
       complete: validation.ok,
-      detail: validation.ok ? "No blocking validation errors remain." : `${validation.issues.filter((issue) => issue.severity === "error").length} blocking validation issue(s) remain.`,
+      detail: validation.ok
+        ? validation.issues.some((issue) => issue.severity === "warning")
+          ? `No blocking errors. ${validation.issues.filter((issue) => issue.severity === "warning").length} readiness warning(s) remain${validation.issues.some((issue) => issue.code === "PEPPOL-COMMON-R062") ? ", including PEPPOL-COMMON-R062 Belgian enterprise/VAT mod-97" : ""}.`
+          : "No blocking validation errors remain."
+        : `${validation.issues.filter((issue) => issue.severity === "error").length} blocking validation issue(s) remain.`,
     },
   ];
 
@@ -66,7 +70,9 @@ export function buildReadinessSummary(data: InvoiceData, validation: ValidationR
   const score = Math.round((completed / items.length) * 100);
   const firstIncomplete = items.find((item) => !item.complete);
   const nextAction = validation.ok
-    ? "Review the extracted fields, then convert the invoice."
+    ? validation.issues.some((issue) => issue.code === "PEPPOL-COMMON-R062")
+      ? "Review the R062 Belgian enterprise/VAT warning, then convert the invoice."
+      : "Review the extracted fields, then convert the invoice."
     : firstIncomplete?.area === "validation"
       ? "Fix the blocking validation issues, then validate again."
       : `Complete ${firstIncomplete?.label.toLowerCase() ?? "the remaining invoice details"}.`;
