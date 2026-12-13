@@ -6,7 +6,7 @@ import { IssuesList } from "@/components/issues-list";
 import { Button } from "@/components/ui/button";
 import { saveConversion } from "@/lib/peppol/conversions";
 import { extractInvoice } from "@/lib/peppol/extract";
-import { t } from "@/lib/peppol/i18n";
+import { t, type Lang } from "@/lib/peppol/i18n";
 import { collectPdfSourceItems, extractPdfText, renderPdfPage, type PdfProgress } from "@/lib/peppol/pdf";
 import { findFieldEvidence, textSourceItems, type SourceTextItem } from "@/lib/peppol/source-highlight";
 import { consumeAnonymousQuota, fetchQuota, getAnonymousQuota, type QuotaState } from "@/lib/peppol/quota";
@@ -73,6 +73,12 @@ const converterCopy = {
     prepareSampleButton: "Prepare sample · free",
     quotaChipSample: "Sample invoice · free, no unit used",
     tabFields: "Fields",
+    tabSource: "Source",
+    sampleFile: "Built-in sample invoice",
+    sampleTitle: "Sample invoice",
+    sampleStamp: "SAMPLE",
+    bisBadge: "Peppol BIS Billing 3.0 · checks passed",
+    bisBadgeWarnings: (count: number) => `Peppol BIS Billing 3.0 · passed with ${count} warning${count === 1 ? "" : "s"}`,
     xmlLockedSample: "Your sample XML will appear here after you review the fields and prepare it. The sample is free and uses no unit; downloading is free too.",
     quotaSample: "This is the built-in sample invoice — preparing its XML is free and uses no document unit. Editing any field turns it into your own invoice, which uses 1 unit.",
     quotaSampleAfter: "Sample XML prepared — no document unit was used. Copy or download it freely.",
@@ -125,6 +131,12 @@ const converterCopy = {
     prepareSampleButton: "Préparer l’exemple · gratuit",
     quotaChipSample: "Facture d’exemple · gratuit, aucune unité",
     tabFields: "Champs",
+    tabSource: "Source",
+    sampleFile: "Facture d’exemple intégrée",
+    sampleTitle: "Facture d’exemple",
+    sampleStamp: "EXEMPLE",
+    bisBadge: "Peppol BIS Billing 3.0 · contrôles réussis",
+    bisBadgeWarnings: (count: number) => `Peppol BIS Billing 3.0 · réussi avec ${count} avertissement${count === 1 ? "" : "s"}`,
     xmlLockedSample: "Le XML de l’exemple apparaîtra ici après vérification des champs et préparation. L’exemple est gratuit et n’utilise aucune unité ; le téléchargement est gratuit aussi.",
     quotaSample: "Ceci est la facture d’exemple intégrée — préparer son XML est gratuit et n’utilise aucune unité. Modifier un champ en fait votre propre facture, qui utilise 1 unité.",
     quotaSampleAfter: "XML d’exemple préparé — aucune unité utilisée. Copiez-le ou téléchargez-le librement.",
@@ -177,6 +189,12 @@ const converterCopy = {
     prepareSampleButton: "Voorbeeld voorbereiden · gratis",
     quotaChipSample: "Voorbeeldfactuur · gratis, geen eenheid",
     tabFields: "Velden",
+    tabSource: "Bron",
+    sampleFile: "Ingebouwde voorbeeldfactuur",
+    sampleTitle: "Voorbeeldfactuur",
+    sampleStamp: "VOORBEELD",
+    bisBadge: "Peppol BIS Billing 3.0 · controles geslaagd",
+    bisBadgeWarnings: (count: number) => `Peppol BIS Billing 3.0 · geslaagd met ${count} waarschuwing${count === 1 ? "" : "en"}`,
     xmlLockedSample: "Uw voorbeeld-XML verschijnt hier nadat u de velden hebt gecontroleerd en voorbereid. Het voorbeeld is gratis en gebruikt geen eenheid; downloaden is ook gratis.",
     quotaSample: "Dit is de ingebouwde voorbeeldfactuur — de XML voorbereiden is gratis en gebruikt geen eenheid. Een veld wijzigen maakt er uw eigen factuur van, die 1 eenheid gebruikt.",
     quotaSampleAfter: "Voorbeeld-XML voorbereid — er is geen eenheid gebruikt. Kopieer of download vrij.",
@@ -278,6 +296,69 @@ const sourceCopy = {
   },
 } as const;
 
+
+const SAMPLE_DATA = extractInvoice(SAMPLE_INVOICE_TEXT);
+
+/** Structured rendering of the built-in sample — it is not a PDF, so the
+ *  source panel shows a readable invoice paper instead of a text dump. */
+function SampleInvoicePaper({ lang, activeValue, stamp }: { lang: Lang; activeValue: string; stamp: string }) {
+  const d = SAMPLE_DATA;
+  const locale = lang === "fr" ? "fr-BE" : lang === "nl" ? "nl-BE" : "en-GB";
+  const money = (v: string) => {
+    const n = Number(v.replace(",", "."));
+    return Number.isFinite(n) ? new Intl.NumberFormat(locale, { style: "currency", currency: d.currency.value || "EUR" }).format(n) : v;
+  };
+  const hl = (text: string) => {
+    const needle = activeValue.trim();
+    if (!needle || needle.length < 3) return text;
+    const idx = text.toLowerCase().indexOf(needle.toLowerCase());
+    if (idx < 0) return text;
+    return <>{text.slice(0, idx)}<mark className="sample-paper-mark" data-source-match>{text.slice(idx, idx + needle.length)}</mark>{text.slice(idx + needle.length)}</>;
+  };
+  return (
+    <article className="sample-paper" data-sample-paper aria-label={stamp}>
+      <span className="sample-paper-stamp" aria-hidden="true">{stamp}</span>
+      <header className="sample-paper-head">
+        <div>
+          <p className="sample-paper-supplier">{hl(d.supplierName.value)}</p>
+          <p>{hl(d.supplierStreet.value)}</p>
+          <p>{hl(`${d.supplierPostal.value} ${d.supplierCity.value}`)}</p>
+          <p>{hl(d.supplierVat.value)}</p>
+        </div>
+        <div className="sample-paper-meta">
+          <p className="sample-paper-number">{hl(d.invoiceNumber.value)}</p>
+          <p>{hl(d.issueDate.value)}</p>
+          {d.dueDate.value ? <p>{hl(d.dueDate.value)}</p> : null}
+        </div>
+      </header>
+      <section className="sample-paper-buyer">
+        <p className="sample-paper-label">{t(lang, "customer")}</p>
+        <p className="sample-paper-buyer-name">{hl(d.customerName.value)}</p>
+        <p>{hl(d.customerStreet.value)}</p>
+        <p>{hl(`${d.customerPostal.value} ${d.customerCity.value}`)}</p>
+        <p>{hl(d.customerVat.value)}</p>
+      </section>
+      <div className="sample-paper-lines">
+        {d.lines.map((line, i) => (
+          <div className="sample-paper-line" key={i}>
+            <div className="min-w-0">
+              <p className="sample-paper-desc">{hl(line.description)}</p>
+              <p className="sample-paper-line-meta">{line.quantity} × {money(line.unitPrice)} · {t(lang, "f_rate")} {line.vatRate}%</p>
+            </div>
+            <p className="sample-paper-line-total">{money(line.lineTotal)}</p>
+          </div>
+        ))}
+      </div>
+      <dl className="sample-paper-totals">
+        <div><dt>{t(lang, "f_net")}</dt><dd>{money(d.netAmount.value)}</dd></div>
+        <div><dt>{t(lang, "f_vatamt")}</dt><dd>{money(d.vatAmount.value)}</dd></div>
+        <div className="sample-paper-due"><dt>{t(lang, "f_payable")}</dt><dd>{money(d.payableAmount.value)}</dd></div>
+      </dl>
+      {d.paymentAccount.value ? <p className="sample-paper-iban">{hl(d.paymentAccount.value)}</p> : null}
+    </article>
+  );
+}
+
 function ConverterPage() {
   const lang = usePrefs((s) => s.lang);
   const user = useAuth((s) => s.user);
@@ -316,6 +397,7 @@ function ConverterPage() {
   const [activeField, setActiveField] = useState<{ key: string; label: string } | null>(null);
   const sourceTokenRef = useRef(0);
   const source = sourceCopy[lang];
+  const isSampleSource = sourceText === SAMPLE_INVOICE_TEXT;
   const inputRef = useRef<HTMLInputElement>(null);
   const copiedTimerRef = useRef<number | null>(null);
   // Escape on the client dialog only dismisses it, keeping the current
@@ -625,7 +707,7 @@ function ConverterPage() {
       </div>
 
       <section className="workflow-progress" aria-label={t(lang, "convert_title")}>
-        <div className="workflow-step" data-state={pdfStepState}><span className="workflow-step-badge">{pdfStepState === "complete" ? <CheckCircle2 className="size-4" /> : "01"}</span><span className="workflow-step-label">PDF</span></div>
+        <div className="workflow-step" data-state={pdfStepState}><span className="workflow-step-badge">{pdfStepState === "complete" ? <CheckCircle2 className="size-4" /> : "01"}</span><span className="workflow-step-label">{sourceText ? copy.tabSource : "PDF"}</span></div>
         <div className="workflow-step" data-state={fieldsStepState}><span className="workflow-step-badge">{fieldsStepState === "complete" ? <CheckCircle2 className="size-4" /> : "02"}</span><span className="workflow-step-label">{copy.reviewFieldsStep}</span></div>
         <div className="workflow-step" data-state={xmlStepState}><span className="workflow-step-badge">{xmlStepState === "complete" ? <CheckCircle2 className="size-4" /> : "03"}</span><span className="workflow-step-label">{copy.prepareDownloadStep}</span></div>
       </section>
@@ -649,7 +731,7 @@ function ConverterPage() {
       <div className="converter-mobile-tabs mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden" role="tablist" aria-label={t(lang, "convert_title")}>
         {(["pdf", "fields", "xml"] as const).map((id) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); requestAnimationFrame(() => document.querySelector(`.converter-${id}-panel`)?.scrollIntoView({ behavior: "smooth", block: "start" })); }} className={cn("min-h-11 flex-1 rounded-md px-1 py-2 text-[13px] leading-tight", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
-            {id === "pdf" ? "PDF" : id === "fields" ? copy.tabFields : t(lang, "xml_preview")}
+            {id === "pdf" ? (sourceText ? copy.tabSource : "PDF") : id === "fields" ? copy.tabFields : t(lang, "xml_preview")}
           </button>
         ))}
       </div>
@@ -658,13 +740,13 @@ function ConverterPage() {
 <div className="converter-panels converter-workspace mt-5 grid gap-4 lg:grid-cols-3">
         <section className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <div className="converter-panel-heading">
-            <div><p className="converter-panel-kicker">01 / {copy.sourceDocument}</p><h2>{t(lang, "drop_title")}</h2></div>
+            <div><p className="converter-panel-kicker">01 / {copy.sourceDocument}</p><h2>{isSampleSource ? copy.sampleTitle : t(lang, "drop_title")}</h2></div>
             <span className={cn("converter-state-pill", fileName ? "is-loaded" : "is-empty")}>{fileName ? (sourceText ? source.loadedText : source.loadedPdf) : copy.awaitingPdf}</span>
           </div>
           <div className="pdf-viewer">
             <div className="pdf-viewer-toolbar">
               <span className="pdf-viewer-app-mark"><FileText className="size-3.5" /></span>
-              <span className="pdf-viewer-filename" title={fileName ?? undefined}>{fileName ?? (lang === "fr" ? "Aucun document sélectionné" : lang === "nl" ? "Geen document geselecteerd" : "No document selected")}</span>
+              <span className="pdf-viewer-filename" title={isSampleSource ? copy.sampleFile : fileName ?? undefined}>{isSampleSource ? copy.sampleFile : fileName ?? (lang === "fr" ? "Aucun document sélectionné" : lang === "nl" ? "Geen document geselecteerd" : "No document selected")}</span>
               {sourceFile && pageCount > 1 ? (
                 <span className="pdf-viewer-pager">
                   <button type="button" aria-label={source.prevPage} disabled={previewPage <= 1} onClick={() => setPreviewPage((page) => Math.max(1, page - 1))}><ChevronLeft className="size-3.5" /></button>
@@ -677,7 +759,9 @@ function ConverterPage() {
             </div>
             <div ref={stageRef} className={cn("pdf-paper-stage", fileName ? "has-document" : "is-empty")}>
               {!fileName ? <div className="pdf-empty-state"><span className="pdf-empty-icon"><FileText className="size-7" /></span><strong>{lang === "fr" ? "Votre facture apparaîtra ici" : lang === "nl" ? "Uw factuur verschijnt hier" : "Your invoice will appear here"}</strong><p>{t(lang, "drop_hint")}</p><span className="pdf-empty-privacy"><Lock className="size-3.5" />{lang === "fr" ? "Traité dans le navigateur" : lang === "nl" ? "Verwerkt in de browser" : "Processed in your browser"}</span></div> : null}
-              {sourceText ? (
+              {isSampleSource ? (
+                <SampleInvoicePaper lang={lang} activeValue={activeValue} stamp={copy.sampleStamp} />
+              ) : sourceText ? (
                 <div className="pdf-text-paper" aria-label={fileName ?? undefined}>
                   {sourceText.split(/\n/).map((line) => line.trim()).filter(Boolean).map((line, index) => (
                     <span
@@ -811,6 +895,12 @@ function ConverterPage() {
             <li aria-hidden="true">→</li>
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
+          {conversionReady ? (
+            <p data-bis-badge role="status" className={cn("mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3.5 py-2 text-xs font-bold", warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent-soft text-accent")}>
+              <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+              {warningIssues > 0 ? copy.bisBadgeWarnings(warningIssues) : copy.bisBadge}
+            </p>
+          ) : null}
           <pre className={cn("converter-xml-pre mt-3 max-h-[70vh] min-w-0 flex-1 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg [overflow-wrap:anywhere]", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : isSample ? copy.xmlLockedSample : copy.xmlLocked}</pre>
         </section>
       </div>

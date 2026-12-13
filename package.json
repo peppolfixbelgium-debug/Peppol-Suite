@@ -57,7 +57,8 @@
     "test:i18n-modal": "node scripts/i18n-modal-regression.js",
     "test:audit-fixes": "node scripts/audit-fixes-regression.js",
     "test:fr-cta-quota-vat-i18n": "node scripts/fr-cta-quota-vat-i18n-regression.js",
-    "test:sample-vat-blocker": "node scripts/sample-vat-blocker-regression.js"
+    "test:sample-vat-blocker": "node scripts/sample-vat-blocker-regression.js",
+    "test:target10-sample": "node scripts/target10-sample-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
