@@ -1790,3 +1790,31 @@ pre { border:1px solid var(--border); }
   .app-header-actions > div[aria-label] button { min-width:2rem; padding-inline:.3rem; }
   .home-hero-cta > a { width:100%; min-height:3rem; justify-content:center; white-space:normal; text-align:center; }
 }
+
+/* FR CTA / quota-sample / VAT-decimals / i18n fixes (2026-12-13) */
+/* Workflow step labels wrap instead of ellipsis-clipping long FR/NL text. */
+.workflow-step-label { overflow:visible; text-overflow:clip; white-space:normal; line-height:1.15; overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .workflow-step-label { font-size:.66rem; }
+  /* Pricing interval toggle: save badge wraps under the label, never clipped. */
+  .pricing-interval-option { flex-wrap:wrap; row-gap:.1rem; line-height:1.15; text-align:center; }
+  .pricing-interval-option > span { margin-left:0 !important; }
+  .pricing-card-cta { height:auto; min-height:2.75rem; white-space:normal; line-height:1.2; text-align:center; }
+}
+/* Price glyphs: gentler tracking so the currency sign is never shaved. */
+.pricing-card-price { letter-spacing:-.02em; padding-left:.03em; }
+/* Home visual: XML tags/values fit without ellipsis at desktop widths. */
+.hv-node { gap:.35rem; padding-inline:.45rem; }
+.hv-node-tag { font-size:.54rem; letter-spacing:-.02em; }
+.hv-node-value { font-size:.54rem; letter-spacing:-.02em; }
+.hv-doc-row > span:last-child { flex:none; font-variant-numeric:tabular-nums; }
+@media (max-width:1100px) {
+  .hv-node-tag, .hv-node-value { font-size:.5rem; }
+}
+/* Privacy pill wraps to a rounded rectangle instead of a clipped capsule. */
+.home-hero .inline-flex.rounded-full { border-radius:1rem; line-height:1.35; }
+/* XML panel actions never exceed the panel (FR CTA clipping fix). */
+.converter-xml-panel [data-mobile-xml-actions] > * { min-width:0; max-width:100%; }
+.hv-xml { width:46%; }
+.hv-node-tag, .hv-node-value { font-size:.5rem; }
+.hv-particle { z-index:2; }

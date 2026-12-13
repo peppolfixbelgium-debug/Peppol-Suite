@@ -69,8 +69,11 @@ const converterCopy = {
     prepareStep: "Prepare XML",
     downloadStep: "Download",
     prepareDownloadStep: "Prepare & download",
-    prepareButton: "Prepare XML · uses 1 unit",
-    prepareSampleButton: "Prepare sample XML · free, no unit",
+    prepareButton: "Prepare XML · 1 unit",
+    prepareSampleButton: "Prepare sample · free",
+    quotaChipSample: "Sample invoice · free, no unit used",
+    tabFields: "Fields",
+    xmlLockedSample: "Your sample XML will appear here after you review the fields and prepare it. The sample is free and uses no unit; downloading is free too.",
     quotaSample: "This is the built-in sample invoice — preparing its XML is free and uses no document unit. Editing any field turns it into your own invoice, which uses 1 unit.",
     quotaSampleAfter: "Sample XML prepared — no document unit was used. Copy or download it freely.",
     preparing: "Preparing XML…",
@@ -116,8 +119,11 @@ const converterCopy = {
     prepareStep: "Préparer le XML",
     downloadStep: "Télécharger",
     prepareDownloadStep: "Préparer et télécharger",
-    prepareButton: "Préparer le XML · utilise 1 unité",
-    prepareSampleButton: "Préparer le XML d’exemple · gratuit, sans unité",
+    prepareButton: "Préparer le XML · 1 unité",
+    prepareSampleButton: "Préparer l’exemple · gratuit",
+    quotaChipSample: "Facture d’exemple · gratuit, aucune unité",
+    tabFields: "Champs",
+    xmlLockedSample: "Le XML de l’exemple apparaîtra ici après vérification des champs et préparation. L’exemple est gratuit et n’utilise aucune unité ; le téléchargement est gratuit aussi.",
     quotaSample: "Ceci est la facture d’exemple intégrée — préparer son XML est gratuit et n’utilise aucune unité. Modifier un champ en fait votre propre facture, qui utilise 1 unité.",
     quotaSampleAfter: "XML d’exemple préparé — aucune unité utilisée. Copiez-le ou téléchargez-le librement.",
     preparing: "Préparation du XML…",
@@ -163,8 +169,11 @@ const converterCopy = {
     prepareStep: "XML voorbereiden",
     downloadStep: "Downloaden",
     prepareDownloadStep: "Voorbereiden & downloaden",
-    prepareButton: "XML voorbereiden · gebruikt 1 eenheid",
-    prepareSampleButton: "Voorbeeld-XML voorbereiden · gratis, geen eenheid",
+    prepareButton: "XML voorbereiden · 1 eenheid",
+    prepareSampleButton: "Voorbeeld voorbereiden · gratis",
+    quotaChipSample: "Voorbeeldfactuur · gratis, geen eenheid",
+    tabFields: "Velden",
+    xmlLockedSample: "Uw voorbeeld-XML verschijnt hier nadat u de velden hebt gecontroleerd en voorbereid. Het voorbeeld is gratis en gebruikt geen eenheid; downloaden is ook gratis.",
     quotaSample: "Dit is de ingebouwde voorbeeldfactuur — de XML voorbereiden is gratis en gebruikt geen eenheid. Een veld wijzigen maakt er uw eigen factuur van, die 1 eenheid gebruikt.",
     quotaSampleAfter: "Voorbeeld-XML voorbereid — er is geen eenheid gebruikt. Kopieer of download vrij.",
     preparing: "XML voorbereiden…",
@@ -603,7 +612,7 @@ function ConverterPage() {
           <h1 className="page-title font-display text-3xl tracking-tight">{t(lang, "convert_title")}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
         </div>
-        <p className="converter-quota-chip">{quota.adminTestMode
+        <p className="converter-quota-chip">{isSample ? copy.quotaChipSample : quota.adminTestMode
           ? (lang === "fr" ? `Mode test administrateur · ${quota.used.toLocaleString("fr-BE")} / ${quota.limit.toLocaleString("fr-BE")} unités de test` : lang === "nl" ? `Beheerder-testmodus · ${quota.used.toLocaleString("nl-BE")} / ${quota.limit.toLocaleString("nl-BE")} testeenheden` : `Admin test mode · ${quota.used.toLocaleString("en-GB")} / ${quota.limit.toLocaleString("en-GB")} test units`)
           : t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
       </div>
@@ -632,8 +641,8 @@ function ConverterPage() {
 
       <div className="converter-mobile-tabs mt-6 flex gap-1 rounded-lg border border-border bg-surface p-1 lg:hidden" role="tablist" aria-label={t(lang, "convert_title")}>
         {(["pdf", "fields", "xml"] as const).map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); requestAnimationFrame(() => document.querySelector(`.converter-${id}-panel`)?.scrollIntoView({ behavior: "smooth", block: "start" })); }} className={cn("h-11 flex-1 rounded-md text-sm", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
-            {id === "pdf" ? "PDF" : id === "fields" ? t(lang, "fields") : t(lang, "xml_preview")}
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); requestAnimationFrame(() => document.querySelector(`.converter-${id}-panel`)?.scrollIntoView({ behavior: "smooth", block: "start" })); }} className={cn("min-h-11 flex-1 rounded-md px-1 py-2 text-[13px] leading-tight", tab === id ? "bg-accent text-accent-fg" : "text-muted")}>
+            {id === "pdf" ? "PDF" : id === "fields" ? copy.tabFields : t(lang, "xml_preview")}
           </button>
         ))}
       </div>
@@ -773,7 +782,7 @@ function ConverterPage() {
 
         <section className={cn("converter-panel converter-xml-panel flex flex-col rounded-2xl border border-border bg-elevated p-4", tab !== "xml" && "hidden lg:block")}>
           <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-border bg-elevated/95 px-4 pb-3 pt-4 backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-3">
               <div>
                 <p className="converter-panel-kicker">03 / {copy.prepareStep.toUpperCase()}</p>
                 <h2 className="mt-1 text-sm font-medium">{t(lang, "xml_preview")}</h2>
@@ -781,10 +790,10 @@ function ConverterPage() {
                   {isSample ? (conversionReady ? copy.quotaSampleAfter : copy.quotaSample) : conversionReady ? copy.quotaAfter : copy.quotaBefore(quotaLoaded ? quota.remaining : null, Boolean(quota.adminTestMode))}
                 </p>
               </div>
-              <div data-mobile-xml-actions className="sticky bottom-2 z-20 grid w-full grid-cols-1 gap-2 rounded-xl border border-border bg-elevated/95 p-2 shadow-lg backdrop-blur sm:static sm:flex sm:w-auto sm:flex-wrap sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
-                <Button className="w-full sm:w-auto" type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : conversionReady ? <CheckCircle2 className="size-4" /> : null}{converting ? copy.preparing : conversionReady ? copy.prepared : isSample ? copy.prepareSampleButton : copy.prepareButton}</Button>
-                <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()} aria-live="polite"><Copy className="size-4" />{copied ? t(lang, "copied") : t(lang, "copy_xml")}</Button>
-                <Button className="w-full sm:w-auto" type="button" variant={conversionReady ? "default" : "outline"} size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>
+              <div data-mobile-xml-actions className="sticky bottom-2 z-20 grid w-full grid-cols-1 gap-2 min-w-0 rounded-xl border border-border bg-elevated/95 p-2 shadow-lg backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+                <Button className="h-auto min-h-11 w-full min-w-0 whitespace-normal text-center leading-tight" type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : conversionReady ? <CheckCircle2 className="size-4" /> : null}{converting ? copy.preparing : conversionReady ? copy.prepared : isSample ? copy.prepareSampleButton : copy.prepareButton}</Button>
+                <Button className="h-auto min-h-11 w-full min-w-0 whitespace-normal text-center leading-tight" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()} aria-live="polite"><Copy className="size-4" />{copied ? t(lang, "copied") : t(lang, "copy_xml")}</Button>
+                <Button className="h-auto min-h-11 w-full min-w-0 whitespace-normal text-center leading-tight" type="button" variant={conversionReady ? "default" : "outline"} size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>
               </div>
             </div>
           </div>
@@ -795,7 +804,7 @@ function ConverterPage() {
             <li aria-hidden="true">→</li>
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
-          <pre className={cn("converter-xml-pre mt-3 max-h-[70vh] min-w-0 flex-1 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg [overflow-wrap:anywhere]", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : copy.xmlLocked}</pre>
+          <pre className={cn("converter-xml-pre mt-3 max-h-[70vh] min-w-0 flex-1 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg [overflow-wrap:anywhere]", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : isSample ? copy.xmlLockedSample : copy.xmlLocked}</pre>
         </section>
       </div>
 

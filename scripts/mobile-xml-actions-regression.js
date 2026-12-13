@@ -18,7 +18,7 @@ for (const required of [
   "data-mobile-xml-actions",
   "grid w-full grid-cols-1 gap-2",
   "sticky top-0 z-10",
-  "w-full sm:w-auto",
+  "min-w-0 whitespace-normal",
 ]) {
   if (!converter.includes(required)) throw new Error(`Converter is missing XML action requirement: ${required}`);
 }
