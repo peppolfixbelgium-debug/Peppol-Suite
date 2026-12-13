@@ -1,4 +1,4 @@
-import { isValidBeVat, isValidIban, normalizeBeVat, parseAmount } from "@/lib/utils";
+import { enterpriseNumber, isValidBeVat, isValidBelgianEnterprise0208, isValidBelgianVatR062, isValidIban, normalizeBeVat, parseAmount } from "@/lib/utils";
 import { calculateTotals, CUSTOMIZATION, PROFILE, lineNet } from "./xml";
 import type { InvoiceData, ValidationIssue, ValidationResult } from "./types";
 
@@ -57,6 +57,18 @@ export function validateInvoice(data: InvoiceData): ValidationResult {
   }
   if (data.customerCountry.value === "BE" && data.customerVat.value && !isValidBeVat(normalizeBeVat(data.customerVat.value))) {
     issues.push(err("PEPPOL-COMMON-R043", "Buyer Belgian enterprise number is invalid.", "The 0208 identifier must be 10 digits and satisfy the Belgian mod-97 rule."));
+  }
+
+  // Additive readiness warning (PEPPOL-COMMON-R062, warning now, fatal in
+  // the May 2027 Peppol release): Belgian VAT/0208 enterprise numbers must
+  // start with 0 or 1 and pass mod-97. Warning only — existing blocking
+  // VAT-02/R043 behaviour is unchanged.
+  for (const [rawVat, role] of [[data.supplierVat.value, "seller"], [data.customerVat.value, "buyer"]] as const) {
+    if (!rawVat.trim()) continue;
+    const enterprise = enterpriseNumber(rawVat);
+    if (/^\d{10}$/.test(enterprise) && !isValidBelgianEnterprise0208(enterprise)) {
+      issues.push(warn("PEPPOL-COMMON-R062", `${role} Belgian VAT number ${normalizeBeVat(rawVat)} / 0208 enterprise number ${enterprise} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1 whose last two digits pass the Belgian modulo-97 check. This is a warning now and becomes fatal in May 2027."));
+    }
   }
 
   if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) {
@@ -197,6 +209,20 @@ export function validateUblXml(xml: string): ValidationResult {
   }
   for (const endpoint of endpoints) {
     if (!isValidBeVat(`BE${endpoint}`)) issues.push(err("PEPPOL-COMMON-R043", `Belgian 0208 identifier ${endpoint} fails the mod-97 check.`, "Correct the enterprise number."));
+  }
+  // Additive R062 readiness warnings for UBL: Belgian VAT CompanyIDs and
+  // every 0208 identifier (EndpointID/CompanyID) starting 0/1 + mod-97.
+  const vatCompanyIds = [...trimmed.matchAll(/<cac:PartyTaxScheme\b[\s\S]*?<cbc:CompanyID\b[^>]*>([^<]+)<\/cbc:CompanyID>[\s\S]*?<\/cac:PartyTaxScheme>/gi)].map((m) => m[1].trim());
+  for (const vatId of vatCompanyIds) {
+    if (/^BE/i.test(vatId) && !isValidBelgianVatR062(vatId)) {
+      issues.push(warn("PEPPOL-COMMON-R062", `Belgian VAT number ${vatId} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1, without spaces or dots, whose last two digits pass modulo 97. Warning now, fatal in May 2027."));
+    }
+  }
+  const identifiers0208 = [...trimmed.matchAll(/<cbc:(?:EndpointID|CompanyID)\b[^>]*schemeID=["']0208["'][^>]*>([^<]+)<\/cbc:(?:EndpointID|CompanyID)>/gi)].map((m) => m[1].trim());
+  for (const identifier of [...new Set(identifiers0208)]) {
+    if (!isValidBelgianEnterprise0208(identifier)) {
+      issues.push(warn("PEPPOL-COMMON-R062", `Belgian 0208 enterprise number ${identifier} does not satisfy the R062 format/mod-97 check.`, "The 0208 enterprise number must be 10 digits starting with 0 or 1 and pass the Belgian modulo-97 check. Warning now, fatal in May 2027."));
+    }
   }
   if (/<(?:cbc:|cac:)[A-Za-z0-9]+(?:\s[^>]*)?\s*><\/(?:cbc:|cac:)[A-Za-z0-9]+>|<(?:cbc:|cac:)[A-Za-z0-9]+(?:\s[^>]*)?\s*\/>/i.test(trimmed)) {
     issues.push(err("PEPPOL-EN16931-R008", "XML contains an empty element.", "Peppol BIS forbids empty XML elements."));
