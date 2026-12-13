@@ -17,10 +17,10 @@ Klant
 Studio Nord SRL
 Rue de la Loi 24
 1000 Bruxelles
-BTW BE 9876.543.265
+BTW BE 0987.654.394
 
 Omschrijving                  Aantal   Prijs      BTW   Totaal
-Grafisch ontwerp website         1    1000.00    21%   1000.00
+Website graphic design         1    1000.00    21%   1000.00
 Hosting Q2 2026                  1     250.00    21%    250.00
 
 Subtotaal excl. BTW                           1250.00
