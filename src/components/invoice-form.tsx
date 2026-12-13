@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,10 +7,92 @@ import type { Confidence, InvoiceData, InvoiceField, InvoiceLine } from "@/lib/p
 import { t, type Lang } from "@/lib/peppol/i18n";
 import { cn } from "@/lib/utils";
 
+// Presentation copy only — extraction, validation and XML generation are untouched.
+const formCopy: Record<
+  Lang,
+  {
+    needsReview: (count: number) => string;
+    noReview: string;
+    reviewHint: string;
+    advanced: string;
+    advancedHint: string;
+    paymentIncluded: string;
+    allowance: string;
+    allowanceVat: string;
+    charge: string;
+    chargeVat: string;
+    prepaid: string;
+    rounding: string;
+    payment: string;
+    line: string;
+    removeLine: string;
+  }
+> = {
+  en: {
+    needsReview: (count) => `${count} field${count === 1 ? "" : "s"} need${count === 1 ? "s" : ""} review`,
+    noReview: "No fields flagged for review",
+    reviewHint: "Only medium/low-confidence fields are flagged. Unflagged fields were read with high confidence — still check the totals before preparing XML.",
+    advanced: "Advanced amounts & payment",
+    advancedHint: "Allowance, charge, prepaid, rounding and payment details. Open only if this invoice uses them.",
+    paymentIncluded: "Payment details were found on this invoice.",
+    allowance: "Document allowance",
+    allowanceVat: "Allowance VAT %",
+    charge: "Document charge",
+    chargeVat: "Charge VAT %",
+    prepaid: "Prepaid",
+    rounding: "Rounding",
+    payment: "Payment",
+    line: "Line",
+    removeLine: "Remove line",
+  },
+  fr: {
+    needsReview: (count) => `${count} champ${count === 1 ? "" : "s"} à vérifier`,
+    noReview: "Aucun champ signalé à vérifier",
+    reviewHint: "Seuls les champs de confiance moyenne/faible sont signalés. Les autres ont été lus avec une confiance élevée — vérifiez quand même les totaux avant de préparer le XML.",
+    advanced: "Montants avancés et paiement",
+    advancedHint: "Remise, frais, prépaiement, arrondi et détails de paiement. Ouvrez uniquement si cette facture les utilise.",
+    paymentIncluded: "Des détails de paiement ont été trouvés sur cette facture.",
+    allowance: "Remise du document",
+    allowanceVat: "TVA remise %",
+    charge: "Frais du document",
+    chargeVat: "TVA frais %",
+    prepaid: "Prépayé",
+    rounding: "Arrondi",
+    payment: "Paiement",
+    line: "Ligne",
+    removeLine: "Supprimer la ligne",
+  },
+  nl: {
+    needsReview: (count) => `${count} veld${count === 1 ? "" : "en"} ${count === 1 ? "moet" : "moeten"} worden gecontroleerd`,
+    noReview: "Geen velden gemarkeerd voor controle",
+    reviewHint: "Alleen velden met gemiddelde/lage betrouwbaarheid zijn gemarkeerd. Ongemarkeerde velden zijn met hoge betrouwbaarheid gelezen — controleer toch de totalen voordat u XML voorbereidt.",
+    advanced: "Geavanceerde bedragen & betaling",
+    advancedHint: "Korting, toeslag, vooruitbetaling, afronding en betalingsgegevens. Open alleen als deze factuur ze gebruikt.",
+    paymentIncluded: "Er zijn betalingsgegevens gevonden op deze factuur.",
+    allowance: "Documentkorting",
+    allowanceVat: "Btw korting %",
+    charge: "Documenttoeslag",
+    chargeVat: "Btw toeslag %",
+    prepaid: "Vooruitbetaald",
+    rounding: "Afronding",
+    payment: "Betaling",
+    line: "Regel",
+    removeLine: "Regel verwijderen",
+  },
+};
+
 function Conf({ c, lang }: { c: Confidence; lang: Lang }) {
-  const tone = c === "high" ? "ok" : c === "medium" ? "warn" : "danger";
-  const label = c === "high" ? t(lang, "conf_high") : c === "medium" ? t(lang, "conf_medium") : t(lang, "conf_low");
+  // High-confidence fields stay unflagged so medium/low badges stand out.
+  if (c === "high") return null;
+  const tone = c === "medium" ? "warn" : "danger";
+  const label = c === "medium" ? t(lang, "conf_medium") : t(lang, "conf_low");
   return <Badge tone={tone}>{label}</Badge>;
+}
+
+/** A value worth flagging on an optional field: present, and not a zero default. */
+function hasMeaningfulValue(field: InvoiceField): boolean {
+  const value = field.value.trim();
+  return value !== "" && Number(value.replace(",", ".")) !== 0;
 }
 
 function Field({
@@ -19,6 +102,7 @@ function Field({
   lang,
   type = "text",
   id,
+  optional = false,
 }: {
   label: string;
   field: InvoiceField;
@@ -26,12 +110,15 @@ function Field({
   lang: Lang;
   type?: string;
   id?: string;
+  /** Optional fields only get a confidence badge once they carry a meaningful value. */
+  optional?: boolean;
 }) {
+  const flagged = !optional || hasMeaningfulValue(field);
   return (
     <label className="grid gap-1" id={id ? `${id}-field` : undefined}>
       <span className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
         {label}
-        <Conf c={field.confidence} lang={lang} />
+        {flagged ? <Conf c={field.confidence} lang={lang} /> : null}
       </span>
       <Input
         id={id}
@@ -39,6 +126,23 @@ function Field({
         value={field.value}
         onChange={(e) => onChange({ value: e.target.value, confidence: "high" })}
       />
+    </label>
+  );
+}
+
+function LineField({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className={cn("grid min-w-0 gap-1", className)}>
+      <span className="text-[11px] font-medium leading-tight text-muted">{label}</span>
+      {children}
     </label>
   );
 }
@@ -60,8 +164,69 @@ export function InvoiceForm({
     onChange({ ...data, lines });
   };
 
+  const copy = formCopy[lang];
+
+  // Count only material medium/low fields: required fields even when empty,
+  // optional fields only once they carry a meaningful (non-zero) value.
+  const requiredKeys = [
+    "invoiceNumber", "issueDate", "currency", "supplierName", "supplierVat", "supplierStreet",
+    "supplierPostal", "supplierCity", "supplierCountry", "customerName", "customerVat",
+    "customerStreet", "customerPostal", "customerCity", "customerCountry",
+    "netAmount", "vatAmount", "payableAmount",
+  ] as const;
+  const optionalKeys = [
+    "dueDate", "documentAllowanceAmount", "documentAllowanceVatRate", "documentChargeAmount",
+    "documentChargeVatRate", "prepaidAmount", "roundingAmount",
+    "paymentMeansCode", "paymentAccount", "paymentReference",
+  ] as const;
+  const isFlagged = (field: InvoiceField) => field.confidence !== "high";
+  let reviewCount =
+    requiredKeys.filter((key) => isFlagged(data[key])).length +
+    optionalKeys.filter((key) => isFlagged(data[key]) && hasMeaningfulValue(data[key])).length;
+  // Buyer/order reference: at least one is required, so count the pair once.
+  if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) reviewCount += 1;
+  else if (isFlagged(data.buyerReference) && hasMeaningfulValue(data.buyerReference)) reviewCount += 1;
+  else if (isFlagged(data.orderReference) && hasMeaningfulValue(data.orderReference)) reviewCount += 1;
+  // Allowance/charge VAT rates and the payment account become required in context.
+  if (hasMeaningfulValue(data.documentAllowanceAmount) && !data.documentAllowanceVatRate.value.trim()) reviewCount += 1;
+  if (hasMeaningfulValue(data.documentChargeAmount) && !data.documentChargeVatRate.value.trim()) reviewCount += 1;
+  if (["30", "58"].includes(data.paymentMeansCode.value.trim()) && !data.paymentAccount.value.trim()) reviewCount += 1;
+
+  const hasPaymentDetails = Boolean(
+    data.paymentMeansCode.value.trim() || data.paymentAccount.value.trim() || data.paymentReference.value.trim(),
+  );
+  // Auto-open the advanced section only when amounts that affect the totals
+  // are present; payment details alone stay collapsed behind the summary.
+  const hasMaterialAdvanced = [
+    data.documentAllowanceAmount, data.documentAllowanceVatRate, data.documentChargeAmount,
+    data.documentChargeVatRate, data.prepaidAmount, data.roundingAmount,
+  ].some(hasMeaningfulValue);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  useEffect(() => {
+    if (hasMaterialAdvanced) setAdvancedOpen(true);
+  }, [hasMaterialAdvanced]);
+  useEffect(() => {
+    // A deep link to an advanced field must not land on a collapsed section.
+    const target = window.location.hash.slice(1);
+    if (/^invoice-field-(documentAllowance|documentCharge|prepaid|rounding|payment)/.test(target)) {
+      setAdvancedOpen(true);
+    }
+  }, []);
+
   return (
     <div className="invoice-form grid gap-6">
+      <div
+        role="status"
+        className={cn(
+          "rounded-xl border p-3",
+          reviewCount > 0 ? "border-border bg-elevated" : "border-border bg-accent-soft",
+        )}
+      >
+        <p className={cn("text-sm font-semibold", reviewCount > 0 ? "text-warn" : "text-accent")}>
+          {reviewCount > 0 ? copy.needsReview(reviewCount) : copy.noReview}
+        </p>
+        <p className="mt-1 text-xs text-muted">{copy.reviewHint}</p>
+      </div>
       <section className="grid gap-3">
         <h3 className="text-sm font-medium">{t(lang, "f_invoice")}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -79,9 +244,9 @@ export function InvoiceForm({
           </label>
           <Field id="invoice-field-currency" label={t(lang, "f_currency")} field={data.currency} lang={lang} onChange={(f) => set("currency", f)} />
           <Field id="invoice-field-issueDate" label={t(lang, "f_issue")} field={data.issueDate} lang={lang} type="date" onChange={(f) => set("issueDate", f)} />
-          <Field id="invoice-field-dueDate" label={t(lang, "f_due")} field={data.dueDate} lang={lang} type="date" onChange={(f) => set("dueDate", f)} />
-          <Field id="invoice-field-buyerReference" label={t(lang, "f_buyer_ref")} field={data.buyerReference} lang={lang} onChange={(f) => set("buyerReference", f)} />
-          <Field id="invoice-field-orderReference" label={t(lang, "f_order_ref")} field={data.orderReference} lang={lang} onChange={(f) => set("orderReference", f)} />
+          <Field id="invoice-field-dueDate" label={t(lang, "f_due")} field={data.dueDate} lang={lang} type="date" optional onChange={(f) => set("dueDate", f)} />
+          <Field id="invoice-field-buyerReference" label={t(lang, "f_buyer_ref")} field={data.buyerReference} lang={lang} optional={Boolean(data.buyerReference.value.trim() || data.orderReference.value.trim())} onChange={(f) => set("buyerReference", f)} />
+          <Field id="invoice-field-orderReference" label={t(lang, "f_order_ref")} field={data.orderReference} lang={lang} optional onChange={(f) => set("orderReference", f)} />
         </div>
       </section>
 
@@ -116,23 +281,36 @@ export function InvoiceForm({
           <Field id="invoice-field-netAmount" label={t(lang, "f_net")} field={data.netAmount} lang={lang} onChange={(f) => set("netAmount", f)} />
           <Field id="invoice-field-vatAmount" label={t(lang, "f_vatamt")} field={data.vatAmount} lang={lang} onChange={(f) => set("vatAmount", f)} />
           <Field id="invoice-field-payableAmount" label={t(lang, "f_payable")} field={data.payableAmount} lang={lang} onChange={(f) => set("payableAmount", f)} />
-          <Field id="invoice-field-documentAllowanceAmount" label="Document allowance" field={data.documentAllowanceAmount} lang={lang} onChange={(f) => set("documentAllowanceAmount", f)} />
-          <Field id="invoice-field-documentAllowanceVatRate" label="Allowance VAT %" field={data.documentAllowanceVatRate} lang={lang} onChange={(f) => set("documentAllowanceVatRate", f)} />
-          <Field id="invoice-field-documentChargeAmount" label="Document charge" field={data.documentChargeAmount} lang={lang} onChange={(f) => set("documentChargeAmount", f)} />
-          <Field id="invoice-field-documentChargeVatRate" label="Charge VAT %" field={data.documentChargeVatRate} lang={lang} onChange={(f) => set("documentChargeVatRate", f)} />
-          <Field id="invoice-field-prepaidAmount" label="Prepaid" field={data.prepaidAmount} lang={lang} onChange={(f) => set("prepaidAmount", f)} />
-          <Field id="invoice-field-roundingAmount" label="Rounding" field={data.roundingAmount} lang={lang} onChange={(f) => set("roundingAmount", f)} />
         </div>
       </section>
 
-      <section className="grid gap-3">
-        <h3 className="text-sm font-medium">Payment</h3>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Field id="invoice-field-paymentMeansCode" label={t(lang, "f_payment_means")} field={data.paymentMeansCode} lang={lang} onChange={(f) => set("paymentMeansCode", f)} />
-          <Field id="invoice-field-paymentAccount" label={t(lang, "f_payment_account")} field={data.paymentAccount} lang={lang} onChange={(f) => set("paymentAccount", f)} />
-          <Field id="invoice-field-paymentReference" label={t(lang, "f_payment_ref")} field={data.paymentReference} lang={lang} onChange={(f) => set("paymentReference", f)} />
+      <details
+        className="rounded-xl border border-border bg-elevated p-4"
+        open={advancedOpen}
+        onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}
+      >
+        <summary className="cursor-pointer text-sm font-medium">
+          {copy.advanced}
+          <span className="mt-1 block text-xs font-normal text-muted">
+            {copy.advancedHint}
+            {hasPaymentDetails ? ` ${copy.paymentIncluded}` : ""}
+          </span>
+        </summary>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Field id="invoice-field-documentAllowanceAmount" label={copy.allowance} field={data.documentAllowanceAmount} lang={lang} optional onChange={(f) => set("documentAllowanceAmount", f)} />
+          <Field id="invoice-field-documentAllowanceVatRate" label={copy.allowanceVat} field={data.documentAllowanceVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentAllowanceAmount)} onChange={(f) => set("documentAllowanceVatRate", f)} />
+          <Field id="invoice-field-documentChargeAmount" label={copy.charge} field={data.documentChargeAmount} lang={lang} optional onChange={(f) => set("documentChargeAmount", f)} />
+          <Field id="invoice-field-documentChargeVatRate" label={copy.chargeVat} field={data.documentChargeVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentChargeAmount)} onChange={(f) => set("documentChargeVatRate", f)} />
+          <Field id="invoice-field-prepaidAmount" label={copy.prepaid} field={data.prepaidAmount} lang={lang} optional onChange={(f) => set("prepaidAmount", f)} />
+          <Field id="invoice-field-roundingAmount" label={copy.rounding} field={data.roundingAmount} lang={lang} optional onChange={(f) => set("roundingAmount", f)} />
         </div>
-      </section>
+        <h3 className="mb-3 mt-5 text-sm font-medium">{copy.payment}</h3>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Field id="invoice-field-paymentMeansCode" label={t(lang, "f_payment_means")} field={data.paymentMeansCode} lang={lang} optional onChange={(f) => set("paymentMeansCode", f)} />
+          <Field id="invoice-field-paymentAccount" label={t(lang, "f_payment_account")} field={data.paymentAccount} lang={lang} optional={!["30", "58"].includes(data.paymentMeansCode.value.trim())} onChange={(f) => set("paymentAccount", f)} />
+          <Field id="invoice-field-paymentReference" label={t(lang, "f_payment_ref")} field={data.paymentReference} lang={lang} optional onChange={(f) => set("paymentReference", f)} />
+        </div>
+      </details>
 
       <section id="invoice-lines" className="grid gap-3">
         <div className="flex items-center justify-between">
@@ -161,23 +339,37 @@ export function InvoiceForm({
               key={i}
               className={cn("invoice-line-row grid min-w-0 gap-2 rounded-lg border border-border bg-elevated p-3")}
             >
-              <Input
-                className="invoice-line-description"
-                value={line.description}
-                placeholder={t(lang, "f_desc")}
-                onChange={(e) => setLine(i, { description: e.target.value })}
-              />
-              <Input value={line.quantity} aria-label={t(lang, "f_qty")} onChange={(e) => setLine(i, { quantity: e.target.value })} />
-              <Input value={line.unitCode} aria-label={t(lang, "f_unit_code")} onChange={(e) => setLine(i, { unitCode: e.target.value.toUpperCase() })} />
-              <Input value={line.unitPrice} aria-label={t(lang, "f_unit")} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
-              <Input value={line.baseQuantity} aria-label={t(lang, "f_base_qty")} onChange={(e) => setLine(i, { baseQuantity: e.target.value })} />
-              <Input value={line.vatRate} aria-label={t(lang, "f_rate")} onChange={(e) => setLine(i, { vatRate: e.target.value })} />
-              <Input value={line.lineTotal} aria-label={t(lang, "f_line")} onChange={(e) => setLine(i, { lineTotal: e.target.value })} />
+              <LineField label={`${copy.line} ${i + 1} · ${t(lang, "f_desc")}`} className="invoice-line-description">
+                <Input
+                  value={line.description}
+                  placeholder={t(lang, "f_desc")}
+                  onChange={(e) => setLine(i, { description: e.target.value })}
+                />
+              </LineField>
+              <LineField label={t(lang, "f_qty")}>
+                <Input value={line.quantity} aria-label={t(lang, "f_qty")} onChange={(e) => setLine(i, { quantity: e.target.value })} />
+              </LineField>
+              <LineField label={t(lang, "f_unit_code")}>
+                <Input value={line.unitCode} aria-label={t(lang, "f_unit_code")} onChange={(e) => setLine(i, { unitCode: e.target.value.toUpperCase() })} />
+              </LineField>
+              <LineField label={t(lang, "f_unit")}>
+                <Input value={line.unitPrice} aria-label={t(lang, "f_unit")} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
+              </LineField>
+              <LineField label={t(lang, "f_base_qty")}>
+                <Input value={line.baseQuantity} aria-label={t(lang, "f_base_qty")} onChange={(e) => setLine(i, { baseQuantity: e.target.value })} />
+              </LineField>
+              <LineField label={t(lang, "f_rate")}>
+                <Input value={line.vatRate} aria-label={t(lang, "f_rate")} onChange={(e) => setLine(i, { vatRate: e.target.value })} />
+              </LineField>
+              <LineField label={t(lang, "f_line")}>
+                <Input value={line.lineTotal} aria-label={t(lang, "f_line")} onChange={(e) => setLine(i, { lineTotal: e.target.value })} />
+              </LineField>
               <button
                 type="button"
-                className="invoice-line-remove grid size-11 place-items-center text-muted hover:text-danger"
+                className="invoice-line-remove grid size-11 place-items-center self-end text-muted hover:text-danger"
                 onClick={() => onChange({ ...data, lines: data.lines.filter((_, idx) => idx !== i) })}
-                aria-label="Remove line"
+                aria-label={`${copy.removeLine} ${i + 1}`}
+                title={`${copy.removeLine} ${i + 1}`}
               >
                 <Trash2 className="size-4" />
               </button>

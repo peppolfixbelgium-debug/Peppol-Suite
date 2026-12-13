@@ -1,39 +1,55 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth/local";
-import { LANGS, t, type MsgKey } from "@/lib/peppol/i18n";
+import { LANGS, t, type Lang, type MsgKey } from "@/lib/peppol/i18n";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAppMode, type AppMode } from "@/lib/peppol/app-mode";
 
-const NAV: { to: string; key: MsgKey }[] = [
-  { to: "/", key: "nav_home" },
+// Primary navigation stays focused on the core product journeys.
+// Everything else (home/product, readiness, accountant workspace, admin
+// tools, account, workspace mode) lives in the secondary/account menu
+// on desktop and in the "More" section of the mobile menu.
+const PRIMARY_NAV: { to: string; key: MsgKey }[] = [
   { to: "/converter", key: "nav_convert" },
-  { to: "/validate", key: "nav_validate" },
-  { to: "/readiness", key: "nav_validate" },
   { to: "/bulk", key: "nav_bulk" },
-  { to: "/workspace", key: "nav_bulk" },
+  { to: "/validate", key: "nav_validate" },
   { to: "/pricing", key: "nav_pricing" },
 ];
 
-function navLabel(lang: (typeof LANGS)[number], to: string, key: MsgKey) {
+const SECONDARY_NAV: { to: string; key: MsgKey }[] = [
+  { to: "/", key: "nav_home" },
+  { to: "/readiness", key: "nav_validate" },
+  { to: "/workspace", key: "nav_bulk" },
+];
+
+function navLabel(lang: Lang, to: string, key: MsgKey) {
   if (to === "/readiness") return lang === "fr" ? "Préparation" : lang === "nl" ? "Gereedheid" : "Readiness";
   if (to === "/workspace") return lang === "fr" ? "Cabinet" : lang === "nl" ? "Kantoor" : "Workspace";
   return t(lang, key);
 }
 
-function visibleNav(mode: AppMode, user: ReturnType<typeof useAuth.getState>["user"]) {
-  if (!user) return NAV.filter((item) => item.to !== "/workspace");
-  if (mode === "accountant") return NAV;
-  return NAV.filter((item) => item.to !== "/workspace");
+function moreLabel(lang: Lang) {
+  return lang === "fr" ? "Plus" : lang === "nl" ? "Meer" : "More";
 }
 
-function LanguagePicker({ lang, setLang, mobile = false }: { lang: (typeof LANGS)[number]; setLang: (lang: (typeof LANGS)[number]) => void; mobile?: boolean }) {
+function accountLabel(lang: Lang) {
+  return lang === "fr" ? "Compte" : "Account";
+}
+
+function secondaryNav(mode: AppMode, user: ReturnType<typeof useAuth.getState>["user"]) {
+  // The accountant workspace is only relevant to signed-in users in
+  // accountant mode; other secondary destinations are always available.
+  if (!user || mode !== "accountant") return SECONDARY_NAV.filter((item) => item.to !== "/workspace");
+  return SECONDARY_NAV;
+}
+
+function LanguagePicker({ lang, setLang, mobile = false }: { lang: Lang; setLang: (lang: Lang) => void; mobile?: boolean }) {
   return (
     <div className={cn("items-center rounded-full border border-border bg-elevated p-0.5", mobile ? "flex lg:hidden" : "hidden lg:flex")} aria-label="Language">
-      {LANGS.map((l) => <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l} className={cn("rounded-full px-2 py-1 text-[11px] font-medium uppercase leading-none", lang === l ? "bg-accent text-accent-fg" : "text-muted hover:text-fg")}>{l}</button>)}
+      {LANGS.map((l) => <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l} className={cn("grid min-h-10 min-w-10 place-items-center rounded-full px-2 text-[11px] font-medium uppercase leading-none", lang === l ? "bg-accent text-accent-fg" : "text-muted hover:text-fg")}>{l}</button>)}
     </div>
   );
 }
@@ -42,7 +58,7 @@ function ModeSwitch({ mode, chooseMode }: { mode: AppMode; chooseMode: (mode: Ap
   return (
     <div className="flex items-center rounded-full border border-border bg-elevated p-0.5">
       {(["simple", "accountant"] as const).map((value) => (
-        <button key={value} type="button" aria-pressed={mode === value} onClick={() => chooseMode(value)} className={cn("rounded-full px-2.5 py-1 text-[11px] font-semibold", mode === value ? "bg-accent text-accent-fg" : "text-muted hover:text-fg")}>
+        <button key={value} type="button" aria-pressed={mode === value} onClick={() => chooseMode(value)} className={cn("min-h-10 flex-1 rounded-full px-3 text-[11px] font-semibold", mode === value ? "bg-accent text-accent-fg" : "text-muted hover:text-fg")}>
           {value === "simple" ? "Simple" : "Accountant"}
         </button>
       ))}
@@ -51,18 +67,24 @@ function ModeSwitch({ mode, chooseMode }: { mode: AppMode; chooseMode: (mode: Ap
 }
 
 function ModeChooser({ chooseMode }: { chooseMode: (mode: AppMode) => void }) {
+  const lang = usePrefs((s) => s.lang);
+  const copy = {
+    en: { title: "How would you like to use Peppol Suite?", sub: "Choose your starting experience. You can switch modes anytime.", simple: "Process single or bulk invoices quickly.", accountant: "Accountant / Firm", accountantSub: "Manage multiple clients and their invoice workflow." },
+    fr: { title: "Comment souhaitez-vous utiliser Peppol Suite ?", sub: "Choisissez votre expérience de départ. Vous pourrez changer de mode à tout moment.", simple: "Traitez rapidement des factures uniques ou en lot.", accountant: "Comptable / Cabinet", accountantSub: "Gérez plusieurs clients et leur flux de factures." },
+    nl: { title: "Hoe wilt u Peppol Suite gebruiken?", sub: "Kies uw start-ervaring. U kunt op elk moment van modus wisselen.", simple: "Verwerk snel afzonderlijke of bulkfacturen.", accountant: "Accountant / Kantoor", accountantSub: "Beheer meerdere klanten en hun factuurworkflow." },
+  }[lang];
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-fg/40 p-4">
       <section role="dialog" aria-modal="true" aria-labelledby="mode-title" className="w-full max-w-lg rounded-2xl border border-border bg-elevated p-6 shadow-soft">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Peppol Suite</p>
-        <h2 id="mode-title" className="mt-2 font-display text-3xl">How would you like to use Peppol Suite?</h2>
-        <p className="mt-2 text-sm text-muted">Choose your starting experience. You can switch modes anytime.</p>
+        <h2 id="mode-title" className="mt-2 font-display text-3xl">{copy.title}</h2>
+        <p className="mt-2 text-sm text-muted">{copy.sub}</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <button type="button" onClick={() => chooseMode("simple")} className="rounded-2xl border border-border bg-surface p-5 text-left hover:border-accent">
-            <p className="font-display text-xl">Simple</p><p className="mt-2 text-sm text-muted">Process single or bulk invoices quickly.</p>
+          <button type="button" onClick={() => chooseMode("simple")} className="min-h-11 rounded-2xl border border-border bg-surface p-5 text-left hover:border-accent">
+            <p className="font-display text-xl">Simple</p><p className="mt-2 text-sm text-muted">{copy.simple}</p>
           </button>
-          <button type="button" onClick={() => chooseMode("accountant")} className="rounded-2xl border border-border bg-surface p-5 text-left hover:border-accent">
-            <p className="font-display text-xl">Accountant / Firm</p><p className="mt-2 text-sm text-muted">Manage multiple clients and their invoice workflow.</p>
+          <button type="button" onClick={() => chooseMode("accountant")} className="min-h-11 rounded-2xl border border-border bg-surface p-5 text-left hover:border-accent">
+            <p className="font-display text-xl">{copy.accountant}</p><p className="mt-2 text-sm text-muted">{copy.accountantSub}</p>
           </button>
         </div>
       </section>
@@ -73,16 +95,60 @@ function ModeChooser({ chooseMode }: { chooseMode: (mode: AppMode) => void }) {
 function AuthSlot() {
   const { user, hydrated } = useAuth();
   const lang = usePrefs((s) => s.lang);
-  if (!hydrated) return <div className="h-9 w-24 animate-pulse rounded-md bg-accent-soft" />;
-  if (!user) return <Button asChild variant="outline" size="sm"><Link to="/login">{t(lang, "nav_login")}</Link></Button>;
+  if (!hydrated) return <div className="h-11 w-24 animate-pulse rounded-md bg-accent-soft" />;
+  if (!user) return <Button asChild variant="outline"><Link to="/login">{t(lang, "nav_login")}</Link></Button>;
   return (
     <div className="flex items-center gap-3">
-      <Link to="/dashboard" className="app-account-link inline-flex items-center rounded-full border border-border bg-elevated px-3 py-2 text-xs font-semibold text-fg hover:border-accent">{lang === "fr" ? "Compte" : lang === "nl" ? "Account" : "Account"}</Link>
-      {user.role === "admin" ? <></> : null}
       <span className="app-user-identity hidden max-w-32 truncate text-xs text-muted 2xl:inline">{user.name || user.email}</span>
-      <button type="button" className="flex shrink-0 items-center gap-1.5 border-l border-border pl-3 text-sm font-medium text-muted hover:text-fg" onClick={() => useAuth.getState().signOut()}>
+      <button type="button" className="flex min-h-11 shrink-0 items-center gap-1.5 border-l border-border pl-3 text-sm font-medium text-muted hover:text-fg" onClick={() => useAuth.getState().signOut()}>
         <LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}
       </button>
+    </div>
+  );
+}
+
+// Secondary / account menu (desktop, xl and up). Holds the destinations
+// that are not part of the primary Convert/Bulk/Validate/Pricing nav:
+// product home, readiness, the accountant workspace, admin tools, the
+// account page and the workspace-mode switch.
+function MoreMenu({ lang, pathname, mode, chooseMode }: { lang: Lang; pathname: string; mode: AppMode; chooseMode: (mode: AppMode) => void }) {
+  const user = useAuth((s) => s.user);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  const items = secondaryNav(mode, user);
+  const itemClass = (to: string) => cn("flex min-h-11 items-center rounded-lg px-3 text-sm whitespace-nowrap", pathname === to ? "bg-accent-soft font-medium text-accent" : "text-fg hover:bg-accent-soft");
+  return (
+    <div
+      className="relative"
+      onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+    >
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border bg-elevated px-3 text-sm font-medium text-fg hover:border-accent"
+      >
+        {user ? accountLabel(lang) : moreLabel(lang)}
+        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      {open ? (
+        <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 rounded-2xl border border-border bg-elevated p-2 shadow-soft">
+          <nav aria-label={moreLabel(lang)} className="flex flex-col">
+            {items.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={itemClass(item.to)}>{navLabel(lang, item.to, item.key)}</Link>)}
+            {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className={itemClass("/dashboard")}>{accountLabel(lang)}</Link> : null}
+            {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className={itemClass("/command-center")}>Command Center</Link> : null}
+            {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className={itemClass("/crm")}>CRM</Link> : null}
+          </nav>
+          {user ? (
+            <div className="mt-2 border-t border-border px-1 pb-1 pt-3">
+              <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Mode de travail" : lang === "nl" ? "Werkmodus" : "Workspace mode"}</p>
+              <ModeSwitch mode={mode} chooseMode={chooseMode} />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -99,8 +165,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const { mode, chosen, chooseMode } = useAppMode();
 
   useEffect(() => { hydrate(); }, [hydrate]);
+  useEffect(() => { setOpen(false); }, [pathname]);
 
-  const links = visibleNav(mode, user);
+  const secondary = secondaryNav(mode, user);
   const handleMobileSignOut = () => { useAuth.getState().signOut(); setOpen(false); };
 
   return (
@@ -112,11 +179,10 @@ export function Shell({ children }: { children: ReactNode }) {
             <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
             <img src="/logo-dark.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-dark"/>
           </Link>
-          <nav aria-label="Primary navigation" className="app-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
-            {links.map((item) => <Link key={item.to} to={item.to} className={cn("rounded-md px-3 py-2 text-sm whitespace-nowrap", pathname === item.to ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
-            {user?.role === "admin" ? <span className="app-nav-divider" aria-hidden="true" /> : null}
-            {user?.role === "admin" ? <Link to="/command-center" className={cn("rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap", pathname === "/command-center" ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>Command Center</Link> : null}
-            {user?.role === "admin" ? <Link to="/crm" className={cn("rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap", pathname === "/crm" ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>CRM</Link> : null}
+          {/* Desktop nav and the hamburger share the xl breakpoint, so
+              exactly one of them is visible at any width. */}
+          <nav aria-label="Primary navigation" className="app-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex">
+            {PRIMARY_NAV.map((item) => <Link key={item.to} to={item.to} className={cn("inline-flex min-h-11 items-center rounded-md px-3 text-sm whitespace-nowrap", pathname === item.to ? "bg-accent-soft text-accent" : "text-muted hover:text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
           </nav>
           <div className="app-header-actions ml-auto flex min-w-0 shrink-0 items-center gap-1 sm:gap-2">
             <LanguagePicker lang={lang} setLang={setLang} mobile />
@@ -124,22 +190,24 @@ export function Shell({ children }: { children: ReactNode }) {
             <button aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-elevated sm:size-11">
               {theme === "dark" ? <Sun className="size-4"/> : <Moon className="size-4"/>}
             </button>
-            {user ? <div className="hidden xl:flex"><ModeSwitch mode={mode} chooseMode={chooseMode} /></div> : null}
+            <div className="hidden xl:block"><MoreMenu lang={lang} pathname={pathname} mode={mode} chooseMode={chooseMode} /></div>
             <div className="hidden xl:block"><AuthSlot/></div>
-            {!user ? <Link to="/login" className="inline-flex max-[380px]:hidden xl:hidden items-center rounded-md px-2 py-2 text-xs font-medium text-accent hover:bg-accent-soft">{t(lang, "nav_login")}</Link> : null}
+            {!user ? <Link to="/login" className="inline-flex max-[380px]:hidden xl:hidden min-h-11 items-center rounded-md px-2 text-xs font-medium text-accent hover:bg-accent-soft">{t(lang, "nav_login")}</Link> : null}
             <button className="grid size-10 shrink-0 place-items-center rounded-md border border-border xl:hidden sm:size-11" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>{open ? <X className="size-4"/> : <Menu className="size-4"/>}</button>
           </div>
         </div>
         {open ? (
           <div className="border-t border-border px-4 py-3 xl:hidden">
             <div className="mx-auto flex max-w-6xl flex-col gap-1">
-              {user ? <div className="rounded-xl border border-border bg-surface p-2"><p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">Workspace mode</p><ModeSwitch mode={mode} chooseMode={(next) => { chooseMode(next); setOpen(false); }} /></div> : null}
-              {!user ? <Link to="/login" onClick={() => setOpen(false)} className="rounded-md bg-accent-soft px-3 py-3 text-sm font-semibold text-accent">{t(lang, "nav_login")}</Link> : null}
-              {links.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("rounded-md px-3 py-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
-              {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm">Account</Link> : null}
-              {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Command Center</Link> : null}
-              {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-medium text-accent">Internal CRM</Link> : null}
-              {user ? <button type="button" onClick={handleMobileSignOut} className="mt-1 flex w-full items-center gap-2 border-t border-border px-3 py-3 text-left text-sm text-muted hover:text-fg"><LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}</button> : null}
+              {user ? <div className="rounded-xl border border-border bg-surface p-2"><p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Mode de travail" : lang === "nl" ? "Werkmodus" : "Workspace mode"}</p><ModeSwitch mode={mode} chooseMode={(next) => { chooseMode(next); setOpen(false); }} /></div> : null}
+              {!user ? <Link to="/login" onClick={() => setOpen(false)} className="rounded-md bg-accent-soft flex min-h-11 items-center px-3 text-sm font-semibold text-accent">{t(lang,"nav_login")}</Link> : null}
+              {PRIMARY_NAV.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 items-center rounded-md px-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
+              <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted">{moreLabel(lang)}</p>
+              {secondary.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 items-center rounded-md px-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
+              {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm">{accountLabel(lang)}</Link> : null}
+              {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-accent">Command Center</Link> : null}
+              {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-accent">Internal CRM</Link> : null}
+              {user ? <button type="button" onClick={handleMobileSignOut} className="mt-1 flex min-h-11 w-full items-center gap-2 border-t border-border px-3 text-left text-sm text-muted hover:text-fg"><LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}</button> : null}
             </div>
           </div>
         ) : null}
@@ -162,6 +230,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <nav className="footer-link-list" aria-label="Product">
                   <Link to="/converter">{t(lang, "nav_convert")}</Link>
                   <Link to="/bulk">{t(lang, "nav_bulk")}</Link>
+                  <Link to="/validate">{t(lang, "nav_validate")}</Link>
                   <Link to="/pricing">{t(lang, "nav_pricing")}</Link>
                 </nav>
               </div>

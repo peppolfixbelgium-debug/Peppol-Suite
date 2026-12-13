@@ -1,9 +1,9 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, CreditCard, Download, FileClock, LogOut, ShieldCheck, Sparkles, Trash2, UserRound, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, CreditCard, Download, FileClock, LogOut, ShieldCheck, Sparkles, Trash2, UserRound, X, Zap } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { deleteConversionHistory, listConversions, type ConversionRow } from "@/lib/peppol/conversions";
 import { PRICING } from "@/lib/peppol/pricing";
-import { t } from "@/lib/peppol/i18n";
+import { t, type Lang } from "@/lib/peppol/i18n";
 import { pageText } from "@/lib/peppol/page-copy";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,31 @@ function escapeCsv(value: string): string { return `"${value.replaceAll('"', '""
 function exportConversions(rows: ConversionRow[]) { const header = ["invoice_id", "supplier", "customer", "total", "currency", "status", "issue_count", "created_at"]; const body = rows.map((row) => [row.invoice_id,row.supplier,row.customer,row.total,row.currency,row.status,String(row.issue_count),row.created_at].map(escapeCsv).join(",")); const csv = [header.join(","), ...body].join("\n"); const blob = new Blob([csv], { type: "text/csv;charset=utf-8" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "peppol-suite-conversion-history.csv"; anchor.click(); URL.revokeObjectURL(url); }
 function planName(planId: string): string { if (planId === "business") return "Business"; if (planId === "pro" || planId === "paid") return "Pro"; return "Free"; }
 function planDetails(planId: string) { return PRICING.tiers.find((tier) => tier.id === planId) ?? PRICING.tiers[0]; }
+const LOCALES: Record<Lang, string> = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" };
+function statusLabel(lang: Lang, row: ConversionRow): string {
+  if (row.status === "ok" && Number(row.issue_count ?? 0) === 0) return lang === "fr" ? "Prêt" : lang === "nl" ? "Klaar" : "Ready";
+  if (row.status === "issues" || Number(row.issue_count ?? 0) > 0) return lang === "fr" ? "À vérifier" : lang === "nl" ? "Te controleren" : "Needs review";
+  return row.status;
+}
+function statusTone(row: ConversionRow): string {
+  if (row.status === "ok" && Number(row.issue_count ?? 0) === 0) return "border-ok/40 text-ok";
+  if (row.status === "issues" || Number(row.issue_count ?? 0) > 0) return "border-danger/40 text-danger";
+  return "";
+}
+function formatRowDate(lang: Lang, value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: "medium" }).format(date);
+}
+function formatRowTotal(lang: Lang, row: ConversionRow): string {
+  const amount = Number(row.total);
+  if (!row.total || Number.isNaN(amount)) return row.total || "—";
+  try {
+    return new Intl.NumberFormat(LOCALES[lang], { style: "currency", currency: row.currency || "EUR" }).format(amount);
+  } catch {
+    return `${row.currency} ${row.total}`.trim();
+  }
+}
 function UsageCard({ label, used, limit, remainingLabel }: { label: string; used: number; limit: number; remainingLabel: string }) {
   const remaining = Math.max(0, limit - used);
   const percent = limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
@@ -60,11 +85,11 @@ function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string
 
 function Dashboard() {
   const lang = usePrefs((s) => s.lang); const tx = (key: string) => pageText(lang, key); const { user, hydrated, signOut } = useAuth(); const navigate = useNavigate();
-  const [rows, setRows] = useState<ConversionRow[]>([]); const [historyFilter, setHistoryFilter] = useState<"all" | "review" | "ready">("all"); const [usage, setUsage] = useState<Usage | null>(null); const [deleting, setDeleting] = useState(false); const [signingOut, setSigningOut] = useState(false); const [daysUntilReset, setDaysUntilReset] = useState(1);
+  const [rows, setRows] = useState<ConversionRow[]>([]); const [historyFilter, setHistoryFilter] = useState<"all" | "review" | "ready">("all"); const [usage, setUsage] = useState<Usage | null>(null); const [deleting, setDeleting] = useState(false); const [confirmingDelete, setConfirmingDelete] = useState(false); const [actionError, setActionError] = useState<string | null>(null); const [signingOut, setSigningOut] = useState(false); const [daysUntilReset, setDaysUntilReset] = useState(1);
   useEffect(() => { if (!user) return; void listConversions().then(setRows).catch(() => setRows([])); void fetch("/api/usage", { credentials: "include" }).then(async (response) => { if (!response.ok) throw new Error("Unable to load usage."); return response.json() as Promise<Usage>; }).then(setUsage).catch(() => setUsage(null)); }, [user]);
   useEffect(() => { const updateResetCountdown = () => { const now = new Date(); const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1); setDaysUntilReset(Math.max(1, Math.ceil((nextMonth.getTime() - now.getTime()) / 86400000))); }; updateResetCountdown(); const timer = window.setInterval(updateResetCountdown, 60000); return () => window.clearInterval(timer); }, []);
-  async function handleDeleteHistory() { if (!window.confirm(lang === "fr" ? "Supprimer votre historique de conversion ?" : lang === "nl" ? "Uw conversiegeschiedenis verwijderen?" : "Delete your conversion history?")) return; setDeleting(true); try { await deleteConversionHistory(); setRows([]); } catch (error) { window.alert(error instanceof Error ? error.message : tx("delete_error")); } finally { setDeleting(false); } }
-  async function handleSignOut() { setSigningOut(true); try { await signOut(); await navigate({ to: "/" }); } catch (error) { window.alert(error instanceof Error ? error.message : tx("signout_error")); } finally { setSigningOut(false); } }
+  async function handleDeleteHistory() { setDeleting(true); setActionError(null); try { await deleteConversionHistory(); setRows([]); setConfirmingDelete(false); } catch (error) { setConfirmingDelete(false); setActionError(error instanceof Error ? error.message : `${tx("delete_error")}`); } finally { setDeleting(false); } }
+  async function handleSignOut() { setSigningOut(true); setActionError(null); try { await signOut(); await navigate({ to: "/" }); } catch (error) { setActionError(error instanceof Error ? error.message : `${tx("signout_error")}`); } finally { setSigningOut(false); } }
 const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.status === "issues"); const visibleRows = historyFilter === "review" ? reviewRows : historyFilter === "ready" ? rows.filter((row) => Number(row.issue_count ?? 0) === 0 && row.status !== "issues") : rows; const displayPlan = user ? tx(planName(user.planId).toLowerCase()) : tx("free"); const tier = useMemo(() => user ? planDetails(user.planId) : PRICING.tiers[0], [user]); const hasUsedSomething = Boolean(usage && (usage.conversions.used > 0 || usage.bulk.used > 0)); const isFree = user?.planId === "free" || user?.planId === undefined;
    if (!hydrated) return <main className="page-frame"><div className="h-48 animate-pulse rounded-3xl border border-border bg-surface" /></main>;
    if (!user) return <main className="access-screen"><section className="access-screen-card"><div className="crm-empty-symbol mx-auto"><UserRound className="size-6" /></div><h1 className="mt-5 font-display text-3xl">{t(lang, "login_title")}</h1><p className="mt-2 text-muted">{t(lang, "login_sub")}</p><Button asChild className="mt-6"><Link to="/login">{t(lang, "nav_login")}</Link></Button></section></main>;
@@ -162,10 +187,10 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
      <section className="account-section" id="history">
        <div className="flex flex-wrap items-start justify-between gap-3">
          <div className="account-card-head"><div className="account-icon-shell"><FileClock className="size-5" /></div><div><h2 className="account-panel-title">{tx("history")}</h2><p className="account-panel-subtitle">{tx("history_sub")}</p></div></div>
-         <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" onClick={() => exportConversions(rows)} disabled={!rows.length}><Download className="size-4" />{tx("export")}</Button><Button type="button" variant="outline" size="sm" onClick={handleDeleteHistory} disabled={deleting || !rows.length}><Trash2 className="size-4" />{deleting ? tx("deleting") : tx("delete")}</Button></div>
+         <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" onClick={() => exportConversions(rows)} disabled={!rows.length}><Download className="size-4" />{tx("export")}</Button><Button type="button" variant="outline" size="sm" onClick={() => setConfirmingDelete(true)} disabled={deleting || !rows.length}><Trash2 className="size-4" />{deleting ? tx("deleting") : tx("delete")}</Button></div>
        </div>
        <div className="mt-4 flex flex-wrap gap-2"><Button type="button" size="sm" variant={historyFilter === "all" ? "default" : "outline"} onClick={() => setHistoryFilter("all")}>{tx("all")}</Button><Button type="button" size="sm" variant={historyFilter === "review" ? "default" : "outline"} onClick={() => setHistoryFilter("review")}>{tx("needs_review")}</Button><Button type="button" size="sm" variant={historyFilter === "ready" ? "default" : "outline"} onClick={() => setHistoryFilter("ready")}>{tx("ready")}</Button></div>
-       {visibleRows.length ? <div className="account-table-wrap mt-4"><table className="w-full text-sm"><thead><tr className="border-b border-border text-left text-muted"><th className="px-3 py-3">{tx("invoice")}</th><th className="px-3 py-3">{tx("customer")}</th><th className="px-3 py-3">{tx("status")}</th></tr></thead><tbody>{visibleRows.map((row) => <tr key={row.id} className="border-b border-border"><td className="px-3 py-3 font-mono text-xs">{row.invoice_id}</td><td className="px-3 py-3">{row.customer || tx("unknown_client")}</td><td className="px-3 py-3"><span className="crm-stage-pill" data-stage={row.status}>{row.status}</span></td></tr>)}</tbody></table></div> : <div className="crm-empty-state mt-4"><div className="crm-empty-symbol"><FileClock className="size-5" /></div><p className="mt-3 font-semibold">{tx("no_history")}</p><p className="mt-1 max-w-md text-sm text-muted">{tx("history_sub")}</p></div>}
+       {visibleRows.length ? <div className="account-table-wrap mt-4"><table className="w-full text-sm"><thead><tr className="border-b border-border text-left text-muted"><th className="px-3 py-3">{tx("invoice")}</th><th className="px-3 py-3">{lang === "fr" ? "Fournisseur" : lang === "nl" ? "Leverancier" : "Supplier"}</th><th className="px-3 py-3">{lang === "fr" ? "Client" : lang === "nl" ? "Klant" : "Customer"}</th><th className="px-3 py-3 text-right">{lang === "fr" ? "Total" : lang === "nl" ? "Totaal" : "Total"}</th><th className="px-3 py-3">{tx("issues")}</th><th className="px-3 py-3">{lang === "fr" ? "Date" : lang === "nl" ? "Datum" : "Date"}</th><th className="px-3 py-3">{tx("status")}</th></tr></thead><tbody>{visibleRows.map((row) => <tr key={row.id} className="border-b border-border"><td className="px-3 py-3 font-mono text-xs">{row.invoice_id}</td><td className="px-3 py-3">{row.supplier || "—"}</td><td className="px-3 py-3">{row.customer || tx("unknown_client")}</td><td className="px-3 py-3 text-right font-mono text-xs whitespace-nowrap">{formatRowTotal(lang, row)}</td><td className="px-3 py-3">{Number(row.issue_count ?? 0)}</td><td className="px-3 py-3 whitespace-nowrap text-muted">{formatRowDate(lang, row.created_at)}</td><td className="px-3 py-3"><span className={`crm-stage-pill ${statusTone(row)}`} data-stage={row.status}>{statusLabel(lang, row)}</span></td></tr>)}</tbody></table></div> : <div className="crm-empty-state mt-4"><div className="crm-empty-symbol"><FileClock className="size-5" /></div><p className="mt-3 font-semibold">{tx("no_history")}</p><p className="mt-1 max-w-md text-sm text-muted">{tx("history_sub")}</p></div>}
      </section>
 
      <section className="account-section" id="firm-queue">
@@ -180,5 +205,19 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
        <div className="account-panel"><div className="account-card-head"><div className="account-icon-shell"><ShieldCheck className="size-5" /></div><div><h2 className="account-panel-title">{tx("security")}</h2><p className="account-panel-subtitle">{tx("security_sub")}</p></div></div><div className="mt-4 flex items-center gap-2 text-sm"><span className={user.emailVerified ? "status-dot status-dot-ok" : "status-dot status-dot-warn"} />{tx("email")}: <span className="font-medium">{user.emailVerified ? tx("verified") : tx("verification_pending")}</span></div></div>
        <div className="account-panel"><div className="account-card-head"><div className="account-icon-shell"><ArrowRight className="size-5" /></div><div><h2 className="account-panel-title">{tx("quick")}</h2><p className="account-panel-subtitle">{lang === "fr" ? "Accès rapide aux outils" : lang === "nl" ? "Snelle toegang tot tools" : "Shortcuts to your tools"}</p></div></div><div className="mt-4 grid gap-2"><Button asChild variant="outline" className="justify-between"><Link to="/validate">{tx("validate")} <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" className="justify-between"><Link to="/pricing">{tx("compare")} <ArrowRight className="size-4" /></Link></Button></div></div>
      </section>
+     {actionError ? <div role="alert" className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-2xl border border-danger/40 bg-elevated p-4 text-sm shadow-soft"><p className="min-w-0 flex-1">{actionError}</p><button type="button" aria-label={lang === "fr" ? "Fermer" : lang === "nl" ? "Sluiten" : "Dismiss"} onClick={() => setActionError(null)} className="grid size-10 shrink-0 place-items-center rounded-md border border-border hover:border-accent"><X className="size-4" aria-hidden="true" /></button></div> : null}
+     {confirmingDelete ? (
+       <div className="fixed inset-0 z-50 grid place-items-center bg-fg/40 p-4" onClick={() => { if (!deleting) setConfirmingDelete(false); }}>
+         <section role="alertdialog" aria-modal="true" aria-labelledby="delete-history-title" aria-describedby="delete-history-body" className="w-full max-w-md rounded-2xl border border-border bg-elevated p-6 shadow-soft" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => { if (event.key === "Escape" && !deleting) setConfirmingDelete(false); }}>
+           <div className="crm-empty-symbol"><Trash2 className="size-5" /></div>
+           <h2 id="delete-history-title" className="mt-4 font-display text-2xl">{lang === "fr" ? "Supprimer votre historique de conversion ?" : lang === "nl" ? "Uw conversiegeschiedenis verwijderen?" : "Delete your conversion history?"}</h2>
+           <p id="delete-history-body" className="mt-2 text-sm text-muted">{lang === "fr" ? `Les ${rows.length} enregistrements de votre historique seront définitivement supprimés. Cette action est irréversible.` : lang === "nl" ? `Alle ${rows.length} vermeldingen in uw geschiedenis worden permanent verwijderd. Dit kan niet ongedaan worden gemaakt.` : `All ${rows.length} entries in your history will be permanently deleted. This cannot be undone.`}</p>
+           <div className="mt-6 flex flex-wrap justify-end gap-2">
+             <Button type="button" variant="outline" autoFocus onClick={() => setConfirmingDelete(false)} disabled={deleting}>{lang === "fr" ? "Annuler" : lang === "nl" ? "Annuleren" : "Cancel"}</Button>
+             <Button type="button" variant="danger" onClick={() => void handleDeleteHistory()} disabled={deleting}><Trash2 className="size-4" />{deleting ? tx("deleting") : tx("delete")}</Button>
+           </div>
+         </section>
+       </div>
+     ) : null}
    </main>;
 }
