@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { IssuesList } from "@/components/issues-list";
+import { VersionReadiness } from "@/components/version-readiness";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { t } from "@/lib/peppol/i18n";
@@ -20,6 +21,7 @@ function ValidatePage() {
     <main className="mx-auto w-full max-w-4xl min-w-0 px-4 py-10">
       <h1 className="font-display text-3xl tracking-tight">{t(lang, "validate_title")}</h1>
       <p className="mt-2 text-muted">{t(lang, "validate_sub")}</p>
+      <VersionReadiness lang={lang} compact />
       <Textarea
         className="mt-6 min-h-44 w-full min-w-0 font-mono text-xs" aria-label={t(lang, "validate_paste")}
         value={xml}
