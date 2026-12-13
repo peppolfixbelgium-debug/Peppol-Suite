@@ -154,11 +154,11 @@ export function IssuesList({ result, lang }: { result: ValidationResult; lang: L
               ) : (
                 <Info className="mt-0.5 size-4 shrink-0 text-warn" />
               )}
-              <div>
-                <p className="text-sm font-medium">
+              <div className="min-w-0">
+                <p className="text-sm font-medium [overflow-wrap:anywhere]">
                   {issue.code}: {localized.message}
                 </p>
-                <p className="mt-1 text-xs text-muted">{localized.hint}</p>
+                <p className="mt-1 text-xs text-muted [overflow-wrap:anywhere]">{localized.hint}</p>
               </div>
             </div>
           </li>

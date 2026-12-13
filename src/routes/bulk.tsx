@@ -124,7 +124,7 @@ function BulkPage() {
         <div className="bulk-hero-step"><span>03</span><div><b>{lang === "fr" ? "Exporter" : lang === "nl" ? "Exporteren" : "Export"}</b><small>ZIP + CSV</small></div></div>
       </div>
     </section>
-    {!user ? <p className="mt-4 rounded-xl border border-danger/25 bg-danger/5 p-4 text-sm text-danger">{copy.signIn}</p> : <>
+    {!user ? <section className="mt-4 rounded-2xl border border-border bg-elevated p-5"><p className="font-medium">{copy.signIn}</p><p className="mt-1 text-sm text-muted">{lang==="fr"?"Créez un compte gratuit pour traiter plusieurs PDF en une fois.":lang==="nl"?"Maak een gratis account om meerdere pdf's tegelijk te verwerken.":"Create a free account to process multiple PDFs at once."}</p><div className="mt-4 flex flex-wrap gap-2"><Button asChild><a href="/login?returnTo=/bulk">{lang==="fr"?"Se connecter":lang==="nl"?"Aanmelden":"Sign in"}</a></Button><Button asChild variant="outline"><a href="/pricing">{t(lang,"nav_pricing")}</a></Button></div></section> : <>
       <section className="account-section bulk-setup mt-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div><p className="section-kicker">{lang === "fr" ? "Configuration" : lang === "nl" ? "Instellen" : "Workspace setup"}</p><h2 className="mt-1 font-display text-xl">{copy.units}</h2><p className="mt-1 text-sm text-muted">{lang === "fr" ? "Choisissez un client facultatif, puis ajoutez vos fichiers PDF ou un fichier ZIP." : lang === "nl" ? "Kies optioneel een klant en voeg daarna PDF-bestanden of een ZIP-bestand toe." : "Optionally select a client, then add PDFs or a ZIP file."}</p></div>

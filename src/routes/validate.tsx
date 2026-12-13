@@ -16,11 +16,11 @@ function ValidatePage() {
   const result = useMemo(() => (submitted ? validateUblXml(submitted) : null), [submitted]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <main className="mx-auto w-full max-w-4xl min-w-0 px-4 py-10">
       <h1 className="font-display text-3xl tracking-tight">{t(lang, "validate_title")}</h1>
       <p className="mt-2 text-muted">{t(lang, "validate_sub")}</p>
       <Textarea
-        className="mt-6"
+        className="mt-6 min-h-44 w-full min-w-0 font-mono text-xs" aria-label={t(lang, "validate_paste")}
         value={xml}
         onChange={(e) => setXml(e.target.value)}
         placeholder={t(lang, "validate_paste")}
@@ -46,7 +46,13 @@ function ValidatePage() {
         </label>
       </div>
       {result ? (
-        <div className="mt-8">
+        <div className="mt-8 min-w-0" aria-live="polite">
+          <div className="mb-3 flex flex-wrap gap-2 text-sm" role="status">
+            <span className="rounded-full border border-border px-3 py-1 font-semibold">{result.ok ? "PASS" : "FAIL"}</span>
+            <span className="rounded-full border border-border px-3 py-1">{result.issues.filter(i=>i.severity==="error").length} {lang==="fr"?"erreurs":lang==="nl"?"fouten":"errors"}</span>
+            <span className="rounded-full border border-border px-3 py-1">{result.issues.filter(i=>i.severity!=="error").length} {lang==="fr"?"avertissements":lang==="nl"?"waarschuwingen":"warnings"}</span>
+            <button type="button" className="min-h-9 rounded-full border border-border px-3" onClick={()=>{setXml("");setSubmitted("");}}>{lang==="fr"?"Effacer":lang==="nl"?"Wissen":"Clear"}</button>
+          </div>
           <IssuesList result={result} lang={lang} />
         </div>
       ) : null}

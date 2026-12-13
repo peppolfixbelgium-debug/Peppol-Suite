@@ -781,7 +781,7 @@ function ConverterPage() {
                   {isSample ? (conversionReady ? copy.quotaSampleAfter : copy.quotaSample) : conversionReady ? copy.quotaAfter : copy.quotaBefore(quotaLoaded ? quota.remaining : null, Boolean(quota.adminTestMode))}
                 </p>
               </div>
-              <div data-mobile-xml-actions className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+              <div data-mobile-xml-actions className="sticky bottom-2 z-20 grid w-full grid-cols-1 gap-2 rounded-xl border border-border bg-elevated/95 p-2 shadow-lg backdrop-blur sm:static sm:flex sm:w-auto sm:flex-wrap sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
                 <Button className="w-full sm:w-auto" type="button" size="sm" disabled={!result.ok || conversionReady || converting} onClick={() => void onConvert()}>{converting ? <Loader2 className="size-4 animate-spin" /> : conversionReady ? <CheckCircle2 className="size-4" /> : null}{converting ? copy.preparing : conversionReady ? copy.prepared : isSample ? copy.prepareSampleButton : copy.prepareButton}</Button>
                 <Button className="w-full sm:w-auto" type="button" variant="outline" size="sm" disabled={!conversionReady} onClick={() => void onCopy()} aria-live="polite"><Copy className="size-4" />{copied ? t(lang, "copied") : t(lang, "copy_xml")}</Button>
                 <Button className="w-full sm:w-auto" type="button" variant={conversionReady ? "default" : "outline"} size="sm" disabled={!conversionReady} onClick={onDownload}><Download className="size-4" />{t(lang, "download_xml")}</Button>

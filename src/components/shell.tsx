@@ -207,7 +207,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">{shellCopy[lang].skip}</a>
       <header className="app-header sticky top-0 z-40 border-b border-border backdrop-blur">
-        <div className="app-header-inner mx-auto flex min-h-16 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
+        <div className="app-header-inner mx-auto flex min-h-14 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-1 sm:gap-3 sm:px-4">
           <Link to="/" aria-label={shellCopy[lang].home} className="brand-logo-wrap shrink-0">
             <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
             <img src="/logo-dark.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-dark"/>
