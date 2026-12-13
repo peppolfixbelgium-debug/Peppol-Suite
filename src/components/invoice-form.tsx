@@ -26,6 +26,9 @@ const formCopy: Record<
     payment: string;
     line: string;
     removeLine: string;
+    documentType: string;
+    invoiceType: string;
+    creditNoteType: string;
   }
 > = {
   en: {
@@ -44,6 +47,9 @@ const formCopy: Record<
     payment: "Payment",
     line: "Line",
     removeLine: "Remove line",
+    documentType: "Document type",
+    invoiceType: "Invoice",
+    creditNoteType: "Credit note",
   },
   fr: {
     needsReview: (count) => `${count} champ${count === 1 ? "" : "s"} à vérifier`,
@@ -61,6 +67,9 @@ const formCopy: Record<
     payment: "Paiement",
     line: "Ligne",
     removeLine: "Supprimer la ligne",
+    documentType: "Type de document",
+    invoiceType: "Facture",
+    creditNoteType: "Note de crédit",
   },
   nl: {
     needsReview: (count) => `${count} veld${count === 1 ? "" : "en"} ${count === 1 ? "moet" : "moeten"} worden gecontroleerd`,
@@ -78,6 +87,9 @@ const formCopy: Record<
     payment: "Betaling",
     line: "Regel",
     removeLine: "Regel verwijderen",
+    documentType: "Documenttype",
+    invoiceType: "Factuur",
+    creditNoteType: "Creditnota",
   },
 };
 
@@ -103,6 +115,7 @@ function Field({
   type = "text",
   id,
   optional = false,
+  onFieldFocus,
 }: {
   label: string;
   field: InvoiceField;
@@ -112,6 +125,8 @@ function Field({
   id?: string;
   /** Optional fields only get a confidence badge once they carry a meaningful value. */
   optional?: boolean;
+  /** Reports focus for field-to-source highlighting; key derives from the field id. */
+  onFieldFocus?: (field: { key: string; label: string }) => void;
 }) {
   const flagged = !optional || hasMeaningfulValue(field);
   return (
@@ -124,6 +139,11 @@ function Field({
         id={id}
         type={type}
         value={field.value}
+        onFocus={() => {
+          if (id?.startsWith("invoice-field-")) {
+            onFieldFocus?.({ key: id.slice("invoice-field-".length), label });
+          }
+        }}
         onChange={(e) => onChange({ value: e.target.value, confidence: "high" })}
       />
     </label>
@@ -151,10 +171,13 @@ export function InvoiceForm({
   data,
   onChange,
   lang,
+  onFieldFocus,
 }: {
   data: InvoiceData;
   onChange: (next: InvoiceData) => void;
   lang: Lang;
+  /** Optional: notified when a field gains focus, for source highlighting. */
+  onFieldFocus?: (field: { key: string; label: string }) => void;
 }) {
   const set = <K extends keyof InvoiceData>(key: K, value: InvoiceData[K]) =>
     onChange({ ...data, [key]: value });
@@ -230,47 +253,48 @@ export function InvoiceForm({
       <section className="grid gap-3">
         <h3 className="text-sm font-medium">{t(lang, "f_invoice")}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field id="invoice-field-invoiceNumber" label={t(lang, "f_invoice")} field={data.invoiceNumber} lang={lang} onChange={(f) => set("invoiceNumber", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-invoiceNumber" label={t(lang, "f_invoice")} field={data.invoiceNumber} lang={lang} onChange={(f) => set("invoiceNumber", f)} />
           <label className="grid gap-1">
-            <span className="text-xs font-medium text-muted">Document type</span>
+            <span className="text-xs font-medium text-muted">{copy.documentType}</span>
             <select
               className="h-11 rounded-md border border-border bg-surface px-3 text-sm"
               value={data.invoiceTypeCode.value}
+              onFocus={() => onFieldFocus?.({ key: "invoiceTypeCode", label: "Document type" })}
               onChange={(e) => set("invoiceTypeCode", { value: e.target.value, confidence: "high" })}
             >
-              <option value="380">380 — Invoice</option>
-              <option value="381">381 — Credit note</option>
+              <option value="380">380 — {copy.invoiceType}</option>
+              <option value="381">381 — {copy.creditNoteType}</option>
             </select>
           </label>
-          <Field id="invoice-field-currency" label={t(lang, "f_currency")} field={data.currency} lang={lang} onChange={(f) => set("currency", f)} />
-          <Field id="invoice-field-issueDate" label={t(lang, "f_issue")} field={data.issueDate} lang={lang} type="date" onChange={(f) => set("issueDate", f)} />
-          <Field id="invoice-field-dueDate" label={t(lang, "f_due")} field={data.dueDate} lang={lang} type="date" optional onChange={(f) => set("dueDate", f)} />
-          <Field id="invoice-field-buyerReference" label={t(lang, "f_buyer_ref")} field={data.buyerReference} lang={lang} optional={Boolean(data.buyerReference.value.trim() || data.orderReference.value.trim())} onChange={(f) => set("buyerReference", f)} />
-          <Field id="invoice-field-orderReference" label={t(lang, "f_order_ref")} field={data.orderReference} lang={lang} optional onChange={(f) => set("orderReference", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-currency" label={t(lang, "f_currency")} field={data.currency} lang={lang} onChange={(f) => set("currency", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-issueDate" label={t(lang, "f_issue")} field={data.issueDate} lang={lang} type="date" onChange={(f) => set("issueDate", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-dueDate" label={t(lang, "f_due")} field={data.dueDate} lang={lang} type="date" optional onChange={(f) => set("dueDate", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-buyerReference" label={t(lang, "f_buyer_ref")} field={data.buyerReference} lang={lang} optional={Boolean(data.buyerReference.value.trim() || data.orderReference.value.trim())} onChange={(f) => set("buyerReference", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-orderReference" label={t(lang, "f_order_ref")} field={data.orderReference} lang={lang} optional onChange={(f) => set("orderReference", f)} />
         </div>
       </section>
 
       <div className="invoice-party-grid grid gap-6 lg:grid-cols-2">
         <section className="grid gap-3 rounded-xl border border-border bg-elevated p-4">
           <h3 className="text-sm font-medium">{t(lang, "supplier")}</h3>
-          <Field id="invoice-field-supplierName" label={t(lang, "f_name")} field={data.supplierName} lang={lang} onChange={(f) => set("supplierName", f)} />
-          <Field id="invoice-field-supplierVat" label={t(lang, "f_vat")} field={data.supplierVat} lang={lang} onChange={(f) => set("supplierVat", f)} />
-          <Field id="invoice-field-supplierStreet" label={t(lang, "f_street")} field={data.supplierStreet} lang={lang} onChange={(f) => set("supplierStreet", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierName" label={t(lang, "f_name")} field={data.supplierName} lang={lang} onChange={(f) => set("supplierName", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierVat" label={t(lang, "f_vat")} field={data.supplierVat} lang={lang} onChange={(f) => set("supplierVat", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierStreet" label={t(lang, "f_street")} field={data.supplierStreet} lang={lang} onChange={(f) => set("supplierStreet", f)} />
           <div className="invoice-party-postal-grid grid grid-cols-3 gap-2">
-            <Field id="invoice-field-supplierPostal" label={t(lang, "f_postal")} field={data.supplierPostal} lang={lang} onChange={(f) => set("supplierPostal", f)} />
-            <Field id="invoice-field-supplierCity" label={t(lang, "f_city")} field={data.supplierCity} lang={lang} onChange={(f) => set("supplierCity", f)} />
-            <Field id="invoice-field-supplierCountry" label={t(lang, "f_country")} field={data.supplierCountry} lang={lang} onChange={(f) => set("supplierCountry", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierPostal" label={t(lang, "f_postal")} field={data.supplierPostal} lang={lang} onChange={(f) => set("supplierPostal", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierCity" label={t(lang, "f_city")} field={data.supplierCity} lang={lang} onChange={(f) => set("supplierCity", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-supplierCountry" label={t(lang, "f_country")} field={data.supplierCountry} lang={lang} onChange={(f) => set("supplierCountry", f)} />
           </div>
         </section>
         <section className="grid gap-3 rounded-xl border border-border bg-elevated p-4">
           <h3 className="text-sm font-medium">{t(lang, "customer")}</h3>
-          <Field id="invoice-field-customerName" label={t(lang, "f_name")} field={data.customerName} lang={lang} onChange={(f) => set("customerName", f)} />
-          <Field id="invoice-field-customerVat" label={t(lang, "f_vat")} field={data.customerVat} lang={lang} onChange={(f) => set("customerVat", f)} />
-          <Field id="invoice-field-customerStreet" label={t(lang, "f_street")} field={data.customerStreet} lang={lang} onChange={(f) => set("customerStreet", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-customerName" label={t(lang, "f_name")} field={data.customerName} lang={lang} onChange={(f) => set("customerName", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-customerVat" label={t(lang, "f_vat")} field={data.customerVat} lang={lang} onChange={(f) => set("customerVat", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-customerStreet" label={t(lang, "f_street")} field={data.customerStreet} lang={lang} onChange={(f) => set("customerStreet", f)} />
           <div className="grid grid-cols-3 gap-2">
-            <Field id="invoice-field-customerPostal" label={t(lang, "f_postal")} field={data.customerPostal} lang={lang} onChange={(f) => set("customerPostal", f)} />
-            <Field id="invoice-field-customerCity" label={t(lang, "f_city")} field={data.customerCity} lang={lang} onChange={(f) => set("customerCity", f)} />
-            <Field id="invoice-field-customerCountry" label={t(lang, "f_country")} field={data.customerCountry} lang={lang} onChange={(f) => set("customerCountry", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-customerPostal" label={t(lang, "f_postal")} field={data.customerPostal} lang={lang} onChange={(f) => set("customerPostal", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-customerCity" label={t(lang, "f_city")} field={data.customerCity} lang={lang} onChange={(f) => set("customerCity", f)} />
+            <Field onFieldFocus={onFieldFocus} id="invoice-field-customerCountry" label={t(lang, "f_country")} field={data.customerCountry} lang={lang} onChange={(f) => set("customerCountry", f)} />
           </div>
         </section>
       </div>
@@ -278,9 +302,9 @@ export function InvoiceForm({
       <section className="grid gap-3">
         <h3 className="text-sm font-medium">{t(lang, "amounts")}</h3>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Field id="invoice-field-netAmount" label={t(lang, "f_net")} field={data.netAmount} lang={lang} onChange={(f) => set("netAmount", f)} />
-          <Field id="invoice-field-vatAmount" label={t(lang, "f_vatamt")} field={data.vatAmount} lang={lang} onChange={(f) => set("vatAmount", f)} />
-          <Field id="invoice-field-payableAmount" label={t(lang, "f_payable")} field={data.payableAmount} lang={lang} onChange={(f) => set("payableAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-netAmount" label={t(lang, "f_net")} field={data.netAmount} lang={lang} onChange={(f) => set("netAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-vatAmount" label={t(lang, "f_vatamt")} field={data.vatAmount} lang={lang} onChange={(f) => set("vatAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-payableAmount" label={t(lang, "f_payable")} field={data.payableAmount} lang={lang} onChange={(f) => set("payableAmount", f)} />
         </div>
       </section>
 
@@ -297,18 +321,18 @@ export function InvoiceForm({
           </span>
         </summary>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <Field id="invoice-field-documentAllowanceAmount" label={copy.allowance} field={data.documentAllowanceAmount} lang={lang} optional onChange={(f) => set("documentAllowanceAmount", f)} />
-          <Field id="invoice-field-documentAllowanceVatRate" label={copy.allowanceVat} field={data.documentAllowanceVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentAllowanceAmount)} onChange={(f) => set("documentAllowanceVatRate", f)} />
-          <Field id="invoice-field-documentChargeAmount" label={copy.charge} field={data.documentChargeAmount} lang={lang} optional onChange={(f) => set("documentChargeAmount", f)} />
-          <Field id="invoice-field-documentChargeVatRate" label={copy.chargeVat} field={data.documentChargeVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentChargeAmount)} onChange={(f) => set("documentChargeVatRate", f)} />
-          <Field id="invoice-field-prepaidAmount" label={copy.prepaid} field={data.prepaidAmount} lang={lang} optional onChange={(f) => set("prepaidAmount", f)} />
-          <Field id="invoice-field-roundingAmount" label={copy.rounding} field={data.roundingAmount} lang={lang} optional onChange={(f) => set("roundingAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-documentAllowanceAmount" label={copy.allowance} field={data.documentAllowanceAmount} lang={lang} optional onChange={(f) => set("documentAllowanceAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-documentAllowanceVatRate" label={copy.allowanceVat} field={data.documentAllowanceVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentAllowanceAmount)} onChange={(f) => set("documentAllowanceVatRate", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-documentChargeAmount" label={copy.charge} field={data.documentChargeAmount} lang={lang} optional onChange={(f) => set("documentChargeAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-documentChargeVatRate" label={copy.chargeVat} field={data.documentChargeVatRate} lang={lang} optional={!hasMeaningfulValue(data.documentChargeAmount)} onChange={(f) => set("documentChargeVatRate", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-prepaidAmount" label={copy.prepaid} field={data.prepaidAmount} lang={lang} optional onChange={(f) => set("prepaidAmount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-roundingAmount" label={copy.rounding} field={data.roundingAmount} lang={lang} optional onChange={(f) => set("roundingAmount", f)} />
         </div>
         <h3 className="mb-3 mt-5 text-sm font-medium">{copy.payment}</h3>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Field id="invoice-field-paymentMeansCode" label={t(lang, "f_payment_means")} field={data.paymentMeansCode} lang={lang} optional onChange={(f) => set("paymentMeansCode", f)} />
-          <Field id="invoice-field-paymentAccount" label={t(lang, "f_payment_account")} field={data.paymentAccount} lang={lang} optional={!["30", "58"].includes(data.paymentMeansCode.value.trim())} onChange={(f) => set("paymentAccount", f)} />
-          <Field id="invoice-field-paymentReference" label={t(lang, "f_payment_ref")} field={data.paymentReference} lang={lang} optional onChange={(f) => set("paymentReference", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-paymentMeansCode" label={t(lang, "f_payment_means")} field={data.paymentMeansCode} lang={lang} optional onChange={(f) => set("paymentMeansCode", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-paymentAccount" label={t(lang, "f_payment_account")} field={data.paymentAccount} lang={lang} optional={!["30", "58"].includes(data.paymentMeansCode.value.trim())} onChange={(f) => set("paymentAccount", f)} />
+          <Field onFieldFocus={onFieldFocus} id="invoice-field-paymentReference" label={t(lang, "f_payment_ref")} field={data.paymentReference} lang={lang} optional onChange={(f) => set("paymentReference", f)} />
         </div>
       </details>
 
@@ -342,27 +366,34 @@ export function InvoiceForm({
               <LineField label={`${copy.line} ${i + 1} · ${t(lang, "f_desc")}`} className="invoice-line-description">
                 <Input
                   value={line.description}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:description`, label: `${copy.line} ${i + 1} · ${t(lang, "f_desc")}` })}
                   placeholder={t(lang, "f_desc")}
                   onChange={(e) => setLine(i, { description: e.target.value })}
                 />
               </LineField>
               <LineField label={t(lang, "f_qty")}>
-                <Input value={line.quantity} aria-label={t(lang, "f_qty")} onChange={(e) => setLine(i, { quantity: e.target.value })} />
+                <Input value={line.quantity}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:quantity`, label: `${copy.line} ${i + 1} · ${t(lang, "f_qty")}` })} aria-label={t(lang, "f_qty")} onChange={(e) => setLine(i, { quantity: e.target.value })} />
               </LineField>
               <LineField label={t(lang, "f_unit_code")}>
-                <Input value={line.unitCode} aria-label={t(lang, "f_unit_code")} onChange={(e) => setLine(i, { unitCode: e.target.value.toUpperCase() })} />
+                <Input value={line.unitCode}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:unitCode`, label: `${copy.line} ${i + 1} · ${t(lang, "f_unit_code")}` })} aria-label={t(lang, "f_unit_code")} onChange={(e) => setLine(i, { unitCode: e.target.value.toUpperCase() })} />
               </LineField>
               <LineField label={t(lang, "f_unit")}>
-                <Input value={line.unitPrice} aria-label={t(lang, "f_unit")} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
+                <Input value={line.unitPrice}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:unitPrice`, label: `${copy.line} ${i + 1} · ${t(lang, "f_unit")}` })} aria-label={t(lang, "f_unit")} onChange={(e) => setLine(i, { unitPrice: e.target.value })} />
               </LineField>
               <LineField label={t(lang, "f_base_qty")}>
-                <Input value={line.baseQuantity} aria-label={t(lang, "f_base_qty")} onChange={(e) => setLine(i, { baseQuantity: e.target.value })} />
+                <Input value={line.baseQuantity}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:baseQuantity`, label: `${copy.line} ${i + 1} · ${t(lang, "f_base_qty")}` })} aria-label={t(lang, "f_base_qty")} onChange={(e) => setLine(i, { baseQuantity: e.target.value })} />
               </LineField>
               <LineField label={t(lang, "f_rate")}>
-                <Input value={line.vatRate} aria-label={t(lang, "f_rate")} onChange={(e) => setLine(i, { vatRate: e.target.value })} />
+                <Input value={line.vatRate}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:vatRate`, label: `${copy.line} ${i + 1} · ${t(lang, "f_rate")}` })} aria-label={t(lang, "f_rate")} onChange={(e) => setLine(i, { vatRate: e.target.value })} />
               </LineField>
               <LineField label={t(lang, "f_line")}>
-                <Input value={line.lineTotal} aria-label={t(lang, "f_line")} onChange={(e) => setLine(i, { lineTotal: e.target.value })} />
+                <Input value={line.lineTotal}
+                  onFocus={() => onFieldFocus?.({ key: `line:${i}:lineTotal`, label: `${copy.line} ${i + 1} · ${t(lang, "f_line")}` })} aria-label={t(lang, "f_line")} onChange={(e) => setLine(i, { lineTotal: e.target.value })} />
               </LineField>
               <button
                 type="button"

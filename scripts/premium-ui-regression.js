@@ -100,7 +100,7 @@ assert.ok(styles.includes(".converter-xml-panel pre{min-height:34rem;"), "XML ou
 for (const token of [".app-header-inner", ".app-primary-nav", ".app-header-actions", ".app-nav-divider", "grid-template-rows:4.15rem 2.8rem"]) {
   assert.ok(styles.includes(token), "Missing responsive navigation style: " + token);
 }
-for (const token of ['className="app-header-inner', 'className="app-primary-nav', 'className="app-header-actions', 'aria-label="Primary navigation"', 'to="/command-center"', 'to="/crm"']) {
+for (const token of ['className="app-header-inner', 'className="app-primary-nav', 'className="app-header-actions', 'aria-label={shellCopy[lang].primaryNav}', 'to="/command-center"', 'to="/crm"']) {
   assert.ok(shell.includes(token), "Desktop navigation regression: " + token);
 }
 for (const token of ["invoice-line-row", "invoice-line-description", "invoice-line-remove", "invoice-party-grid", "invoice-party-postal-grid"]) {

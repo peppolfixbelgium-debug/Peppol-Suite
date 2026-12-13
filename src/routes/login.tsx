@@ -23,10 +23,10 @@ function Login() {
   const [busy, setBusy] = useState(false);
   const returnTo = (() => { const value = new URLSearchParams(window.location.search).get("returnTo"); return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard"; })();
 
-  const authCopy: Record<Lang, { google: string; microsoft: string; or: string; forgot: string; accountCreated: string; authFailed: string; serverSide: string; modePrompt: string }> = {
-    en: { google: "Continue with Google", microsoft: "Continue with Microsoft", or: "or", forgot: "Forgot password?", accountCreated: "Account created. Check your email to verify your address, then sign in.", authFailed: "Authentication failed", serverSide: "Authentication is handled server-side. Sessions use HttpOnly cookies; passwords are never stored in the browser.", modePrompt: "Already have an account? Sign in" },
-    fr: { google: "Continuer avec Google", microsoft: "Continuer avec Microsoft", or: "ou", forgot: "Mot de passe oublié ?", accountCreated: "Compte créé. Vérifiez votre e-mail pour confirmer votre adresse, puis connectez-vous.", authFailed: "Échec de l’authentification", serverSide: "L’authentification est gérée côté serveur. Les sessions utilisent des cookies HttpOnly ; les mots de passe ne sont jamais stockés dans le navigateur.", modePrompt: "Vous avez déjà un compte ? Se connecter" },
-    nl: { google: "Doorgaan met Google", microsoft: "Doorgaan met Microsoft", or: "of", forgot: "Wachtwoord vergeten?", accountCreated: "Account aangemaakt. Controleer je e-mail om je adres te verifiëren en meld je daarna aan.", authFailed: "Authenticatie mislukt", serverSide: "Authenticatie wordt server-side verwerkt. Sessies gebruiken HttpOnly-cookies; wachtwoorden worden nooit in de browser opgeslagen.", modePrompt: "Heb je al een account? Aanmelden" },
+  const authCopy: Record<Lang, { google: string; microsoft: string; or: string; forgot: string; accountCreated: string; authFailed: string; serverSide: string; modePrompt: string; invalidCredentials: string; accountExists: string; validEmail: string; passwordLength: string; tooMany: string; unavailable: string }> = {
+    en: { google: "Continue with Google", microsoft: "Continue with Microsoft", or: "or", forgot: "Forgot password?", accountCreated: "Account created. Check your email to verify your address, then sign in.", authFailed: "Authentication failed", serverSide: "Authentication is handled server-side. Sessions use HttpOnly cookies; passwords are never stored in the browser.", modePrompt: "Already have an account? Sign in", invalidCredentials: "Invalid email or password.", accountExists: "An account with this email already exists.", validEmail: "Enter a valid email address.", passwordLength: "Password must be between 12 and 1024 characters.", tooMany: "Too many requests. Try again later.", unavailable: "Authentication service unavailable. Try again later." },
+    fr: { google: "Continuer avec Google", microsoft: "Continuer avec Microsoft", or: "ou", forgot: "Mot de passe oublié ?", accountCreated: "Compte créé. Vérifiez votre e-mail pour confirmer votre adresse, puis connectez-vous.", authFailed: "Échec de l’authentification", serverSide: "L’authentification est gérée côté serveur. Les sessions utilisent des cookies HttpOnly ; les mots de passe ne sont jamais stockés dans le navigateur.", modePrompt: "Vous avez déjà un compte ? Se connecter", invalidCredentials: "E-mail ou mot de passe invalide.", accountExists: "Un compte avec cet e-mail existe déjà.", validEmail: "Saisissez une adresse e-mail valide.", passwordLength: "Le mot de passe doit contenir entre 12 et 1024 caractères.", tooMany: "Trop de demandes. Réessayez plus tard.", unavailable: "Service d’authentification indisponible. Réessayez plus tard." },
+    nl: { google: "Doorgaan met Google", microsoft: "Doorgaan met Microsoft", or: "of", forgot: "Wachtwoord vergeten?", accountCreated: "Account aangemaakt. Controleer je e-mail om je adres te verifiëren en meld je daarna aan.", authFailed: "Authenticatie mislukt", serverSide: "Authenticatie wordt server-side verwerkt. Sessies gebruiken HttpOnly-cookies; wachtwoorden worden nooit in de browser opgeslagen.", modePrompt: "Heb je al een account? Aanmelden", invalidCredentials: "Ongeldig e-mailadres of wachtwoord.", accountExists: "Er bestaat al een account met dit e-mailadres.", validEmail: "Voer een geldig e-mailadres in.", passwordLength: "Wachtwoord moet tussen 12 en 1024 tekens lang zijn.", tooMany: "Te veel aanvragen. Probeer het later opnieuw.", unavailable: "Authenticatieservice niet beschikbaar. Probeer het later opnieuw." },
   };
 
   async function submit(e: FormEvent) {
@@ -34,7 +34,20 @@ function Login() {
     try {
       if (mode === "up") { await signUp(name, email, password); setMode("in"); setError(authCopy[lang].accountCreated); return; }
       await signIn(email, password); window.location.assign(returnTo);
-    } catch (e) { setError(e instanceof Error ? e.message : authCopy[lang].authFailed); }
+    } catch (e) {
+      // Server errors are English; map the known ones, never show raw text.
+      const server = e instanceof Error ? e.message : "";
+      const copy = authCopy[lang];
+      setError(
+        server === "Invalid email or password." ? copy.invalidCredentials
+        : server === "An account with this email already exists." ? copy.accountExists
+        : server === "Enter a valid email address." ? copy.validEmail
+        : server.startsWith("Password must be between") ? copy.passwordLength
+        : server.startsWith("Too many requests") ? copy.tooMany
+        : server === "Authentication service unavailable." ? copy.unavailable
+        : copy.authFailed,
+      );
+    }
     finally { setBusy(false); }
   }
 

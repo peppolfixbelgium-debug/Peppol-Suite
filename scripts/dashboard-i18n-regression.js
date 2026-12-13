@@ -38,8 +38,8 @@ for (const needle of forbiddenDashboardLiterals) {
 for (const needle of [
   '{tx("invoice")}',
   '{tx("status")}',
-  '{tx("delete_error")}',
-  '{tx("signout_error")}',
+  'setActionError(tx("delete_error"))',
+  'setActionError(tx("signout_error"))',
   '{tx("month")}',
   'user.role === "admin" ? tx("admin") : tx("member")',
   'tier.localized[lang].name',
