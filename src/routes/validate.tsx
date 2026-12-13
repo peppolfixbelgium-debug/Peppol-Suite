@@ -31,7 +31,7 @@ function ValidatePage() {
           {t(lang, "validate_run")}
         </Button>
         <label className="inline-flex h-11 cursor-pointer items-center rounded-md border border-border px-4 text-sm">
-          Upload XML
+          {lang === "fr" ? "Importer un XML" : lang === "nl" ? "XML uploaden" : "Upload XML"}
           <input
             type="file"
             accept=".xml,application/xml,text/xml"
@@ -50,7 +50,7 @@ function ValidatePage() {
       {result ? (
         <div className="mt-8 min-w-0" aria-live="polite">
           <div className="mb-3 flex flex-wrap gap-2 text-sm" role="status">
-            <span className="rounded-full border border-border px-3 py-1 font-semibold">{result.ok ? "PASS" : "FAIL"}</span>
+            <span className="rounded-full border border-border px-3 py-1 font-semibold">{result.ok ? (lang === "fr" ? "RÉUSSI" : lang === "nl" ? "GESLAAGD" : "PASS") : (lang === "fr" ? "ÉCHEC" : lang === "nl" ? "MISLUKT" : "FAIL")}</span>
             <span className="rounded-full border border-border px-3 py-1">{result.issues.filter(i=>i.severity==="error").length} {lang==="fr"?"erreurs":lang==="nl"?"fouten":"errors"}</span>
             <span className="rounded-full border border-border px-3 py-1">{result.issues.filter(i=>i.severity!=="error").length} {lang==="fr"?"avertissements":lang==="nl"?"waarschuwingen":"warnings"}</span>
             <button type="button" className="min-h-9 rounded-full border border-border px-3" onClick={()=>{setXml("");setSubmitted("");setEmptyError(false);}}>{lang==="fr"?"Effacer":lang==="nl"?"Wissen":"Clear"}</button>

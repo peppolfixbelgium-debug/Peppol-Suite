@@ -83,6 +83,8 @@ const converterCopy = {
     quotaAfter: "XML prepared — copying or downloading it will not use another unit.",
     passReady: "PASS — XML ready to download",
     passReview: "PASS — review, then prepare XML",
+    passWarnings: (count: number) => `PASS WITH ${count} WARNING${count === 1 ? "" : "S"} — review before preparing`,
+    warnBody: "No blocking checks fail, but warnings remain (see Checks below). Preparing is allowed; fix warnings before sending to an access point.",
     fail: (count: number) => `FAIL — fix ${count} blocking check${count === 1 ? "" : "s"}`,
     readyBody: "Conversion recorded. You can now copy or download the XML — that uses no extra unit.",
     passBody: "All blocking Peppol checks pass. Review the flagged fields, then prepare the XML (uses 1 unit).",
@@ -133,6 +135,8 @@ const converterCopy = {
     quotaAfter: "XML préparé — le copier ou le télécharger n’utilisera pas d’autre unité.",
     passReady: "RÉUSSI — XML prêt à télécharger",
     passReview: "RÉUSSI — vérifiez, puis préparez le XML",
+    passWarnings: (count: number) => `RÉUSSI AVEC ${count} AVERTISSEMENT${count === 1 ? "" : "S"} — vérifiez avant de préparer`,
+    warnBody: "Aucun contrôle bloquant n’échoue, mais des avertissements subsistent (voir Contrôles ci-dessous). La préparation est possible ; corrigez-les avant l’envoi à un point d’accès.",
     fail: (count: number) => `ÉCHEC — corrigez ${count} contrôle${count === 1 ? "" : "s"} bloquant${count === 1 ? "" : "s"}`,
     readyBody: "Conversion enregistrée. Vous pouvez maintenant copier ou télécharger le XML — sans unité supplémentaire.",
     passBody: "Tous les contrôles Peppol bloquants réussissent. Vérifiez les champs signalés, puis préparez le XML (utilise 1 unité).",
@@ -183,6 +187,8 @@ const converterCopy = {
     quotaAfter: "XML voorbereid — kopiëren of downloaden gebruikt geen extra eenheid.",
     passReady: "GESLAAGD — XML klaar om te downloaden",
     passReview: "GESLAAGD — controleer en bereid XML voor",
+    passWarnings: (count: number) => `GESLAAGD MET ${count} WAARSCHUWING${count === 1 ? "" : "EN"} — controleer vóór voorbereiding`,
+    warnBody: "Geen blokkerende controles falen, maar er blijven waarschuwingen (zie Controles hieronder). Voorbereiden kan; corrigeer ze vóór verzending naar een toegangspunt.",
     fail: (count: number) => `MISLUKT — corrigeer ${count} blokkerende controle${count === 1 ? "" : "s"}`,
     readyBody: "Conversie vastgelegd. U kunt de XML nu kopiëren of downloaden — dat gebruikt geen extra eenheid.",
     passBody: "Alle blokkerende Peppol-controles slagen. Controleer de gemarkeerde velden en bereid daarna de XML voor (gebruikt 1 eenheid).",
@@ -449,6 +455,7 @@ function ConverterPage() {
   const xml = useMemo(() => buildUblXml(data), [data]);
   const result = useMemo(() => validateInvoice(data), [data]);
   const blockingIssues = result.issues.filter((issue) => issue.severity === "error").length;
+  const warningIssues = result.issues.filter((issue) => issue.severity !== "error").length;
   const pdfStepState = fileName || manualEntry ? "complete" : "current";
   const fieldsStepState = conversionReady ? "complete" : formRevealed ? "current" : "upcoming";
   const xmlStepState = conversionReady ? "complete" : formRevealed && result.ok ? "current" : "upcoming";
@@ -614,7 +621,7 @@ function ConverterPage() {
         </div>
         <p className="converter-quota-chip">{isSample ? copy.quotaChipSample : quota.adminTestMode
           ? (lang === "fr" ? `Mode test administrateur · ${quota.used.toLocaleString("fr-BE")} / ${quota.limit.toLocaleString("fr-BE")} unités de test` : lang === "nl" ? `Beheerder-testmodus · ${quota.used.toLocaleString("nl-BE")} / ${quota.limit.toLocaleString("nl-BE")} testeenheden` : `Admin test mode · ${quota.used.toLocaleString("en-GB")} / ${quota.limit.toLocaleString("en-GB")} test units`)
-          : t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
+          : t(lang, "quota", { used: quota.used, limit: quota.limit }) + (!user ? (lang === "fr" ? " · essai anonyme (5/mois avec un compte gratuit)" : lang === "nl" ? " · anonieme proef (5/maand met een gratis account)" : " · anonymous trial (5/month with a free account)") : "")}</p>
       </div>
 
       <section className="workflow-progress" aria-label={t(lang, "convert_title")}>
@@ -716,8 +723,8 @@ function ConverterPage() {
               <h2 className="mt-1 text-sm font-medium">{t(lang, "fields")}</h2>
             </div>
             {formRevealed ? (
-              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? "bg-accent text-accent-fg" : "bg-danger/10 text-danger")}>
-                {result.ok ? (conversionReady ? copy.passReady : copy.passReview) : copy.fail(blockingIssues)}
+              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? (warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent text-accent-fg") : "bg-danger/10 text-danger")}>
+                {result.ok ? (conversionReady ? copy.passReady : warningIssues > 0 ? copy.passWarnings(warningIssues) : copy.passReview) : copy.fail(blockingIssues)}
               </span>
             ) : (
               <span role="status" className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted">{copy.waiting}</span>
@@ -725,7 +732,7 @@ function ConverterPage() {
           </div>
           {formRevealed ? (
             <>
-              <p className="mb-4 text-xs text-muted">{result.ok && isSample ? copy.quotaSample : result.ok ? (conversionReady ? copy.readyBody : copy.passBody) : copy.failBody}</p>
+              <p className="mb-4 text-xs text-muted">{result.ok && warningIssues > 0 && !conversionReady ? copy.warnBody : result.ok && isSample ? copy.quotaSample : result.ok ? (conversionReady ? copy.readyBody : copy.passBody) : copy.failBody}</p>
               {activeField && evidence ? (
                 <div className="source-evidence" data-status={evidence.status} role="status">
                   <ScanSearch className="size-4 shrink-0" aria-hidden="true" />
