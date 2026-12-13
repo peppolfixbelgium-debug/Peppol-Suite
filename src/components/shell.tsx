@@ -206,7 +206,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">{shellCopy[lang].skip}</a>
-      <header className="app-header sticky top-0 z-40 border-b border-border backdrop-blur">
+      <header className="app-header sticky top-0 z-40 border-b border-border">
         <div className="app-header-inner mx-auto flex min-h-14 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-1 sm:gap-3 sm:px-4">
           <Link to="/" aria-label={shellCopy[lang].home} className="brand-logo-wrap shrink-0">
             <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
@@ -225,12 +225,12 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
             <div className="hidden xl:block"><MoreMenu lang={lang} pathname={pathname} mode={mode} chooseMode={chooseMode} /></div>
             <div className="hidden xl:block"><AuthSlot/></div>
-            {!user ? <Link to="/login" className="inline-flex max-[380px]:hidden xl:hidden min-h-11 items-center rounded-md px-2 text-xs font-medium text-accent hover:bg-accent-soft">{t(lang, "nav_login")}</Link> : null}
+            {!user ? <Link to="/login" className="app-header-login inline-flex max-[639px]:hidden xl:hidden min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-2 text-xs font-medium text-accent hover:bg-accent-soft">{t(lang, "nav_login")}</Link> : null}
             <button className="grid size-10 shrink-0 place-items-center rounded-md border border-border xl:hidden sm:size-11" onClick={() => setOpen((v) => !v)} aria-label={shellCopy[lang].menu} aria-expanded={open}>{open ? <X className="size-4"/> : <Menu className="size-4"/>}</button>
           </div>
         </div>
         {open ? (
-          <div className="border-t border-border px-4 py-3 xl:hidden">
+          <div className="app-mobile-menu border-t border-border px-4 py-3 xl:hidden">
             <div className="mx-auto flex max-w-6xl flex-col gap-1">
               {user ? <div className="rounded-xl border border-border bg-surface p-2"><p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Mode de travail" : lang === "nl" ? "Werkmodus" : "Workspace mode"}</p><ModeSwitch lang={lang} mode={mode} chooseMode={(next) => { chooseMode(next); setOpen(false); }} /></div> : null}
               {!user ? <Link to="/login" onClick={() => setOpen(false)} className="rounded-md bg-accent-soft flex min-h-11 items-center px-3 text-sm font-semibold text-accent">{t(lang,"nav_login")}</Link> : null}

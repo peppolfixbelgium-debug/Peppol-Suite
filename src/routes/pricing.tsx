@@ -28,9 +28,9 @@ function PricingPage() {
     nl: { monthly: "Maandelijks", annual: "Jaarlijks", save: "Bespaar 16,7%", saveYear: "Bespaar", effective: "effectief / maand", year: "jaar", month: "maand", billingPeriod: "Facturatieperiode" },
   } as const;
   const unitsNote = {
-    en: "What is a document unit? Preparing one invoice's XML uses 1 unit. Uploading, reviewing, validating, copying and downloading are free, and the built-in sample never uses a unit. Bulk ZIP documents use the separate bulk allowance. Prices are in EUR; the VAT treatment will be confirmed before billing opens — no payment is taken today.",
-    fr: "Qu'est-ce qu'une unité de document ? Préparer le XML d'une facture utilise 1 unité. Importer, vérifier, valider, copier et télécharger sont gratuits, et l'exemple intégré n'utilise jamais d'unité. Les documents en lot (ZIP) utilisent l'allocation en lot séparée. Prix en EUR ; le traitement de la TVA sera confirmé avant l'ouverture de la facturation — aucun paiement aujourd'hui.",
-    nl: "Wat is een documenteenheid? De XML van één factuur voorbereiden gebruikt 1 eenheid. Uploaden, controleren, valideren, kopiëren en downloaden zijn gratis, en het ingebouwde voorbeeld gebruikt nooit een eenheid. Bulkdocumenten (ZIP) gebruiken de aparte bulktoelage. Prijzen in EUR; de btw-behandeling wordt bevestigd vóór facturatie opent — vandaag wordt er niets betaald.",
+    en: "Cost, plainly: 1 document unit = 1 invoice XML prepared. Uploading, reviewing, validating, copying and downloading cost nothing, and the sample is always free. Bulk ZIP has its own separate allowance. Prices in EUR; VAT treatment is confirmed before billing opens — no payment today.",
+    fr: "Le coût, simplement : 1 unité de document = 1 XML de facture préparé. Importer, vérifier, valider, copier et télécharger ne coûtent rien, et l'exemple est toujours gratuit. Le lot ZIP a sa propre allocation séparée. Prix en EUR ; le traitement de la TVA sera confirmé avant l'ouverture de la facturation — aucun paiement aujourd'hui.",
+    nl: "Kosten, eenvoudig: 1 documenteenheid = 1 voorbereide factuur-XML. Uploaden, controleren, valideren, kopiëren en downloaden kosten niets, en het voorbeeld is altijd gratis. Bulk-ZIP heeft een eigen aparte toelage. Prijzen in EUR; de btw-behandeling wordt bevestigd vóór facturatie opent — vandaag geen betaling.",
   } as const;
   const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
   const money = (value: number, digits = 0) =>
@@ -66,7 +66,7 @@ function PricingPage() {
             {tier.price > 0 && interval === "year" && <div className="pricing-savings mt-2 rounded-lg border border-accent/40 bg-accent/5 px-3 py-2"><p className="font-medium">{copy[lang].save} · {copy[lang].saveYear} €{annualSaving}/{copy[lang].year}</p><p className="text-sm text-muted">€{annualEffective} {copy[lang].effective}</p></div>}
             {tier.price > 0 && interval === "month" && <p className="mt-2 text-sm text-muted">€{money(tier.annualPrice)} / {copy[lang].year} — {copy[lang].save}</p>}
             <ul className="pricing-card-features mt-4 flex-1 space-y-2 text-sm text-muted">{localized.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-            <Button asChild className="pricing-card-cta mt-6" variant={tier.popular ? "default" : "outline"}><a href={loginPath}>{localized.cta}</a></Button>
+            <Button asChild className="pricing-card-cta mt-6 w-full whitespace-normal text-center" variant={tier.popular ? "default" : "outline"}><a href={loginPath}>{localized.cta}</a></Button>
             {tier.price > 0 && <p className="mt-3 text-center text-xs text-muted">{noChargeNote[lang]}</p>}
           </article>;
         })}
