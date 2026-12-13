@@ -12,6 +12,15 @@ export type HomeVisualCopy = {
   extract: string;
   validate: string;
   due: string;
+  consulting: string;
+  support: string;
+  vat: string;
+  demo: string;
+  amountConsulting: string;
+  amountSupport: string;
+  amountVat: string;
+  amountDue: string;
+  chipVat: string;
 };
 
 type HomeInvoiceJourneyProps = {
@@ -22,12 +31,7 @@ type HomeInvoiceJourneyProps = {
   stamp: ReactNode;
 };
 
-const XML_NODES = [
-  { tag: "cbc:ID", value: "BE-2026-0148" },
-  { tag: "cbc:EndpointID", value: "0208:0734…" },
-  { tag: "cac:TaxTotal", value: "€ 134.40" },
-  { tag: "cbc:PayableAmount", value: "€ 774.40" },
-] as const;
+const XML_TAGS = ["cbc:ID", "cbc:EndpointID", "cac:TaxTotal", "cbc:PayableAmount"] as const;
 
 const PARTICLES = [0, 1, 2, 3, 4, 5] as const;
 
@@ -41,6 +45,7 @@ const delay = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}
  */
 export function HomeInvoiceJourney({ visual, documentClassName, xmlClassName, stamp }: HomeInvoiceJourneyProps) {
   const steps = ["PDF", visual.extract, visual.validate, "UBL XML"];
+  const xmlValues = ["BE-2026-0148", "0208:0734…", visual.amountVat, visual.amountDue];
   return (
     <div className="hv-stage" aria-hidden="true">
       <div className="hv-aurora" />
@@ -67,16 +72,16 @@ export function HomeInvoiceJourney({ visual, documentClassName, xmlClassName, st
           <div className="hv-doc-head">
             <span className="hv-doc-mark">N</span>
             <span className="hv-doc-id">
-              <b>NORTHLINE STUDIO</b>
+              <b>NORTHLINE</b>
               <small>{visual.invoice}</small>
             </span>
             {stamp}
           </div>
-          <div className="hv-doc-row"><span>Consulting</span><span>€ 480.00</span></div>
-          <div className="hv-doc-row"><span>Project support</span><span>€ 160.00</span></div>
-          <div className="hv-doc-row hv-doc-field" style={delay(0)}><span>VAT 21%</span><span>€ 134.40</span></div>
+          <div className="hv-doc-row"><span>{visual.consulting}</span><span>{visual.amountConsulting}</span></div>
+          <div className="hv-doc-row"><span>{visual.support}</span><span>{visual.amountSupport}</span></div>
+          <div className="hv-doc-row hv-doc-field" style={delay(0)}><span>{visual.vat}</span><span>{visual.amountVat}</span></div>
           <div className="hv-doc-row hv-doc-field hv-doc-total" style={delay(2)}>
-            <span>{visual.due}</span><strong>€ 774.40</strong>
+            <span>{visual.due}</span><strong>{visual.amountDue}</strong>
           </div>
           <div className="hv-doc-iban">IBAN BE68 •••• •••• 9012</div>
         </div>
@@ -94,11 +99,11 @@ export function HomeInvoiceJourney({ visual, documentClassName, xmlClassName, st
             <span className="hv-xml-version">2.1</span>
           </div>
           <div className="hv-nodes">
-            {XML_NODES.map((node, i) => (
-              <div key={node.tag} className="hv-node" style={delay(i * 2)}>
+            {XML_TAGS.map((tag, i) => (
+              <div key={tag} className="hv-node" style={delay(i * 2)}>
                 <span className="hv-node-check" style={delay(i * 2)}><Check className="size-3" strokeWidth={3.5} /></span>
-                <span className="hv-node-tag">{node.tag}</span>
-                <span className="hv-node-value">{node.value}</span>
+                <span className="hv-node-tag">{tag}</span>
+                <span className="hv-node-value">{xmlValues[i]}</span>
               </div>
             ))}
           </div>
@@ -112,8 +117,8 @@ export function HomeInvoiceJourney({ visual, documentClassName, xmlClassName, st
         ))}
 
         <span className="hv-chip hv-chip-iban" style={delay(-1.2)}>IBAN · BE68</span>
-        <span className="hv-chip hv-chip-vat" style={delay(-3.4)}>VAT BE 0734.123.456</span>
-        <span className="hv-chip hv-chip-total" style={delay(-2.1)}>€ 774.40</span>
+        <span className="hv-chip hv-chip-vat" style={delay(-3.4)}>{visual.chipVat}</span>
+        <span className="hv-chip hv-chip-total" style={delay(-2.1)}>{visual.amountDue}</span>
       </div>
 
       <div className="hv-steps">

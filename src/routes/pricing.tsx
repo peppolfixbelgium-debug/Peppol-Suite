@@ -34,7 +34,7 @@ function PricingPage() {
   } as const;
   const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
   const money = (value: number, digits = 0) =>
-    value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
 
   return (
     <main className="page-frame pricing-page">
@@ -62,9 +62,9 @@ function PricingPage() {
           const loginPath = tier.id === "free" ? "/converter" : `/login?plan=${tier.id}&interval=${interval}`;
           return <article key={tier.id} className={cn("pricing-card", tier.popular && "is-popular")}>
             <h2>{localized.name}</h2>
-            <p className="pricing-card-price font-display">{tier.price === 0 ? <>€0<span className="text-base font-normal"> / {t(lang, "pricing_mo").replace(/^\s*\/\s*/, "")}</span></> : <>€{displayPrice === null ? "" : money(displayPrice, Number.isInteger(displayPrice) ? 0 : 2)}<span className="text-base font-normal"> / {interval === "year" ? copy[lang].year : t(lang, "pricing_mo").replace(/^\s*\/\s*/, "")}</span></>}</p>
-            {tier.price > 0 && interval === "year" && <div className="pricing-savings mt-2 rounded-lg border border-accent/40 bg-accent/5 px-3 py-2"><p className="font-medium">{copy[lang].save} · {copy[lang].saveYear} €{annualSaving}/{copy[lang].year}</p><p className="text-sm text-muted">€{annualEffective} {copy[lang].effective}</p></div>}
-            {tier.price > 0 && interval === "month" && <p className="mt-2 text-sm text-muted">€{money(tier.annualPrice)} / {copy[lang].year} — {copy[lang].save}</p>}
+            <p className="pricing-card-price font-display">{tier.price === 0 ? <>{money(0)}<span className="text-base font-normal"> / {t(lang, "pricing_mo").replace(/^\s*\/\s*/, "")}</span></> : <>{displayPrice === null ? "" : money(displayPrice, Number.isInteger(displayPrice) ? 0 : 2)}<span className="text-base font-normal"> / {interval === "year" ? copy[lang].year : t(lang, "pricing_mo").replace(/^\s*\/\s*/, "")}</span></>}</p>
+            {tier.price > 0 && interval === "year" && <div className="pricing-savings mt-2 rounded-lg border border-accent/40 bg-accent/5 px-3 py-2"><p className="font-medium">{copy[lang].save} · {copy[lang].saveYear} {annualSaving}/{copy[lang].year}</p><p className="text-sm text-muted">{annualEffective} {copy[lang].effective}</p></div>}
+            {tier.price > 0 && interval === "month" && <p className="mt-2 text-sm text-muted">{money(tier.annualPrice)} / {copy[lang].year} — {copy[lang].save}</p>}
             <ul className="pricing-card-features mt-4 flex-1 space-y-2 text-sm text-muted">{localized.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
             <Button asChild className="pricing-card-cta mt-6 w-full whitespace-normal text-center" variant={tier.popular ? "default" : "outline"}><a href={loginPath}>{localized.cta}</a></Button>
             {tier.price > 0 && <p className="mt-3 text-center text-xs text-muted">{noChargeNote[lang]}</p>}

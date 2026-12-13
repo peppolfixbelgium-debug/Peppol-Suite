@@ -215,7 +215,7 @@ const reviewRows = rows.filter((row) => Number(row.issue_count ?? 0) > 0 || row.
            <span className="rounded-full border border-border px-3 py-1 text-xs font-semibold">{displayPlan}</span>
          </div>
          <div className="plan-feature">
-           <div className="flex items-start justify-between gap-3"><div><p className="section-kicker">{tx("plan")}</p><p className="mt-2 font-display text-2xl">{tier.localized[lang].name}</p><p className="mt-1 text-xs text-muted">{tier.price === 0 ? tx("free") : `€${tier.price.toFixed(2)}/${tx("month")}`}</p></div><span className="rounded-xl border border-border bg-elevated px-3 py-2 text-xs font-semibold">{isFree ? tx("no_billing") : tx("billing_prepared")}</span></div>
+           <div className="flex items-start justify-between gap-3"><div><p className="section-kicker">{tx("plan")}</p><p className="mt-2 font-display text-2xl">{tier.localized[lang].name}</p><p className="mt-1 text-xs text-muted">{tier.price === 0 ? tx("free") : `${new Intl.NumberFormat(LOCALES[lang], { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(tier.price)}/${tx("month")}`}</p></div><span className="rounded-xl border border-border bg-elevated px-3 py-2 text-xs font-semibold">{isFree ? tx("no_billing") : tx("billing_prepared")}</span></div>
            <ul className="mt-5 space-y-3 text-sm">{tier.localized[lang].features.slice(0, 4).map((feature) => <li key={feature} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" />{feature}</li>)}</ul>
          </div>
          <Button asChild className="mt-4 w-full" variant={isFree ? "default" : "outline"}><Link to="/pricing">{isFree ? tx("explore") : tx("options")} <ArrowRight className="size-4" /></Link></Button>
