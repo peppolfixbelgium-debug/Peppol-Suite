@@ -10,7 +10,7 @@ const issues = read("src/components/issues-list.tsx");
 const checks = [
   ["official 3.1.0 title EN/FR/NL", component.includes("Peppol BIS Billing 3.1.0") && component.includes("Prêt pour") && component.includes("Klaar voor")],
   ["current version 3.0.21 + hotfix 3.0.22", component.includes("3.0.21") && component.includes("3.0.22")],
-  ["3.0.1 clarified as not upcoming", component.includes("not 3.0.1") && component.includes("pas la 3.0.1") && component.includes("niet 3.0.1")],
+  ["simple ready highlight, no 3.0.1 in user copy", component.includes("badge: \"Ready for") && !component.includes("not 3.0.1") && !component.includes("pas la 3.0.1")],
   ["mandatory 22 Feb 2027 wording", component.includes("22 February 2027") && component.includes("22 février 2027") && component.includes("22 februari 2027")],
   ["R043 + R062 + May 2027", component.includes("R043") && component.includes("R062") && component.includes("May 2027")],
   ["official release-notes link", component.includes("https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/release-notes/")],

@@ -3,6 +3,7 @@ import { ArrowRight, ClipboardList, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { ConversionRow } from "@/lib/peppol/conversions";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useAuth } from "@/lib/auth/local";
 
 const CLIENTS_KEY = "peppol-suite-phase2-clients";
@@ -56,10 +57,7 @@ export function AccountantWorkflow({ rows }: Props) {
     </div>
     <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto]">
       <label className="text-sm"><span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">Client / company</span>
-        <select value={client} onChange={(event) => rememberClient(event.target.value)} className="h-10 w-full rounded-lg border border-border bg-surface px-3">
-          <option>All clients</option>
-          {knownClients.map((name) => <option key={name}>{name}</option>)}
-        </select>
+        <CustomSelect ariaLabel="Client / company" value={client} onChange={rememberClient} options={[{ value: "All clients", label: "All clients" }, ...knownClients.map((name) => ({ value: name, label: name }))]} />
       </label>
       <Button asChild className="self-end"><Link to="/bulk">Open bulk processing <ArrowRight className="size-4" /></Link></Button>
     </div>

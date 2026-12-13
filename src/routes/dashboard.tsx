@@ -7,6 +7,7 @@ import { t, type Lang } from "@/lib/peppol/i18n";
 import { pageText } from "@/lib/peppol/page-copy";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useAuth } from "@/lib/auth/local";
 import { ActivationChecklist } from "@/components/activation-checklist";
 import { ApiKeysPanel } from "@/components/api-keys-panel";
@@ -100,10 +101,7 @@ function FirmReviewQueue({ rows, tx }: { rows: ConversionRow[]; tx: (key: string
   return <div className="mt-5">
     <div className="flex flex-wrap items-center gap-2">
       <label className="text-sm font-medium" htmlFor="firm-client-filter">{tx("client_context")}</label>
-      <select id="firm-client-filter" value={client} onChange={(event) => setClient(event.target.value)} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
-        <option value="all">{tx("all_clients")}</option>
-        {clients.map((name) => <option key={name} value={name}>{name}</option>)}
-      </select>
+      <CustomSelect id="firm-client-filter" className="min-w-44" value={client} onChange={setClient} options={[{ value: "all", label: tx("all_clients") }, ...clients.map((name) => ({ value: name, label: name }))]} />
       <span className="ml-auto text-xs text-muted">{review.length} {tx("needs_review")} · {ready.length} {tx("ready")}</span>
     </div>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">

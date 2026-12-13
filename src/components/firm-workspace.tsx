@@ -3,6 +3,7 @@ import { Users, CheckCircle2, AlertTriangle } from "lucide-react";
 import type { ConversionRow } from "@/lib/peppol/conversions";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { useAuth } from "@/lib/auth/local";
+import { CustomSelect } from "@/components/ui/custom-select";
 
 type Props = { rows: ConversionRow[] };
 const KEY = "peppol-phase2-workspace";
@@ -68,7 +69,7 @@ export function FirmWorkspace({ rows }: Props) {
           <div className="flex items-center gap-2"><Users className="size-5 text-accent" /><h2 className="font-display text-2xl">{tx.title}</h2></div>
           <p className="mt-1 text-sm text-muted">{tx.sub}</p>
         </div>
-        <label className="flex items-center gap-2 text-sm"><span className="text-muted">{tx.client}</span><select aria-label={tx.client} value={active} onChange={(e) => setActive(e.target.value)} className="rounded-lg border border-border bg-surface px-3 py-2"><option value="" disabled>{tx.select}</option>{clients.map((client) => <option key={client}>{client}</option>)}</select></label>
+        <label className="flex items-center gap-2 text-sm"><span className="text-muted">{tx.client}</span><CustomSelect ariaLabel={tx.client} className="min-w-44" value={active} onChange={setActive} placeholder={tx.select} options={clients.map((client) => ({ value: client, label: client }))} /></label>
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row"><input aria-label={tx.addPlaceholder} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addClient(); }} placeholder={tx.addPlaceholder} className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-sm" /><button type="button" onClick={addClient} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white">{tx.add}</button></div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">

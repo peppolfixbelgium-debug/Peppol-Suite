@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ClipboardList, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { listConversions, type ConversionRow } from "@/lib/peppol/conversions";
 import { fetchQuota, type QuotaState } from "@/lib/peppol/quota";
 import { useAuth } from "@/lib/auth/local";
@@ -141,9 +142,7 @@ function FirmWorkflow() {
       <div className="rounded-2xl border border-border bg-elevated p-5">
         <div className="flex items-center gap-2"><Users className="size-5 text-accent" /><h2 className="font-display text-xl">{tx.workspace}</h2></div>
         <label className="mt-5 block text-xs font-semibold uppercase tracking-wide text-muted" htmlFor="firm-client">{tx.client}</label>
-        <select id="firm-client" value={selectedClient.id} onChange={(event) => setSelected(event.target.value)} className="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-3 text-sm">
-          {clients.map((client) => <option key={client.id} value={client.id}>{client.id === "all" ? tx.allClients : client.name}</option>)}
-        </select>
+        <CustomSelect id="firm-client" className="mt-2" triggerClassName="rounded-xl py-3" value={selectedClient.id} onChange={setSelected} options={clients.map((client) => ({ value: client.id, label: client.id === "all" ? tx.allClients : client.name }))} />
         <p className="mt-3 text-xs text-muted">{tx.scoped}</p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-border bg-surface p-4"><p className="text-xs text-muted">{tx.ready}</p><p className="mt-1 font-display text-2xl">{readyCount}</p></div>

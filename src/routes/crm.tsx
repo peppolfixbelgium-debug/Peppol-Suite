@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Building2, CalendarClock, CircleAlert, Clipboard
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth } from "@/lib/auth/local";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 
 export const Route = createFileRoute("/crm")({ component: CrmPage });
 type Lead = { id:string; company_name:string; contact_name:string; email:string; phone:string; website:string; segment:string; source:string; stage:string; notes:string; next_follow_up_at:string|null; created_at:string; updated_at:string };
@@ -135,9 +136,7 @@ function CrmPage() {
               <Search className="absolute left-3 top-3 size-4 text-muted" />
               <input aria-label="Search leads" className={inputClass + " pl-9"} placeholder="Search company or contact" value={query} onChange={(event) => setQuery(event.target.value)} />
             </label>
-            <select aria-label="Filter by stage" className={inputClass + " sm:w-auto sm:min-w-40"} value={stageFilter} onChange={(event) => setStageFilter(event.target.value)}>
-              <option>All</option>{STAGES.map((stage) => <option key={stage}>{stage}</option>)}
-            </select>
+            <CustomSelect ariaLabel="Filter by stage" className="sm:w-auto sm:min-w-40" triggerClassName="bg-bg" value={stageFilter} onChange={setStageFilter} options={[{ value: "All", label: "All" }, ...STAGES.map((stage) => ({ value: stage, label: stage }))]} />
           </div>
 
           {showForm ? <form onSubmit={createLead} className="crm-lead-form mt-4 grid gap-3 rounded-2xl border border-accent/25 bg-accent/5 p-4 sm:grid-cols-2">
@@ -147,8 +146,8 @@ function CrmPage() {
             <Field label="Business email"><input type="email" className={inputClass} value={form.email} onChange={(event) => setForm({ ...form, email:event.target.value })} /></Field>
             <Field label="Phone (optional)"><input className={inputClass} value={form.phone} onChange={(event) => setForm({ ...form, phone:event.target.value })} /></Field>
             <Field label="Website"><input placeholder="https://" className={inputClass} value={form.website} onChange={(event) => setForm({ ...form, website:event.target.value })} /></Field>
-            <Field label="Segment"><select className={inputClass} value={form.segment} onChange={(event) => setForm({ ...form, segment:event.target.value })}>{SEGMENTS.map((segment) => <option key={segment}>{segment}</option>)}</select></Field>
-            <Field label="Stage"><select className={inputClass} value={form.stage} onChange={(event) => setForm({ ...form, stage:event.target.value })}>{STAGES.map((stage) => <option key={stage}>{stage}</option>)}</select></Field>
+            <Field label="Segment"><CustomSelect ariaLabel="Segment" triggerClassName="bg-bg" value={form.segment} onChange={(next) => setForm({ ...form, segment: next })} options={SEGMENTS.map((segment) => ({ value: segment, label: segment }))} /></Field>
+            <Field label="Stage"><CustomSelect ariaLabel="Stage" triggerClassName="bg-bg" value={form.stage} onChange={(next) => setForm({ ...form, stage: next })} options={STAGES.map((stage) => ({ value: stage, label: stage }))} /></Field>
             <Field label="Next follow-up"><input type="datetime-local" className={inputClass} value={form.next_follow_up_at} onChange={(event) => setForm({ ...form, next_follow_up_at:event.target.value })} /></Field>
             <Field label="Source"><input className={inputClass} value={form.source} onChange={(event) => setForm({ ...form, source:event.target.value })} /></Field>
             <Field label="Notes"><textarea rows={2} maxLength={10000} className={inputClass} value={form.notes} onChange={(event) => setForm({ ...form, notes:event.target.value })} /></Field>
@@ -194,7 +193,7 @@ function CrmPage() {
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Field label="Pipeline stage"><select className={inputClass} value={active.stage} onChange={(event) => void mutate("PATCH", { id:active.id, stage:event.target.value })}>{STAGES.map((stage) => <option key={stage}>{stage}</option>)}</select></Field>
+            <Field label="Pipeline stage"><CustomSelect ariaLabel="Pipeline stage" triggerClassName="bg-bg" value={active.stage} onChange={(next) => void mutate("PATCH", { id: active.id, stage: next })} options={STAGES.map((stage) => ({ value: stage, label: stage }))} /></Field>
             <Field label="Next follow-up"><input type="datetime-local" className={inputClass} value={active.next_follow_up_at ? new Date(new Date(active.next_follow_up_at).getTime() - new Date(active.next_follow_up_at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ""} onChange={(event) => void mutate("PATCH", { id:active.id, next_follow_up_at:event.target.value ? new Date(event.target.value).toISOString() : null })} /></Field>
           </div>
           <Field label="Notes"><textarea rows={4} className={inputClass} defaultValue={active.notes} key={active.id + active.updated_at} onBlur={(event) => { if (event.target.value !== active.notes) void mutate("PATCH", { id:active.id, notes:event.target.value }); }} /></Field>
@@ -202,7 +201,7 @@ function CrmPage() {
           <div className="mt-6 border-t border-border pt-5">
             <div className="flex items-center justify-between gap-3"><div><h3 className="crm-panel-title">Activity history</h3><p className="mt-1 text-xs text-muted">Keep every follow-up in context.</p></div><span className="crm-lead-icon"><CalendarClock className="size-4" /></span></div>
             <form onSubmit={addActivity} className="mt-4 grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
-              <select aria-label="Activity type" className={inputClass + " sm:w-auto"} value={activityType} onChange={(event) => setActivityType(event.target.value)}>{["Note", "Call", "Email", "Meeting", "Reply"].map((type) => <option key={type}>{type}</option>)}</select>
+              <CustomSelect ariaLabel="Activity type" className="sm:w-auto sm:min-w-32" triggerClassName="bg-bg" value={activityType} onChange={setActivityType} options={["Note", "Call", "Email", "Meeting", "Reply"].map((type) => ({ value: type, label: type }))} />
               <input aria-label="Add activity note" className={inputClass} placeholder="Log a call, meeting, reply or note…" value={activityBody} onChange={(event) => setActivityBody(event.target.value)} />
               <Button type="submit" disabled={!activityBody.trim()} aria-label="Save activity"><Plus className="size-4" /></Button>
             </form>
