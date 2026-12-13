@@ -1818,3 +1818,30 @@ pre { border:1px solid var(--border); }
 .hv-xml { width:46%; }
 .hv-node-tag, .hv-node-value { font-size:.5rem; }
 .hv-particle { z-index:2; }
+
+/* Target-10: structured sample paper (not a PDF text dump) */
+.sample-paper { position:relative; width:100%; max-width:34rem; border:1px solid #d6dfe3; border-radius:.35rem; background:#fffefa; box-shadow:0 9px 25px #132b3d20; padding:1.15rem 1.2rem; color:#293d49; font-size:.8rem; line-height:1.55; overflow:hidden; }
+.sample-paper-stamp { position:absolute; bottom:4.2rem; right:-2.3rem; transform:rotate(35deg); border:2px solid #b45309; color:#b45309; font-size:.62rem; font-weight:800; letter-spacing:.18em; padding:.12rem 2.4rem; opacity:.5; pointer-events:none; }
+.sample-paper-head { display:flex; justify-content:space-between; gap:1rem; border-bottom:2px solid #17384d; padding-bottom:.8rem; }
+.sample-paper-supplier { font-size:1.05rem; font-weight:800; color:#17384d; }
+.sample-paper-meta { text-align:right; flex:none; }
+.sample-paper-number { font-weight:800; color:#17384d; }
+.sample-paper-buyer { margin-top:.85rem; }
+.sample-paper-label { font-size:.62rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#7a8b96; }
+.sample-paper-buyer-name { font-weight:750; }
+.sample-paper-lines { margin-top:1rem; border-top:1px solid #d6dfe3; }
+.sample-paper-line { display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px solid #e6ecef; }
+.sample-paper-desc { font-weight:650; overflow-wrap:anywhere; }
+.sample-paper-line-meta { font-size:.7rem; color:#647885; }
+.sample-paper-line-total { font-weight:750; white-space:nowrap; }
+.sample-paper-totals { margin-top:.8rem; margin-left:auto; width:min(15rem,100%); display:grid; gap:.25rem; }
+.sample-paper-totals div { display:flex; justify-content:space-between; gap:1rem; }
+.sample-paper-totals dt { color:#647885; }
+.sample-paper-totals dd { font-weight:700; }
+.sample-paper-due { border-top:2px solid #17384d; padding-top:.4rem; font-size:.95rem; }
+.sample-paper-due dt { color:#17384d; font-weight:800; }
+.sample-paper-iban { margin-top:.8rem; font-family:var(--font-mono); font-size:.7rem; color:#647885; overflow-wrap:anywhere; }
+.sample-paper-mark { background:rgb(245 158 11 / .38); box-shadow:inset 0 0 0 1.5px #d97706; border-radius:.2rem; padding:0 .12rem; color:inherit; }
+/* Review-field jump flash */
+.review-jump-flash { outline:3px solid #d97706 !important; outline-offset:2px; box-shadow:0 0 0 5px rgb(245 158 11 / .25) !important; transition:box-shadow 200ms ease; }
+@media (prefers-reduced-motion: reduce) { .review-jump-flash { transition:none; } }

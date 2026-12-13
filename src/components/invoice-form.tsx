@@ -27,6 +27,7 @@ const formCopy: Record<
     line: string;
     removeLine: string;
     documentType: string;
+    jumpHint: string;
     invoiceType: string;
     creditNoteType: string;
   }
@@ -50,6 +51,7 @@ const formCopy: Record<
     documentType: "Document type",
     invoiceType: "Invoice",
     creditNoteType: "Credit note",
+    jumpHint: "Tap a field to jump straight to it:",
   },
   fr: {
     needsReview: (count) => `${count} champ${count === 1 ? "" : "s"} à vérifier`,
@@ -70,6 +72,7 @@ const formCopy: Record<
     documentType: "Type de document",
     invoiceType: "Facture",
     creditNoteType: "Note de crédit",
+    jumpHint: "Touchez un champ pour y aller directement :",
   },
   nl: {
     needsReview: (count) => `${count} veld${count === 1 ? "" : "en"} ${count === 1 ? "moet" : "moeten"} worden gecontroleerd`,
@@ -90,6 +93,7 @@ const formCopy: Record<
     documentType: "Documenttype",
     invoiceType: "Factuur",
     creditNoteType: "Creditnota",
+    jumpHint: "Tik op een veld om er direct heen te gaan:",
   },
 };
 
@@ -191,6 +195,7 @@ export function InvoiceForm({
 
   // Count only material medium/low fields: required fields even when empty,
   // optional fields only once they carry a meaningful (non-zero) value.
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const requiredKeys = [
     "invoiceNumber", "issueDate", "currency", "supplierName", "supplierVat", "supplierStreet",
     "supplierPostal", "supplierCity", "supplierCountry", "customerName", "customerVat",
@@ -203,17 +208,52 @@ export function InvoiceForm({
     "paymentMeansCode", "paymentAccount", "paymentReference",
   ] as const;
   const isFlagged = (field: InvoiceField) => field.confidence !== "high";
-  let reviewCount =
-    requiredKeys.filter((key) => isFlagged(data[key])).length +
-    optionalKeys.filter((key) => isFlagged(data[key]) && hasMeaningfulValue(data[key])).length;
-  // Buyer/order reference: at least one is required, so count the pair once.
-  if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) reviewCount += 1;
-  else if (isFlagged(data.buyerReference) && hasMeaningfulValue(data.buyerReference)) reviewCount += 1;
-  else if (isFlagged(data.orderReference) && hasMeaningfulValue(data.orderReference)) reviewCount += 1;
+  const fieldLabels: Record<string, string> = {
+    invoiceNumber: t(lang, "f_invoice"), issueDate: t(lang, "f_issue"), dueDate: t(lang, "f_due"),
+    currency: t(lang, "f_currency"), buyerReference: t(lang, "f_buyer_ref"), orderReference: t(lang, "f_order_ref"),
+    supplierName: `${t(lang, "supplier")} · ${t(lang, "f_name")}`, supplierVat: `${t(lang, "supplier")} · ${t(lang, "f_vat")}`,
+    supplierStreet: `${t(lang, "supplier")} · ${t(lang, "f_street")}`, supplierPostal: `${t(lang, "supplier")} · ${t(lang, "f_postal")}`,
+    supplierCity: `${t(lang, "supplier")} · ${t(lang, "f_city")}`, supplierCountry: `${t(lang, "supplier")} · ${t(lang, "f_country")}`,
+    customerName: `${t(lang, "customer")} · ${t(lang, "f_name")}`, customerVat: `${t(lang, "customer")} · ${t(lang, "f_vat")}`,
+    customerStreet: `${t(lang, "customer")} · ${t(lang, "f_street")}`, customerPostal: `${t(lang, "customer")} · ${t(lang, "f_postal")}`,
+    customerCity: `${t(lang, "customer")} · ${t(lang, "f_city")}`, customerCountry: `${t(lang, "customer")} · ${t(lang, "f_country")}`,
+    netAmount: t(lang, "f_net"), vatAmount: t(lang, "f_vatamt"), payableAmount: t(lang, "f_payable"),
+    documentAllowanceAmount: copy.allowance, documentAllowanceVatRate: copy.allowanceVat,
+    documentChargeAmount: copy.charge, documentChargeVatRate: copy.chargeVat,
+    prepaidAmount: copy.prepaid, roundingAmount: copy.rounding,
+    paymentMeansCode: t(lang, "f_payment_means"), paymentAccount: t(lang, "f_payment_account"),
+    paymentReference: t(lang, "f_payment_ref"),
+  };
+  // Flagged fields as jump targets, mirroring the review-count rules below.
+  const reviewFields: { key: string; label: string; confidence: Confidence }[] = [];
+  const flag = (key: string) => {
+    if (reviewFields.some((f) => f.key === key)) return;
+    const field = data[key as keyof InvoiceData] as InvoiceField;
+    reviewFields.push({ key, label: fieldLabels[key] ?? key, confidence: field.confidence });
+  };
+  requiredKeys.filter((key) => isFlagged(data[key])).forEach(flag);
+  optionalKeys.filter((key) => isFlagged(data[key]) && hasMeaningfulValue(data[key])).forEach(flag);
+  // Buyer/order reference: at least one is required, so flag the pair once.
+  if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) flag("buyerReference");
+  else if (isFlagged(data.buyerReference) && hasMeaningfulValue(data.buyerReference)) flag("buyerReference");
+  else if (isFlagged(data.orderReference) && hasMeaningfulValue(data.orderReference)) flag("orderReference");
   // Allowance/charge VAT rates and the payment account become required in context.
-  if (hasMeaningfulValue(data.documentAllowanceAmount) && !data.documentAllowanceVatRate.value.trim()) reviewCount += 1;
-  if (hasMeaningfulValue(data.documentChargeAmount) && !data.documentChargeVatRate.value.trim()) reviewCount += 1;
-  if (["30", "58"].includes(data.paymentMeansCode.value.trim()) && !data.paymentAccount.value.trim()) reviewCount += 1;
+  if (hasMeaningfulValue(data.documentAllowanceAmount) && !data.documentAllowanceVatRate.value.trim()) flag("documentAllowanceVatRate");
+  if (hasMeaningfulValue(data.documentChargeAmount) && !data.documentChargeVatRate.value.trim()) flag("documentChargeVatRate");
+  if (["30", "58"].includes(data.paymentMeansCode.value.trim()) && !data.paymentAccount.value.trim()) flag("paymentAccount");
+  const reviewCount = reviewFields.length;
+  const advancedKeys = new Set(["documentAllowanceAmount", "documentAllowanceVatRate", "documentChargeAmount", "documentChargeVatRate", "prepaidAmount", "roundingAmount", "paymentMeansCode", "paymentAccount", "paymentReference"]);
+  const jumpToField = (key: string) => {
+    if (advancedKeys.has(key)) setAdvancedOpen(true);
+    window.setTimeout(() => {
+      const el = document.getElementById(`invoice-field-${key}`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+      el.classList.add("review-jump-flash");
+      window.setTimeout(() => el.classList.remove("review-jump-flash"), 1700);
+    }, advancedKeys.has(key) ? 80 : 0);
+  };
 
   const hasPaymentDetails = Boolean(
     data.paymentMeansCode.value.trim() || data.paymentAccount.value.trim() || data.paymentReference.value.trim(),
@@ -224,7 +264,6 @@ export function InvoiceForm({
     data.documentAllowanceAmount, data.documentAllowanceVatRate, data.documentChargeAmount,
     data.documentChargeVatRate, data.prepaidAmount, data.roundingAmount,
   ].some(hasMeaningfulValue);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
   useEffect(() => {
     if (hasMaterialAdvanced) setAdvancedOpen(true);
   }, [hasMaterialAdvanced]);
@@ -249,6 +288,30 @@ export function InvoiceForm({
           {reviewCount > 0 ? copy.needsReview(reviewCount) : copy.noReview}
         </p>
         <p className="mt-1 text-xs text-muted">{copy.reviewHint}</p>
+        {reviewFields.length > 0 ? (
+          <nav aria-label={copy.jumpHint} className="mt-3">
+            <p className="text-xs font-medium text-muted">{copy.jumpHint}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {reviewFields.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  data-review-jump={f.key}
+                  onClick={() => jumpToField(f.key)}
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold",
+                    f.confidence === "low"
+                      ? "border-danger/40 bg-danger/10 text-danger"
+                      : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200",
+                  )}
+                >
+                  {f.label}
+                  <span aria-hidden="true">↓</span>
+                </button>
+              ))}
+            </div>
+          </nav>
+        ) : null}
       </div>
       <section className="grid gap-3">
         <h3 className="text-sm font-medium">{t(lang, "f_invoice")}</h3>
