@@ -36,7 +36,7 @@ const dict = {
     mandate_title: "The Belgian mandate, without the marketing fog",
     mandate_body:
       "From 1 January 2026, most B2B invoices in Belgium must be structured e-invoices on Peppol BIS 3.0. A PDF in an email is no longer enough. Peppol Suite prepares the XML. Your Access Point delivers it.",
-    pricing_title: "Straightforward monthly volume",
+    pricing_title: "Straightforward pricing, monthly volume",
     pricing_sub: "Sign in for five free conversions/month. No card for the free tier.",
     pricing_mo: "/ month",
     pricing_invoices: "conversions / month",
@@ -171,7 +171,7 @@ const dict = {
     mandate_title: "Le mandat belge, sans le brouillard marketing",
     mandate_body:
       "À partir du 1er janvier 2026, la plupart des factures B2B belges doivent être des e-factures structurées Peppol BIS 3.0. Un PDF par e-mail ne suffit plus. Peppol Suite prépare le XML. Votre point d’accès le remet.",
-    pricing_title: "Un volume mensuel lisible",
+    pricing_title: "Des tarifs lisibles, un volume mensuel",
     pricing_sub: "Connectez-vous pour cinq conversions gratuites/mois. Pas de carte pour l’offre gratuite.",
     pricing_mo: "/ mois",
     pricing_invoices: "conversions / mois",
@@ -306,7 +306,7 @@ const dict = {
     mandate_title: "De Belgische verplichting, zonder marketingmist",
     mandate_body:
       "Vanaf 1 januari 2026 moeten de meeste Belgische B2B-facturen gestructureerde e-facturen op Peppol BIS 3.0 zijn. Een pdf in een mail volstaat niet meer. Peppol Suite maakt de XML. Uw toegangspunt bezorgt ze.",
-    pricing_title: "Eerlijk maandelijks volume",
+    pricing_title: "Eerlijke prijzen, maandelijks volume",
     pricing_sub: "Meld u aan voor vijf gratis conversies/maand. Geen kaart voor de gratis laag.",
     pricing_mo: "/ maand",
     pricing_invoices: "conversies / maand",
