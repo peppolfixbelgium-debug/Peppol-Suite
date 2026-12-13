@@ -48,7 +48,7 @@ export function HomeInvoiceJourney({ visual, documentClassName, xmlClassName, st
 
       <div className="hv-topbar">
         <div className="hv-window-dots"><i /><i /><i /></div>
-        <div className="hv-topbar-title"><span className="hv-brand-glyph">P</span><span>{visual.builtFor}</span></div>
+        <div className="hv-topbar-title"><img src="/logo.svg" alt="" className="hv-brand-logo brand-logo-light" /><img src="/logo-dark.svg" alt="" className="hv-brand-logo brand-logo-dark" /><span>{visual.builtFor}</span></div>
         <span className="hv-live"><i />{visual.ready}</span>
       </div>
 

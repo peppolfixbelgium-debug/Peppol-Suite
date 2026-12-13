@@ -1,4 +1,5 @@
 import type { PdfExtractionResult } from "./types";
+import type { SourceTextItem } from "./source-highlight";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_PAGES = 50;
@@ -166,4 +167,49 @@ export async function renderPdfPage(file: File, pageNumber = 1, target: HTMLCanv
   const ctx = target.getContext("2d");
   if (!ctx) return;
   await page.render({ canvasContext: ctx, viewport }).promise;
+}
+
+/**
+ * Text items with real pdf.js geometry for the field-to-source highlight.
+ * UI evidence only — extraction above is unchanged and nothing here feeds
+ * conversion, validation or quota. Rects are page fractions (top-left
+ * origin); rotated pages report `rect: null` rather than a wrong box.
+ */
+export async function collectPdfSourceItems(file: File): Promise<SourceTextItem[]> {
+  const pdfjs = await loadPdfjs();
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await pdfjs.getDocument({ data, password: "" }).promise;
+  const limit = Math.min(pdf.numPages, MAX_PAGES);
+  const items: SourceTextItem[] = [];
+
+  for (let i = 1; i <= limit; i += 1) {
+    const page = await pdf.getPage(i);
+    const viewport = page.getViewport({ scale: 1 });
+    const rotated = ((page.rotate % 360) + 360) % 360 !== 0;
+    const content = await page.getTextContent();
+    for (const item of content.items) {
+      if (!("str" in item) || typeof item.str !== "string" || !item.str.trim()) continue;
+      if (!Array.isArray(item.transform)) continue;
+      if (rotated || !(viewport.width > 0) || !(viewport.height > 0)) {
+        items.push({ page: i, text: item.str, rect: null });
+        continue;
+      }
+      // transform[4]/[5] is the baseline origin in PDF user space
+      // (bottom-left); width/height are user-space units at scale 1.
+      const left = (item.transform[4] ?? 0) / viewport.width;
+      const height = Math.max(item.height || 0, 1) / viewport.height;
+      const top = 1 - (item.transform[5] ?? 0) / viewport.height - height;
+      items.push({
+        page: i,
+        text: item.str,
+        rect: {
+          left,
+          top,
+          width: Math.max(item.width || 0, 0) / viewport.width,
+          height,
+        },
+      });
+    }
+  }
+  return items;
 }

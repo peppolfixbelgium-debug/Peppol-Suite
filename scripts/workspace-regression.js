@@ -16,7 +16,7 @@ const checks = [
   ["mode model", mode.includes('type AppMode = "simple" | "accountant"')],
   ["switchable modes", shell.includes("ModeSwitch") && shell.includes("chooseMode")],
   ["first-use chooser", shell.includes("ModeChooser") && shell.includes("How would you like to use Peppol Suite?")],
-  ["mobile mode switch", shell.includes("<ModeSwitch mode={mode}")],
+  ["mobile mode switch", shell.includes("<ModeSwitch lang={lang} mode={mode}")],
 ];
 
 const failed = checks.filter(([, ok]) => !ok);

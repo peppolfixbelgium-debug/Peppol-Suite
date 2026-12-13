@@ -1421,7 +1421,7 @@ pre { border:1px solid var(--border); }
 .hv-window-dots i:nth-child(3) { background:#59c9a2; }
 .hv-topbar-title { display:flex; min-width:0; align-items:center; gap:.48rem; color:var(--fg-muted); font-size:.62rem; font-weight:650; letter-spacing:.03em; }
 .hv-topbar-title > span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.hv-brand-glyph { display:grid; width:1.35rem; height:1.35rem; flex:none; place-items:center; border-radius:.42rem; background:linear-gradient(145deg,#4b86fa,#34d7ad); color:#fff; font-size:.7rem; font-weight:850; }
+.hv-brand-logo { height:1.15rem; width:auto; flex:none; }
 .hv-live { display:inline-flex; align-items:center; gap:.35rem; margin-left:auto; flex:none; color:var(--ok); font-size:.6rem; font-weight:750; white-space:nowrap; }
 .hv-live i { display:block; width:.36rem; height:.36rem; border-radius:50%; background:var(--ok); animation:hv-live-pulse 2.2s ease-in-out infinite; }
 @keyframes hv-live-pulse {
@@ -1676,3 +1676,47 @@ pre { border:1px solid var(--border); }
   .hv-particle, .hv-scan { opacity:0; }
   .hv-valid-badge { opacity:1; transform:none; }
 }
+
+/* Field-to-source highlighting: overlay boxes use real pdf.js text geometry
+   (page fractions), so they track the canvas at any rendered size. */
+.pdf-canvas-wrap { position:relative; line-height:0; }
+.pdf-source-highlight { position:absolute; z-index:2; border:2px solid #d97706; border-radius:.22rem; background:rgb(245 158 11 / .28); box-shadow:0 0 0 3px rgb(245 158 11 / .22); pointer-events:none; animation:source-highlight-in 220ms ease-out; }
+.pdf-source-highlight.is-partial { border-style:dashed; background:rgb(245 158 11 / .16); }
+@keyframes source-highlight-in { from { opacity:0; transform:scale(1.35); } to { opacity:1; transform:scale(1); } }
+.pdf-viewer-pager { display:inline-flex; flex:none; align-items:center; gap:.25rem; }
+.pdf-viewer-pager button { display:grid; width:1.55rem; height:1.55rem; place-items:center; border:1px solid #d8e1e7; border-radius:.35rem; background:#fff; color:#435461; }
+.pdf-viewer-pager button:disabled { opacity:.4; }
+.pdf-text-paper { width:100%; max-width:34rem; border:1px solid #d6dfe3; border-radius:.18rem; background:#fffefa; box-shadow:0 9px 25px #132b3d20; padding:1.1rem 1.2rem; color:#293d49; font-family:var(--font-mono); font-size:.68rem; line-height:1.65; }
+.pdf-text-line { display:block; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:.2rem; padding:0 .25rem; margin:0 -.25rem; }
+.pdf-text-line.is-source-match { background:rgb(245 158 11 / .32); box-shadow:inset 0 0 0 1.5px #d97706; }
+.source-evidence { display:flex; align-items:flex-start; gap:.6rem; margin-bottom:1rem; border:1px solid color-mix(in oklab,var(--accent) 32%,var(--border)); border-radius:.9rem; background:color-mix(in oklab,var(--accent-soft) 42%,var(--surface)); padding:.7rem .8rem; color:var(--fg); }
+.source-evidence[data-status="not-found"], .source-evidence[data-status="no-source"] { border-color:color-mix(in oklab,var(--warn) 42%,var(--border)); background:color-mix(in oklab,var(--warn) 7%,var(--surface)); }
+.source-evidence[data-status="generic"], .source-evidence[data-status="empty"] { border-color:var(--border); background:var(--elevated); }
+.source-evidence > svg { margin-top:.12rem; color:var(--accent); }
+.source-evidence[data-status="not-found"] > svg, .source-evidence[data-status="no-source"] > svg { color:var(--warn); }
+.source-evidence-title { font-size:.78rem; font-weight:750; }
+.source-evidence-value { font-family:var(--font-mono); font-weight:650; overflow-wrap:anywhere; }
+.source-evidence-body { margin-top:.15rem; font-size:.72rem; line-height:1.5; color:var(--fg-muted); }
+.source-evidence-snippet { margin-top:.35rem; border-left:3px solid #d97706; padding-left:.5rem; font-family:var(--font-mono); font-size:.66rem; line-height:1.55; color:var(--fg); overflow-wrap:anywhere; }
+.source-evidence-clear { display:grid; width:2rem; height:2rem; flex:none; place-items:center; border-radius:.5rem; color:var(--fg-muted); }
+.source-evidence-clear:hover { color:var(--fg); background:color-mix(in oklab,var(--border) 45%,transparent); }
+.source-evidence-hint { display:flex; align-items:center; gap:.4rem; margin-bottom:1rem; font-size:.72rem; color:var(--fg-muted); }
+.source-evidence-hint svg { flex:none; color:var(--accent); }
+@media (prefers-reduced-motion: reduce) { .pdf-source-highlight { animation:none; } }
+/* Dashboard tabs (Overview / History / Usage & plan / Clients & review / API keys / Settings) */
+.account-dashboard .dashboard-tabs { position:sticky; top:4.25rem; z-index:20; padding:.45rem; border:1px solid color-mix(in oklab,var(--border) 86%,transparent); border-radius:1rem; background:color-mix(in oklab,var(--elevated) 88%,transparent); backdrop-filter:blur(10px); }
+.account-dashboard .dashboard-tabs [role="tab"] { display:inline-flex; flex:none; align-items:center; gap:.45rem; padding:.55rem .85rem; border:1px solid transparent; border-radius:999px; color:var(--fg-muted); font-size:.8rem; font-weight:650; white-space:nowrap; transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease; }
+.account-dashboard .dashboard-tabs [role="tab"]:hover { color:var(--fg); border-color:color-mix(in oklab,var(--accent) 35%,var(--border)); }
+.account-dashboard .dashboard-tabs [role="tab"][data-active] { background:var(--accent); color:var(--accent-fg); }
+.account-dashboard .dashboard-tabs [role="tab"]:focus-visible { outline:2px solid color-mix(in oklab,var(--accent) 72%,transparent); outline-offset:2px; }
+.dashboard-tab-badge { display:inline-grid; min-width:1.25rem; height:1.25rem; place-items:center; padding:0 .3rem; border-radius:999px; background:color-mix(in oklab,var(--danger) 16%,var(--elevated)); color:var(--danger); font-size:.68rem; font-weight:750; }
+.account-dashboard .dashboard-tabs [role="tab"][data-active] .dashboard-tab-badge { background:color-mix(in oklab,var(--accent-fg) 22%,transparent); color:var(--accent-fg); }
+.dashboard-stat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-top:1rem; }
+@media (min-width:1024px) { .dashboard-stat-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.dashboard-stat-card { display:grid; gap:.3rem; padding:1rem; text-align:left; border:1px solid color-mix(in oklab,var(--border) 86%,transparent); border-radius:1.15rem; background:linear-gradient(145deg,color-mix(in oklab,var(--accent) 3%,var(--elevated)),var(--elevated) 70%); transition:border-color 160ms ease,transform 160ms ease; }
+.dashboard-stat-card:hover { border-color:color-mix(in oklab,var(--accent) 40%,var(--border)); transform:translateY(-1px); }
+.dashboard-stat-card:focus-visible { outline:2px solid color-mix(in oklab,var(--accent) 72%,transparent); outline-offset:2px; }
+.dashboard-stat-value { font-family:var(--font-display,inherit); font-size:1.7rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+.dashboard-stat-label { color:var(--fg-muted); font-size:.78rem; font-weight:600; }
+#dashboard-panel-usage-plan .account-section { margin-top:0; }
+@media (max-width:639px) { .account-dashboard .dashboard-tabs { top:3.75rem; } }

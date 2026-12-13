@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Copy, Download, FileText, Loader2, Lock, Upload } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Copy, Download, FileText, Loader2, Lock, ScanSearch, Upload, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InvoiceForm } from "@/components/invoice-form";
 import { IssuesList } from "@/components/issues-list";
@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { saveConversion } from "@/lib/peppol/conversions";
 import { extractInvoice } from "@/lib/peppol/extract";
 import { t } from "@/lib/peppol/i18n";
-import { extractPdfText, renderPdfPage, type PdfProgress } from "@/lib/peppol/pdf";
+import { collectPdfSourceItems, extractPdfText, renderPdfPage, type PdfProgress } from "@/lib/peppol/pdf";
+import { findFieldEvidence, textSourceItems, type SourceTextItem } from "@/lib/peppol/source-highlight";
 import { consumeAnonymousQuota, fetchQuota, getAnonymousQuota, type QuotaState } from "@/lib/peppol/quota";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { SAMPLE_INVOICE_TEXT } from "@/lib/peppol/sample";
@@ -19,6 +20,7 @@ import { cn, downloadBlob } from "@/lib/utils";
 import { ClientPicker, suggestedClient } from "@/components/client-picker";
 import { getSelectedWorkspaceClientId, getWorkspaceClients, setSelectedWorkspaceClient, type WorkspaceClient } from "@/lib/peppol/client-workspace";
 import { useAppMode } from "@/lib/peppol/app-mode";
+import { useModalDialog } from "@/components/use-modal-dialog";
 
 type Search = { sample?: boolean; client?: string };
 const READINESS_HANDOFF_KEY = "peppol-readiness-handoff";
@@ -49,9 +51,9 @@ function looksLikeInvoice(text: string): boolean {
 }
 
 const clientCopy = {
-  en: { title: "Client for this invoice", optional: "Optional. Choose a client before upload, or let the invoice suggest one after extraction.", manage: "Manage clients", selected: "Selected client", found: "Possible client found", foundQuestion: "We found {name}. Is this the client you want to process this invoice for?", confirm: "Confirm client", continue: "Continue without client" },
-  fr: { title: "Client pour cette facture", optional: "Facultatif. Choisissez un client avant l’import ou laissez la facture en suggérer un après extraction.", manage: "Gérer les clients", selected: "Client sélectionné", found: "Client possible trouvé", foundQuestion: "Nous avons trouvé {name}. Est-ce le client pour lequel vous voulez traiter cette facture ?", confirm: "Confirmer le client", continue: "Continuer sans client" },
-  nl: { title: "Klant voor deze factuur", optional: "Optioneel. Kies een klant vóór het uploaden of laat de factuur er na extractie één voorstellen.", manage: "Klanten beheren", selected: "Geselecteerde klant", found: "Mogelijke klant gevonden", foundQuestion: "We hebben {name} gevonden. Is dit de klant waarvoor u deze factuur wilt verwerken?", confirm: "Klant bevestigen", continue: "Doorgaan zonder klant" },
+  en: { title: "Client for this invoice", optional: "Optional. Choose a client before upload, or let the invoice suggest one after extraction.", manage: "Manage clients", selected: "Selected client", found: "Possible client found", foundQuestion: "We found {name}. Is this the client you want to process this invoice for?", confirm: "Confirm client", continue: "Continue without client", dialogLabel: "Client confirmation" },
+  fr: { title: "Client pour cette facture", optional: "Facultatif. Choisissez un client avant l’import ou laissez la facture en suggérer un après extraction.", manage: "Gérer les clients", selected: "Client sélectionné", found: "Client possible trouvé", foundQuestion: "Nous avons trouvé {name}. Est-ce le client pour lequel vous voulez traiter cette facture ?", confirm: "Confirmer le client", continue: "Continuer sans client", dialogLabel: "Confirmation du client" },
+  nl: { title: "Klant voor deze factuur", optional: "Optioneel. Kies een klant vóór het uploaden of laat de factuur er na extractie één voorstellen.", manage: "Klanten beheren", selected: "Geselecteerde klant", found: "Mogelijke klant gevonden", foundQuestion: "We hebben {name} gevonden. Is dit de klant waarvoor u deze factuur wilt verwerken?", confirm: "Klant bevestigen", continue: "Doorgaan zonder klant", dialogLabel: "Klantbevestiging" },
 } as const;
 
 // Presentation copy only — conversion, validation and quota logic are untouched.
@@ -82,6 +84,23 @@ const converterCopy = {
     xmlLocked: "Your XML will appear here after you review the fields and prepare it. Preparing uses 1 unit; downloading does not.",
     prepareFirstDownload: "Prepare the XML first. The unit is used when the XML is prepared, not when it is downloaded.",
     prepareFirstCopy: "Prepare the XML first. Copying is available after the XML is prepared.",
+    sourceDocument: "SOURCE DOCUMENT",
+    pdfLoaded: "PDF loaded",
+    awaitingPdf: "Awaiting PDF",
+    xmlGeneratedLabel: "Generated UBL XML",
+    xmlLockedLabel: "XML preview locked until prepared",
+    notInvoice: "This PDF does not contain enough invoice evidence. Upload an invoice with an invoice number or issue date plus VAT/tax and total details.",
+    anonQuotaUsed: "Your anonymous trial quota is used up. Create a free account to continue.",
+    convertFailed: "Unable to convert invoice. Please try again.",
+    pdfErrors: {
+      NOT_PDF: "This file is not a PDF invoice. Choose a .pdf file.",
+      EMPTY_FILE: "This PDF file is empty. Choose a real invoice PDF.",
+      TOO_LARGE: "This PDF is {size} MB. The in-browser limit is 20 MB — split the file or export a smaller PDF.",
+      NO_TEXT: "This PDF has no extractable text. Scanned invoices need OCR, which we do not run in your browser. Export a text-based PDF from your accounting tool.",
+      PASSWORD: "This PDF is password-protected. Remove the password and try again.",
+      CORRUPT: "We could not read this PDF. Try re-exporting it from the original tool.",
+      UNKNOWN: "We could not read this PDF. Try re-exporting it from the original tool.",
+    },
   },
   fr: {
     waiting: "En attente de facture",
@@ -109,6 +128,23 @@ const converterCopy = {
     xmlLocked: "Votre XML apparaîtra ici après vérification des champs et préparation. La préparation utilise 1 unité ; le téléchargement, non.",
     prepareFirstDownload: "Préparez d’abord le XML. L’unité est utilisée lors de la préparation, pas lors du téléchargement.",
     prepareFirstCopy: "Préparez d’abord le XML. La copie est disponible après la préparation.",
+    sourceDocument: "DOCUMENT SOURCE",
+    pdfLoaded: "PDF chargé",
+    awaitingPdf: "En attente du PDF",
+    xmlGeneratedLabel: "XML UBL généré",
+    xmlLockedLabel: "Aperçu XML verrouillé jusqu’à la préparation",
+    notInvoice: "Ce PDF ne contient pas assez d’éléments de facture. Importez une facture avec un numéro ou une date d’émission, plus la TVA et les totaux.",
+    anonQuotaUsed: "Votre quota d’essai anonyme est épuisé. Créez un compte gratuit pour continuer.",
+    convertFailed: "Impossible de convertir la facture. Veuillez réessayer.",
+    pdfErrors: {
+      NOT_PDF: "Ce fichier n’est pas une facture PDF. Choisissez un fichier .pdf.",
+      EMPTY_FILE: "Ce fichier PDF est vide. Choisissez une vraie facture PDF.",
+      TOO_LARGE: "Ce PDF fait {size} Mo. La limite dans le navigateur est de 20 Mo — divisez le fichier ou exportez un PDF plus petit.",
+      NO_TEXT: "Ce PDF ne contient aucun texte extractible. Les factures scannées nécessitent un OCR, que nous n’exécutons pas dans votre navigateur. Exportez un PDF texte depuis votre outil comptable.",
+      PASSWORD: "Ce PDF est protégé par mot de passe. Retirez le mot de passe et réessayez.",
+      CORRUPT: "Impossible de lire ce PDF. Essayez de le réexporter depuis l’outil d’origine.",
+      UNKNOWN: "Impossible de lire ce PDF. Essayez de le réexporter depuis l’outil d’origine.",
+    },
   },
   nl: {
     waiting: "Wachten op factuur",
@@ -136,6 +172,85 @@ const converterCopy = {
     xmlLocked: "Uw XML verschijnt hier nadat u de velden hebt gecontroleerd en voorbereid. Voorbereiden gebruikt 1 eenheid; downloaden niet.",
     prepareFirstDownload: "Bereid eerst de XML voor. De eenheid wordt gebruikt bij het voorbereiden, niet bij het downloaden.",
     prepareFirstCopy: "Bereid eerst de XML voor. Kopiëren kan nadat de XML is voorbereid.",
+    sourceDocument: "BRONDOCUMENT",
+    pdfLoaded: "Pdf geladen",
+    awaitingPdf: "Wachten op pdf",
+    xmlGeneratedLabel: "Gegenereerde UBL-XML",
+    xmlLockedLabel: "XML-voorbeeld vergrendeld tot voorbereiding",
+    notInvoice: "Deze pdf bevat onvoldoende factuurgegevens. Upload een factuur met een factuurnummer of factuurdatum plus btw- en totaalgegevens.",
+    anonQuotaUsed: "Uw anonieme proefquota is op. Maak een gratis account om door te gaan.",
+    convertFailed: "Factuur omzetten mislukt. Probeer het opnieuw.",
+    pdfErrors: {
+      NOT_PDF: "Dit bestand is geen pdf-factuur. Kies een .pdf-bestand.",
+      EMPTY_FILE: "Dit pdf-bestand is leeg. Kies een echte pdf-factuur.",
+      TOO_LARGE: "Deze pdf is {size} MB. De limiet in de browser is 20 MB — splits het bestand of exporteer een kleinere pdf.",
+      NO_TEXT: "Deze pdf bevat geen uitleesbare tekst. Gescande facturen vereisen OCR, die we niet in uw browser uitvoeren. Exporteer een tekst-pdf uit uw boekhoudtool.",
+      PASSWORD: "Deze pdf is met een wachtwoord beveiligd. Verwijder het wachtwoord en probeer opnieuw.",
+      CORRUPT: "We konden deze pdf niet lezen. Exporteer hem opnieuw uit de oorspronkelijke tool.",
+      UNKNOWN: "We konden deze pdf niet lezen. Exporteer hem opnieuw uit de oorspronkelijke tool.",
+    },
+  },
+} as const;
+
+// Field-to-source evidence copy. Presentation only — the search itself lives
+// in source-highlight.ts and never feeds conversion, validation or quota.
+const sourceCopy = {
+  en: {
+    hint: "Select a field to see where its value appears in the source document.",
+    found: (page: number) => `Found on page ${page} — highlighted in the preview.`,
+    foundText: "Found in the source text — highlighted below.",
+    matches: (count: number) => `${count} matches in the document; showing the first — check it is the right one.`,
+    partial: (page: number, matched: string) => `Partial match on page ${page} (“${matched}”) — the full value is not printed as-is.`,
+    partialText: (matched: string) => `Partial match (“${matched}”) — the full value is not printed as-is.`,
+    notFound: "Not found in the source text — it may have been edited, derived, or printed differently. Check it manually.",
+    empty: "Empty — nothing to locate yet.",
+    generic: "Code or default value — not pinpointed in the source.",
+    noSource: "No source document — entered manually.",
+    showInPdf: "Show in PDF",
+    clear: "Clear source highlight",
+    loadedPdf: "PDF loaded",
+    loadedText: "Text loaded",
+    textChip: "TEXT",
+    prevPage: "Previous page",
+    nextPage: "Next page",
+  },
+  fr: {
+    hint: "Sélectionnez un champ pour voir où sa valeur apparaît dans le document source.",
+    found: (page: number) => `Trouvé page ${page} — surligné dans l’aperçu.`,
+    foundText: "Trouvé dans le texte source — surligné ci-dessous.",
+    matches: (count: number) => `${count} occurrences dans le document ; la première est affichée — vérifiez que c’est la bonne.`,
+    partial: (page: number, matched: string) => `Correspondance partielle page ${page} (« ${matched} ») — la valeur complète n’est pas imprimée telle quelle.`,
+    partialText: (matched: string) => `Correspondance partielle (« ${matched} ») — la valeur complète n’est pas imprimée telle quelle.`,
+    notFound: "Introuvable dans le texte source — valeur peut-être modifiée, déduite ou imprimée différemment. Vérifiez manuellement.",
+    empty: "Vide — rien à localiser pour l’instant.",
+    generic: "Code ou valeur par défaut — non localisé dans la source.",
+    noSource: "Aucun document source — saisi manuellement.",
+    showInPdf: "Voir dans le PDF",
+    clear: "Effacer la surbrillance source",
+    loadedPdf: "PDF chargé",
+    loadedText: "Texte chargé",
+    textChip: "TEXTE",
+    prevPage: "Page précédente",
+    nextPage: "Page suivante",
+  },
+  nl: {
+    hint: "Selecteer een veld om te zien waar de waarde in het brondocument staat.",
+    found: (page: number) => `Gevonden op pagina ${page} — gemarkeerd in het voorbeeld.`,
+    foundText: "Gevonden in de brontekst — hieronder gemarkeerd.",
+    matches: (count: number) => `${count} treffers in het document; de eerste wordt getoond — controleer of het de juiste is.`,
+    partial: (page: number, matched: string) => `Gedeeltelijke treffer op pagina ${page} (“${matched}”) — de volledige waarde staat er niet letterlijk.`,
+    partialText: (matched: string) => `Gedeeltelijke treffer (“${matched}”) — de volledige waarde staat er niet letterlijk.`,
+    notFound: "Niet gevonden in de brontekst — mogelijk bewerkt, afgeleid of anders afgedrukt. Controleer handmatig.",
+    empty: "Leeg — nog niets te lokaliseren.",
+    generic: "Code of standaardwaarde — niet aangewezen in de bron.",
+    noSource: "Geen brondocument — handmatig ingevoerd.",
+    showInPdf: "Toon in pdf",
+    clear: "Bronmarkering wissen",
+    loadedPdf: "Pdf geladen",
+    loadedText: "Tekst geladen",
+    textChip: "TEKST",
+    prevPage: "Vorige pagina",
+    nextPage: "Volgende pagina",
   },
 } as const;
 
@@ -163,12 +278,97 @@ function ConverterPage() {
   const [manualEntry, setManualEntry] = useState(false);
   const [copied, setCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  // Field-to-source evidence: document text items (with pdf.js geometry for
+  // real PDFs, line-only for the sample/readiness text) plus the focused field.
+  const [sourceItems, setSourceItems] = useState<SourceTextItem[] | null>(null);
+  const [sourceText, setSourceText] = useState<string | null>(null);
+  const [sourceFile, setSourceFile] = useState<File | null>(null);
+  const [previewPage, setPreviewPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
+  const [activeField, setActiveField] = useState<{ key: string; label: string } | null>(null);
+  const sourceTokenRef = useRef(0);
+  const source = sourceCopy[lang];
   const inputRef = useRef<HTMLInputElement>(null);
   const copiedTimerRef = useRef<number | null>(null);
+  // Escape on the client dialog only dismisses it, keeping the current
+  // selection; Confirm / Continue without client remain the explicit choices.
+  const clientDialogRef = useModalDialog<HTMLElement>(clientChoiceOpen && Boolean(clientSuggestion), () => setClientChoiceOpen(false));
+  const upgradeDialogRef = useModalDialog<HTMLDivElement>(showUpgrade, () => setShowUpgrade(false), { lockScroll: true });
 
   // The field form is revealed only after extraction/sample, manual entry,
   // or a deep link to a field — not as a blank ~35-field form up front.
   const formRevealed = checked || manualEntry;
+
+  const clearSource = useCallback(() => {
+    sourceTokenRef.current += 1;
+    setSourceItems(null);
+    setSourceText(null);
+    setSourceFile(null);
+    setPreviewPage(1);
+    setPageCount(0);
+    setActiveField(null);
+  }, []);
+
+  const setTextSource = useCallback((text: string) => {
+    sourceTokenRef.current += 1;
+    setSourceItems(textSourceItems(text));
+    setSourceText(text);
+    setSourceFile(null);
+    setPreviewPage(1);
+    setPageCount(0);
+    setActiveField(null);
+  }, []);
+
+  const activeValue = useMemo(() => {
+    if (!activeField) return "";
+    if (activeField.key.startsWith("line:")) {
+      const [, index, key] = activeField.key.split(":");
+      const line = data.lines[Number(index)];
+      return line ? String(line[key as keyof typeof line] ?? "") : "";
+    }
+    const field = data[activeField.key as keyof InvoiceData];
+    return field && typeof field === "object" && "value" in field ? field.value : "";
+  }, [activeField, data]);
+
+  const evidence = useMemo(
+    () => (activeField ? findFieldEvidence(sourceItems, activeField.key, activeValue) : null),
+    [activeField, activeValue, sourceItems],
+  );
+
+  // Follow the match to its page; render failures must not block review.
+  useEffect(() => {
+    if (evidence?.page && sourceFile && evidence.page !== previewPage) {
+      setPreviewPage(evidence.page);
+    }
+  }, [evidence?.page, previewPage, sourceFile]);
+
+  useEffect(() => {
+    if (!sourceFile || !canvasRef.current) return;
+    // Preview failure must not block extraction or validation.
+    void renderPdfPage(sourceFile, previewPage, canvasRef.current).catch(() => undefined);
+  }, [sourceFile, previewPage]);
+
+  // Keep the matched line visible inside the text-source paper.
+  useEffect(() => {
+    if (!sourceText || evidence?.lineIndex == null || !stageRef.current) return;
+    const mark = stageRef.current.querySelector<HTMLElement>("[data-source-match]");
+    if (mark) {
+      stageRef.current.scrollTop = Math.max(0, mark.offsetTop - stageRef.current.clientHeight / 2);
+    }
+  }, [sourceText, evidence?.lineIndex, evidence?.status]);
+
+  const handleFieldFocus = useCallback(
+    (field: { key: string; label: string }) => {
+      const prefix = field.key.startsWith("supplier")
+        ? `${t(lang, "supplier")} · `
+        : field.key.startsWith("customer")
+          ? `${t(lang, "customer")} · `
+          : "";
+      setActiveField({ key: field.key, label: `${prefix}${field.label}` });
+    },
+    [lang],
+  );
 
   useEffect(() => {
     if (!conversionReady) setCopied(false);
@@ -212,6 +412,7 @@ function ConverterPage() {
     if (!handoffText?.trim()) return;
     sessionStorage.removeItem(READINESS_HANDOFF_KEY);
     setData(extractInvoice(handoffText));
+    setTextSource(handoffText);
     setFileName("readiness-invoice.pdf");
     setError(null);
     setConversionReady(false);
@@ -222,7 +423,7 @@ function ConverterPage() {
       if (target) document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "center" });
       document.getElementById(target)?.focus({ preventScroll: true });
     }, 0);
-  }, [sample]);
+  }, [sample, setTextSource]);
 
   const xml = useMemo(() => buildUblXml(data), [data]);
   const result = useMemo(() => validateInvoice(data), [data]);
@@ -233,13 +434,14 @@ function ConverterPage() {
 
   const loadSample = useCallback(() => {
     setData(extractInvoice(SAMPLE_INVOICE_TEXT));
+    setTextSource(SAMPLE_INVOICE_TEXT);
     setFileName("sample-invoice.txt");
     setError(null);
     setConversionReady(false);
     setChecked(true);
     setManualEntry(false);
     setTab("fields");
-  }, []);
+  }, [setTextSource]);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("sample");
@@ -255,21 +457,29 @@ function ConverterPage() {
 
     if (!extracted.success) {
       setData(EMPTY_INVOICE);
+      clearSource();
       setFileName(null);
       setChecked(false);
       setManualEntry(false);
       setTab("pdf");
-      setError(extracted.error?.userMessage ?? "Could not read PDF.");
+      const pdfError = extracted.error;
+      const size = pdfError?.userMessage.match(/[\d.]+/)?.[0] ?? "";
+      setError(
+        pdfError
+          ? (copy.pdfErrors[pdfError.code as keyof typeof copy.pdfErrors] ?? copy.pdfErrors.UNKNOWN).replace("{size}", size)
+          : copy.pdfErrors.UNKNOWN,
+      );
       return;
     }
 
     if (!looksLikeInvoice(extracted.fullText)) {
       setData(EMPTY_INVOICE);
+      clearSource();
       setFileName(null);
       setChecked(false);
       setManualEntry(false);
       setTab("pdf");
-      setError("This PDF does not contain enough invoice evidence. Upload an invoice with an invoice number or issue date plus VAT/tax and total details.");
+      setError(copy.notInvoice);
       return;
     }
 
@@ -281,14 +491,22 @@ function ConverterPage() {
     setData(nextData);
     setFileName(file.name);
     setChecked(true);
+    setManualEntry(false);
     setTab("fields");
-    if (canvasRef.current) {
-      try {
-        await renderPdfPage(file, 1, canvasRef.current);
-      } catch {
-        // Preview failure must not block extraction or validation.
-      }
-    }
+    const token = ++sourceTokenRef.current;
+    setSourceText(null);
+    setSourceItems(null);
+    setSourceFile(file);
+    setPreviewPage(1);
+    setPageCount(extracted.pageCount);
+    setActiveField(null);
+    // Geometry for field-to-source highlighting; if it fails, fall back to
+    // snippet-only evidence from the extracted text (no fake positions).
+    void collectPdfSourceItems(file)
+      .then((items) => { if (sourceTokenRef.current === token) setSourceItems(items); })
+      .catch(() => {
+        if (sourceTokenRef.current === token) setSourceItems(textSourceItems(extracted.fullText));
+      });
   }
 
   async function onConvert() {
@@ -299,7 +517,7 @@ function ConverterPage() {
       if (!user) {
         if (quota.remaining <= 0) {
           setShowUpgrade(true);
-          setError("Your anonymous trial quota is used up. Create a free account to continue.");
+          setError(copy.anonQuotaUsed);
           return;
         }
         const next = consumeAnonymousQuota();
@@ -322,9 +540,13 @@ function ConverterPage() {
       setTab("xml");
       void fetchQuota().then(setQuota).catch(() => undefined);
     } catch (e) {
-      const message = e instanceof Error ? e.message : "Unable to convert invoice.";
-      if (/limit reached/i.test(message)) setShowUpgrade(true);
-      setError(message);
+      const message = e instanceof Error ? e.message : "";
+      if (/limit reached/i.test(message)) {
+        setShowUpgrade(true);
+        setError(t(lang, "quota_full"));
+      } else {
+        setError(copy.convertFailed);
+      }
     } finally {
       setConverting(false);
     }
@@ -360,7 +582,7 @@ function ConverterPage() {
           <p className="mt-2 max-w-2xl text-sm text-muted">{t(lang, "convert_sub")}</p>
         </div>
         <p className="converter-quota-chip">{quota.adminTestMode
-          ? (lang === "fr" ? `Mode test administrateur · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} unités de test` : lang === "nl" ? `Beheerder-testmodus · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} testeenheden` : `Admin test mode · ${quota.used.toLocaleString()} / ${quota.limit.toLocaleString()} test units`)
+          ? (lang === "fr" ? `Mode test administrateur · ${quota.used.toLocaleString("fr-BE")} / ${quota.limit.toLocaleString("fr-BE")} unités de test` : lang === "nl" ? `Beheerder-testmodus · ${quota.used.toLocaleString("nl-BE")} / ${quota.limit.toLocaleString("nl-BE")} testeenheden` : `Admin test mode · ${quota.used.toLocaleString("en-GB")} / ${quota.limit.toLocaleString("en-GB")} test units`)
           : t(lang, "quota", { used: quota.used, limit: quota.limit })}</p>
       </div>
 
@@ -394,22 +616,58 @@ function ConverterPage() {
         ))}
       </div>
 
-      {clientChoiceOpen && clientSuggestion ? <section className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-label="Client confirmation"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
+      {clientChoiceOpen && clientSuggestion ? <section ref={clientDialogRef} tabIndex={-1} data-autofocus className="mt-6 rounded-2xl border-2 border-accent/40 bg-accent/5 p-5" role="dialog" aria-modal="true" aria-label={clientText.dialogLabel}><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{clientText.found}</p><h2 className="mt-1 font-display text-xl">{clientText.foundQuestion.replace("{name}", clientSuggestion.name)}</h2><div className="mt-4"><ClientPicker value={selectedClient} onChange={setSelectedClient} /></div><div className="mt-3 flex flex-wrap gap-2"><Button type="button" onClick={() => { setSelectedClient(clientSuggestion); if (user) setSelectedWorkspaceClient(user.id, clientSuggestion.id); setClientChoiceOpen(false); }}>{clientText.confirm}</Button><Button type="button" variant="outline" onClick={() => { setSelectedClient(null); if (user) setSelectedWorkspaceClient(user.id, null); setClientChoiceOpen(false); }}>{clientText.continue}</Button></div></section> : null}
 <div className="converter-panels converter-workspace mt-5 grid gap-4 lg:grid-cols-3">
         <section className={cn("converter-panel converter-pdf-panel rounded-2xl border border-border bg-elevated p-4", tab !== "pdf" && "hidden lg:block")}>
           <div className="converter-panel-heading">
-            <div><p className="converter-panel-kicker">01 / SOURCE DOCUMENT</p><h2>{t(lang, "drop_title")}</h2></div>
-            <span className={cn("converter-state-pill", fileName ? "is-loaded" : "is-empty")}>{fileName ? "PDF loaded" : "Awaiting PDF"}</span>
+            <div><p className="converter-panel-kicker">01 / {copy.sourceDocument}</p><h2>{t(lang, "drop_title")}</h2></div>
+            <span className={cn("converter-state-pill", fileName ? "is-loaded" : "is-empty")}>{fileName ? (sourceText ? source.loadedText : source.loadedPdf) : copy.awaitingPdf}</span>
           </div>
           <div className="pdf-viewer">
             <div className="pdf-viewer-toolbar">
               <span className="pdf-viewer-app-mark"><FileText className="size-3.5" /></span>
               <span className="pdf-viewer-filename" title={fileName ?? undefined}>{fileName ?? (lang === "fr" ? "Aucun document sélectionné" : lang === "nl" ? "Geen document geselecteerd" : "No document selected")}</span>
-              <span className="pdf-viewer-page-chip">{fileName ? "PDF" : "—"}</span>
+              {sourceFile && pageCount > 1 ? (
+                <span className="pdf-viewer-pager">
+                  <button type="button" aria-label={source.prevPage} disabled={previewPage <= 1} onClick={() => setPreviewPage((page) => Math.max(1, page - 1))}><ChevronLeft className="size-3.5" /></button>
+                  <span className="pdf-viewer-page-chip">{previewPage} / {pageCount}</span>
+                  <button type="button" aria-label={source.nextPage} disabled={previewPage >= pageCount} onClick={() => setPreviewPage((page) => Math.min(pageCount, page + 1))}><ChevronRight className="size-3.5" /></button>
+                </span>
+              ) : (
+                <span className="pdf-viewer-page-chip">{fileName ? (sourceText ? source.textChip : pageCount > 0 ? `1 / ${pageCount}` : "PDF") : "—"}</span>
+              )}
             </div>
-            <div className={cn("pdf-paper-stage", fileName ? "has-document" : "is-empty")}>
+            <div ref={stageRef} className={cn("pdf-paper-stage", fileName ? "has-document" : "is-empty")}>
               {!fileName ? <div className="pdf-empty-state"><span className="pdf-empty-icon"><FileText className="size-7" /></span><strong>{lang === "fr" ? "Votre facture apparaîtra ici" : lang === "nl" ? "Uw factuur verschijnt hier" : "Your invoice will appear here"}</strong><p>{t(lang, "drop_hint")}</p><span className="pdf-empty-privacy"><Lock className="size-3.5" />{lang === "fr" ? "Traité dans le navigateur" : lang === "nl" ? "Verwerkt in de browser" : "Processed in your browser"}</span></div> : null}
-              <canvas ref={canvasRef} className="pdf-document-canvas" />
+              {sourceText ? (
+                <div className="pdf-text-paper" aria-label={fileName ?? undefined}>
+                  {sourceText.split(/\n/).map((line) => line.trim()).filter(Boolean).map((line, index) => (
+                    <span
+                      key={index}
+                      className={cn("pdf-text-line", evidence?.lineIndex === index && (evidence.status === "found" || evidence.status === "partial") && "is-source-match")}
+                      data-source-match={evidence?.lineIndex === index && (evidence.status === "found" || evidence.status === "partial") ? true : undefined}
+                    >{line}</span>
+                  ))}
+                </div>
+              ) : null}
+              <div className={cn("pdf-canvas-wrap", sourceText && "hidden")}>
+                <canvas ref={canvasRef} className="pdf-document-canvas" />
+                {evidence && evidence.page === previewPage
+                  ? evidence.rects.map((rect, index) => (
+                      <span
+                        key={index}
+                        aria-hidden="true"
+                        className={cn("pdf-source-highlight", evidence.status === "partial" && "is-partial")}
+                        style={{
+                          left: `${rect.left * 100}%`,
+                          top: `${rect.top * 100}%`,
+                          width: `${Math.max(rect.width * 100, 0.8)}%`,
+                          height: `${Math.max(rect.height * 100, 1.2)}%`,
+                        }}
+                      />
+                    ))
+                  : null}
+              </div>
             </div>
           </div>
           <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void onFile(f); }} className="pdf-upload-target mt-3">
@@ -437,7 +695,38 @@ function ConverterPage() {
           {formRevealed ? (
             <>
               <p className="mb-4 text-xs text-muted">{result.ok ? (conversionReady ? copy.readyBody : copy.passBody) : copy.failBody}</p>
-              <InvoiceForm data={data} onChange={(next) => { setData(next); setConversionReady(false); }} lang={lang} />
+              {activeField && evidence ? (
+                <div className="source-evidence" data-status={evidence.status} role="status">
+                  <ScanSearch className="size-4 shrink-0" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="source-evidence-title">{activeField.label}{activeValue ? <> · <span className="source-evidence-value">{activeValue}</span></> : null}</p>
+                    <p className="source-evidence-body">
+                      {evidence.status === "found"
+                        ? sourceText ? source.foundText : source.found(evidence.page ?? previewPage)
+                        : evidence.status === "partial"
+                          ? sourceText ? source.partialText(evidence.matchedText ?? "") : source.partial(evidence.page ?? previewPage, evidence.matchedText ?? "")
+                          : evidence.status === "not-found"
+                            ? source.notFound
+                            : evidence.status === "empty"
+                              ? source.empty
+                              : evidence.status === "generic"
+                                ? source.generic
+                                : source.noSource}
+                      {(evidence.status === "found" || evidence.status === "partial") && evidence.matchCount > 1 ? <> {source.matches(evidence.matchCount)}</> : null}
+                    </p>
+                    {evidence.snippet ? <p className="source-evidence-snippet">“{evidence.snippet}”</p> : null}
+                  </div>
+                  {(evidence.status === "found" || evidence.status === "partial") && !sourceText ? (
+                    <Button type="button" variant="outline" size="sm" className="lg:hidden" onClick={() => setTab("pdf")}>{source.showInPdf}</Button>
+                  ) : null}
+                  <button type="button" className="source-evidence-clear" aria-label={source.clear} title={source.clear} onClick={() => setActiveField(null)}>
+                    <X className="size-4" />
+                  </button>
+                </div>
+              ) : (
+                <p className="source-evidence-hint"><ScanSearch className="size-3.5" aria-hidden="true" />{source.hint}</p>
+              )}
+              <InvoiceForm data={data} onChange={(next) => { setData(next); setConversionReady(false); }} lang={lang} onFieldFocus={handleFieldFocus} />
               <div className="mt-6"><h3 className="mb-2 text-sm font-medium">{t(lang, "issues")}</h3><IssuesList result={result} lang={lang} /></div>
             </>
           ) : (
@@ -453,7 +742,7 @@ function ConverterPage() {
                   <FileText className="size-4" />{t(lang, "sample")}
                 </Button>
               </div>
-              <Button type="button" variant="ghost" size="sm" className="mt-3" onClick={() => { setManualEntry(true); setTab("fields"); }}>
+              <Button type="button" variant="ghost" size="sm" className="mt-3" onClick={() => { clearSource(); setManualEntry(true); setTab("fields"); }}>
                 {copy.manual}
               </Button>
             </div>
@@ -484,11 +773,11 @@ function ConverterPage() {
             <li aria-hidden="true">→</li>
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
-          <pre className={cn("mt-3 max-h-[70vh] flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? "Generated UBL XML" : "XML preview locked until prepared"}>{conversionReady ? xml : copy.xmlLocked}</pre>
+          <pre className={cn("mt-3 max-h-[70vh] flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : copy.xmlLocked}</pre>
         </section>
       </div>
 
-      {showUpgrade ? <div className="fixed inset-0 z-50 grid place-items-center bg-fg/40 p-4"><div className="w-full max-w-md rounded-2xl border border-border bg-elevated p-6"><h3 className="font-display text-2xl">{t(lang, "quota_full")}</h3><p className="mt-2 text-sm text-muted">{t(lang, "convert_sub")}</p><div className="mt-5 flex flex-wrap gap-2"><Button type="button" variant="outline" onClick={() => setShowUpgrade(false)}>{t(lang, "continue")}</Button><Button asChild><Link to="/pricing">{t(lang, "upgrade")}</Link></Button></div></div></div> : null}
+      {showUpgrade ? <div className="fixed inset-0 z-50 grid place-items-center bg-fg/40 p-4" onClick={() => setShowUpgrade(false)}><div ref={upgradeDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="upgrade-title" className="w-full max-w-md rounded-2xl border border-border bg-elevated p-6" onClick={(event) => event.stopPropagation()}><h3 id="upgrade-title" className="font-display text-2xl">{t(lang, "quota_full")}</h3><p className="mt-2 text-sm text-muted">{t(lang, "convert_sub")}</p><div className="mt-5 flex flex-wrap gap-2"><Button type="button" variant="outline" onClick={() => setShowUpgrade(false)}>{t(lang, "continue")}</Button><Button asChild><Link to="/pricing">{t(lang, "upgrade")}</Link></Button></div></div></div> : null}
     </main>
   );
 }
