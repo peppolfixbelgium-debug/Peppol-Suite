@@ -3,6 +3,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CustomSelect } from "@/components/ui/custom-select";
 import type { Confidence, InvoiceData, InvoiceField, InvoiceLine } from "@/lib/peppol/types";
 import { t, type Lang } from "@/lib/peppol/i18n";
 import { cn } from "@/lib/utils";
@@ -319,15 +320,17 @@ export function InvoiceForm({
           <Field onFieldFocus={onFieldFocus} id="invoice-field-invoiceNumber" label={t(lang, "f_invoice")} field={data.invoiceNumber} lang={lang} onChange={(f) => set("invoiceNumber", f)} />
           <label className="grid gap-1">
             <span className="text-xs font-medium text-muted">{copy.documentType}</span>
-            <select
-              className="h-11 rounded-md border border-border bg-surface px-3 text-sm"
+            <CustomSelect
+              ariaLabel={copy.documentType}
+              triggerClassName="rounded-md"
               value={data.invoiceTypeCode.value}
               onFocus={() => onFieldFocus?.({ key: "invoiceTypeCode", label: "Document type" })}
-              onChange={(e) => set("invoiceTypeCode", { value: e.target.value, confidence: "high" })}
-            >
-              <option value="380">380 — {copy.invoiceType}</option>
-              <option value="381">381 — {copy.creditNoteType}</option>
-            </select>
+              onChange={(next) => set("invoiceTypeCode", { value: next, confidence: "high" })}
+              options={[
+                { value: "380", label: `380 — ${copy.invoiceType}` },
+                { value: "381", label: `381 — ${copy.creditNoteType}` },
+              ]}
+            />
           </label>
           <Field onFieldFocus={onFieldFocus} id="invoice-field-currency" label={t(lang, "f_currency")} field={data.currency} lang={lang} onChange={(f) => set("currency", f)} />
           <Field onFieldFocus={onFieldFocus} id="invoice-field-issueDate" label={t(lang, "f_issue")} field={data.issueDate} lang={lang} type="date" onChange={(f) => set("issueDate", f)} />

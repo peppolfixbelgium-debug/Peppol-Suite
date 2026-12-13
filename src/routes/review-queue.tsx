@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Clock3, Filter, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { listConversions, type ConversionRow } from "@/lib/peppol/conversions";
 import { usePrefs } from "@/lib/peppol/prefs";
 import { useAuth } from "@/lib/auth/local";
@@ -47,9 +48,7 @@ function ReviewQueue() {
 
     <section className="mt-7 rounded-2xl border border-border bg-elevated p-5">
       <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><Filter className="size-4 text-accent" /><h2 className="font-display text-xl">{tx.select}</h2></div><span className="text-sm text-muted">{filtered.length} · {ready} {tx.ready} · {needsReview} {tx.issues}</span></div>
-      <select aria-label={tx.select} value={selectedClient} onChange={(e) => setSelectedClient(e.target.value)} className="mt-4 h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm sm:max-w-md">
-        <option value="all">{tx.all}</option>{clients.map((client) => <option key={client} value={client}>{client}</option>)}
-      </select>
+      <CustomSelect ariaLabel={tx.select} className="mt-4 w-full sm:max-w-md" value={selectedClient} onChange={setSelectedClient} options={[{ value: "all", label: tx.all }, ...clients.map((client) => ({ value: client, label: client }))]} />
       <p className="mt-3 text-xs text-muted">{tx.client}: {selectedClient === "all" ? tx.all : selectedClient}</p>
     </section>
 
