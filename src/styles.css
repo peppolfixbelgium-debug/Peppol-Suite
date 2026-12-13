@@ -1778,3 +1778,15 @@ pre { border:1px solid var(--border); }
   .app-header-inner > .brand-logo-wrap { width:140px; min-width:140px; max-width:140px; }
   .app-header-inner > .brand-logo-wrap .brand-logo { width:140px; min-width:140px; }
 }
+
+/* FR header / opaque menu / mobile CTA (2026-12-13) */
+.app-header { background: var(--bg); backdrop-filter: none; }
+.app-mobile-menu { background: var(--bg); box-shadow: 0 18px 32px color-mix(in oklab, #000 18%, transparent); }
+@media (max-width:639px) {
+  .app-header-inner { gap:.3rem; padding-inline:.6rem; overflow:hidden; }
+  .app-header .brand-logo-wrap { width:96px; max-width:96px; flex:none; }
+  .app-header .brand-logo { width:96px; min-width:96px; }
+  .app-header-actions { gap:.3rem; }
+  .app-header-actions > div[aria-label] button { min-width:2rem; padding-inline:.3rem; }
+  .home-hero-cta > a { width:100%; min-height:3rem; justify-content:center; white-space:normal; text-align:center; }
+}
