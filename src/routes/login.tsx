@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth/local";
 import { AuthStory } from "@/components/auth-story";
 import { t } from "@/lib/peppol/i18n";
 import { usePrefs } from "@/lib/peppol/prefs";
+import { PRICING } from "@/lib/peppol/pricing";
 
 export const Route = createFileRoute("/login")({ component: Login });
 
@@ -15,7 +16,10 @@ function Login() {
   const lang = usePrefs((s) => s.lang);
   const navigate = useNavigate();
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const planParam = new URLSearchParams(window.location.search).get("plan");
+  const intervalParam = new URLSearchParams(window.location.search).get("interval") === "month" ? "month" : "year";
+  const chosenTier = PRICING.tiers.find((tier) => tier.id === planParam && tier.price > 0) ?? null;
+  const [mode, setMode] = useState<"in" | "up">(chosenTier ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -28,6 +32,14 @@ function Login() {
     fr: { google: "Continuer avec Google", microsoft: "Continuer avec Microsoft", or: "ou", forgot: "Mot de passe oublié ?", accountCreated: "Compte créé. Vérifiez votre e-mail pour confirmer votre adresse, puis connectez-vous.", authFailed: "Échec de l’authentification", serverSide: "L’authentification est gérée côté serveur. Les sessions utilisent des cookies HttpOnly ; les mots de passe ne sont jamais stockés dans le navigateur.", modePrompt: "Vous avez déjà un compte ? Se connecter", invalidCredentials: "E-mail ou mot de passe invalide.", accountExists: "Un compte avec cet e-mail existe déjà.", validEmail: "Saisissez une adresse e-mail valide.", passwordLength: "Le mot de passe doit contenir entre 12 et 1024 caractères.", tooMany: "Trop de demandes. Réessayez plus tard.", unavailable: "Service d’authentification indisponible. Réessayez plus tard." },
     nl: { google: "Doorgaan met Google", microsoft: "Doorgaan met Microsoft", or: "of", forgot: "Wachtwoord vergeten?", accountCreated: "Account aangemaakt. Controleer je e-mail om je adres te verifiëren en meld je daarna aan.", authFailed: "Authenticatie mislukt", serverSide: "Authenticatie wordt server-side verwerkt. Sessies gebruiken HttpOnly-cookies; wachtwoorden worden nooit in de browser opgeslagen.", modePrompt: "Heb je al een account? Aanmelden", invalidCredentials: "Ongeldig e-mailadres of wachtwoord.", accountExists: "Er bestaat al een account met dit e-mailadres.", validEmail: "Voer een geldig e-mailadres in.", passwordLength: "Wachtwoord moet tussen 12 en 1024 tekens lang zijn.", tooMany: "Te veel aanvragen. Probeer het later opnieuw.", unavailable: "Authenticatieservice niet beschikbaar. Probeer het later opnieuw." },
   };
+
+  const planCopy = {
+    en: { choosing: (name: string, price: string, period: string) => `You're choosing ${name} — €${price} / ${period}`, body: "Create your account or sign in to continue. Billing isn't open yet, so no payment is taken today and no subscription starts; we'll confirm the plan with you before any charge.", year: "year", month: "month", back: "Compare plans again" },
+    fr: { choosing: (name: string, price: string, period: string) => `Vous choisissez ${name} — ${price} € / ${period}`, body: "Créez votre compte ou connectez-vous pour continuer. La facturation n'est pas encore ouverte : aucun paiement aujourd'hui et aucun abonnement ne démarre ; nous confirmerons l'offre avec vous avant tout prélèvement.", year: "an", month: "mois", back: "Comparer à nouveau les offres" },
+    nl: { choosing: (name: string, price: string, period: string) => `U kiest ${name} — €${price} / ${period}`, body: "Maak uw account aan of meld u aan om door te gaan. Facturatie is nog niet open, dus vandaag wordt er niets betaald en start er geen abonnement; we bevestigen het plan met u vóór enige betaling.", year: "jaar", month: "maand", back: "Plannen opnieuw vergelijken" },
+  } as const;
+  const planPrice = chosenTier ? (intervalParam === "year" ? chosenTier.annualPrice : chosenTier.price) : 0;
+  const planPriceText = planPrice.toLocaleString({ en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang], { minimumFractionDigits: Number.isInteger(planPrice) ? 0 : 2, maximumFractionDigits: 2 });
 
   async function submit(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
@@ -54,6 +66,7 @@ function Login() {
   const toggleMode = () => { setError(null); setMode(mode === "up" ? "in" : "up"); };
 
   return <main className="page-frame auth-page"><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="auth-title">
+    {chosenTier ? <div className="plan-context-banner" role="note"><strong>{planCopy[lang].choosing(chosenTier.localized[lang].name, planPriceText, intervalParam === "year" ? planCopy[lang].year : planCopy[lang].month)}</strong><p>{planCopy[lang].body} <a href="/pricing" className="font-medium text-accent underline-offset-4 hover:underline">{planCopy[lang].back}</a></p></div> : null}
     <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="auth-title" className="font-display">{t(lang, "login_title")}</h1><p className="auth-subtitle">{t(lang, "login_sub")}</p></div>
     <button type="button" className="auth-mode-toggle" onClick={toggleMode} aria-label={mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}>{mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}</button>
     <div className="auth-provider-actions"><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/google/start" }}><span className="auth-google-mark" aria-hidden="true">G</span><span>{authCopy[lang].google}</span></Button><Button type="button" variant="outline" onClick={() => { window.location.href = "/api/auth/oauth/microsoft/start" }}><span className="auth-microsoft-mark" aria-hidden="true"><i /><i /><i /><i /></span><span>{authCopy[lang].microsoft}</span></Button></div>

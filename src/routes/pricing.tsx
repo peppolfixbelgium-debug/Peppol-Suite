@@ -27,6 +27,11 @@ function PricingPage() {
     fr: { monthly: "Mensuel", annual: "Annuel", save: "Économisez 16,7 %", saveYear: "Économisez", effective: "effectif / mois", year: "an", month: "mois", billingPeriod: "Période de facturation" },
     nl: { monthly: "Maandelijks", annual: "Jaarlijks", save: "Bespaar 16,7%", saveYear: "Bespaar", effective: "effectief / maand", year: "jaar", month: "maand", billingPeriod: "Facturatieperiode" },
   } as const;
+  const unitsNote = {
+    en: "What is a document unit? Preparing one invoice's XML uses 1 unit. Uploading, reviewing, validating, copying and downloading are free, and the built-in sample never uses a unit. Bulk ZIP documents use the separate bulk allowance. Prices are in EUR; the VAT treatment will be confirmed before billing opens — no payment is taken today.",
+    fr: "Qu'est-ce qu'une unité de document ? Préparer le XML d'une facture utilise 1 unité. Importer, vérifier, valider, copier et télécharger sont gratuits, et l'exemple intégré n'utilise jamais d'unité. Les documents en lot (ZIP) utilisent l'allocation en lot séparée. Prix en EUR ; le traitement de la TVA sera confirmé avant l'ouverture de la facturation — aucun paiement aujourd'hui.",
+    nl: "Wat is een documenteenheid? De XML van één factuur voorbereiden gebruikt 1 eenheid. Uploaden, controleren, valideren, kopiëren en downloaden zijn gratis, en het ingebouwde voorbeeld gebruikt nooit een eenheid. Bulkdocumenten (ZIP) gebruiken de aparte bulktoelage. Prijzen in EUR; de btw-behandeling wordt bevestigd vóór facturatie opent — vandaag wordt er niets betaald.",
+  } as const;
   const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
   const money = (value: number, digits = 0) =>
     value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -66,6 +71,7 @@ function PricingPage() {
           </article>;
         })}
       </div>
+      <p className="pricing-units-note" role="note">{unitsNote[lang]}</p>
     </main>
   );
 }
