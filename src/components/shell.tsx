@@ -48,6 +48,24 @@ const shellCopy = {
   nl: { language: "Taal", simple: "Eenvoudig", accountant: "Accountant", commandCenter: "Commandocentrum", crm: "CRM", internalCrm: "Interne CRM", skip: "Ga naar inhoud", home: "Peppol Suite-startpagina", primaryNav: "Hoofdnavigatie", toggleTheme: "Thema wisselen", menu: "Menu", product: "Product", trust: "Vertrouwen", trustNav: "Vertrouwen en beleid" },
 } as const;
 
+
+// Per-route document titles (header/tab titles were all "Peppol Suite").
+const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
+  "/": { en: "Peppol Suite — PDF invoice to Peppol BIS 3.0 XML", fr: "Peppol Suite — Facture PDF vers XML Peppol BIS 3.0", nl: "Peppol Suite — Pdf-factuur naar Peppol BIS 3.0-XML" },
+  "/converter": { en: "Convert PDF to Peppol XML", fr: "Convertir un PDF en XML Peppol", nl: "Pdf omzetten naar Peppol-XML" },
+  "/bulk": { en: "Bulk conversion", fr: "Conversion en lot", nl: "Bulkconversie" },
+  "/validate": { en: "Validate Peppol XML", fr: "Valider le XML Peppol", nl: "Peppol-XML valideren" },
+  "/pricing": { en: "Pricing", fr: "Tarifs", nl: "Prijzen" },
+  "/login": { en: "Sign in", fr: "Se connecter", nl: "Aanmelden" },
+  "/dashboard": { en: "Account dashboard", fr: "Tableau de bord du compte", nl: "Accountdashboard" },
+  "/readiness": { en: "Readiness", fr: "Préparation", nl: "Gereedheid" },
+  "/workspace": { en: "Workspace", fr: "Cabinet", nl: "Kantoor" },
+  "/privacy": { en: "Privacy", fr: "Confidentialité", nl: "Privacy" },
+  "/terms": { en: "Terms", fr: "Conditions", nl: "Voorwaarden" },
+  "/security": { en: "Security", fr: "Sécurité", nl: "Beveiliging" },
+  "/reset-password": { en: "Reset password", fr: "Réinitialiser le mot de passe", nl: "Wachtwoord opnieuw instellen" },
+};
+
 function secondaryNav(mode: AppMode, user: ReturnType<typeof useAuth.getState>["user"]) {
   // The accountant workspace is only relevant to signed-in users in
   // accountant mode; other secondary destinations are always available.
@@ -176,12 +194,17 @@ export function Shell({ children }: { children: ReactNode }) {
 
   useEffect(() => { hydrate(); }, [hydrate]);
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    const routeTitle = ROUTE_TITLES[pathname]?.[lang];
+    document.title = pathname === "/" ? (routeTitle ?? "Peppol Suite") : routeTitle ? `${routeTitle} — Peppol Suite` : "Peppol Suite";
+    document.documentElement.lang = lang;
+  }, [pathname, lang]);
 
   const secondary = secondaryNav(mode, user);
   const handleMobileSignOut = () => { useAuth.getState().signOut(); setOpen(false); };
 
   return (
-    <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-hidden">
+    <div className="app-shell flex min-h-dvh min-w-0 flex-col bg-bg text-fg overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">{shellCopy[lang].skip}</a>
       <header className="app-header sticky top-0 z-40 border-b border-border backdrop-blur">
         <div className="app-header-inner mx-auto flex min-h-16 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">

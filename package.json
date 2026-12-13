@@ -54,7 +54,8 @@
     "test:premium-ui": "node scripts/premium-ui-regression.js",
     "test:field-pdf-highlight": "vite build --ssr scripts/field-pdf-highlight-regression.ts --outDir .field-pdf-highlight-dist && node .field-pdf-highlight-dist/field-pdf-highlight-regression.js",
     "test:dashboard-tabs-api-keys": "node scripts/dashboard-tabs-api-keys-regression.js",
-    "test:i18n-modal": "node scripts/i18n-modal-regression.js"
+    "test:i18n-modal": "node scripts/i18n-modal-regression.js",
+    "test:audit-fixes": "node scripts/audit-fixes-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
