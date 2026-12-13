@@ -795,7 +795,7 @@ function ConverterPage() {
             <li aria-hidden="true">→</li>
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
-          <pre className={cn("mt-3 max-h-[70vh] flex-1 overflow-auto rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : copy.xmlLocked}</pre>
+          <pre className={cn("converter-xml-pre mt-3 max-h-[70vh] min-w-0 flex-1 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-bg p-3 font-mono text-[11px] leading-relaxed text-fg [overflow-wrap:anywhere]", !conversionReady && "opacity-40 select-none")} aria-label={conversionReady ? copy.xmlGeneratedLabel : copy.xmlLockedLabel}>{conversionReady ? xml : copy.xmlLocked}</pre>
         </section>
       </div>
 

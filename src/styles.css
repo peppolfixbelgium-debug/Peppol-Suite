@@ -1734,3 +1734,47 @@ pre { border:1px solid var(--border); }
 .plan-context-banner strong { display:block; font-size:.95rem; }
 .plan-context-banner p { margin-top:.25rem; font-size:.82rem; color:var(--fg-muted); line-height:1.5; }
 .pricing-units-note { margin-top:1rem; font-size:.82rem; color:var(--fg-muted); line-height:1.6; max-width:46rem; }
+
+/* Re-audit remaining UI fixes (2026-12-13) */
+.app-header-inner { flex-wrap:nowrap; }
+.app-header .brand-logo-wrap { width:118px; max-width:118px; }
+.app-header .brand-logo { width:118px; min-width:118px; }
+.app-header-actions > div[aria-label] { height:2.75rem; align-items:center; overflow:hidden; }
+.app-header-actions > div[aria-label] button { min-height:2.25rem; height:2.25rem; }
+@media (max-width:1279px) {
+  .app-header-inner { min-height:3.5rem; padding-inline:.65rem; }
+  .app-header .brand-logo-wrap { width:104px; max-width:104px; }
+  .app-header .brand-logo { width:104px; min-width:104px; }
+  .app-header-actions { gap:.35rem; }
+  .app-header-actions > div[aria-label] button { min-width:2.05rem; padding-inline:.35rem; }
+}
+.invoice-party-postal-grid, .invoice-form .grid-cols-3 { align-items:end; }
+.invoice-form label { min-width:0; }
+.invoice-form label > span { min-height:1.35rem; align-items:flex-start; }
+.invoice-form label > span > * { flex:none; }
+.converter-xml-pre { max-width:100%; }
+.hv-mobile-strip { min-width:0; }
+.hv-mobile-strip p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:639px) {
+  .hv-mobile-strip { gap:.55rem; padding:.8rem; }
+  .hv-mobile-flow { display:none; }
+}
+.auth-mode-toggle { min-height:2.75rem; align-items:center; padding:.65rem .8rem; border:1px solid color-mix(in oklab,var(--accent) 35%,var(--border)); border-radius:.8rem; background:color-mix(in oklab,var(--accent-soft) 45%,transparent); }
+@media (max-width:900px) {
+  .auth-story-points { grid-template-columns:minmax(0,1fr); }
+  .auth-story-point { padding:.55rem .7rem; }
+}
+.app-header-inner { flex-wrap:nowrap !important; }
+.app-primary-nav { flex-wrap:nowrap !important; white-space:nowrap; }
+@media (min-width:1280px) {
+  .app-header .brand-logo-wrap { width:132px; max-width:132px; }
+  .app-header .brand-logo { width:132px; min-width:132px; }
+  .app-primary-nav { flex:1 1 auto; min-width:0; }
+  .app-header-actions { flex:none; }
+}
+@media (min-width:1280px) {
+  .app-header-inner { display:flex !important; grid-template:none !important; min-height:4rem; }
+  .app-header-inner > .app-primary-nav { width:auto; height:auto; border-top:0; padding:0; overflow:visible; justify-content:center; }
+  .app-header-inner > .brand-logo-wrap { width:140px; min-width:140px; max-width:140px; }
+  .app-header-inner > .brand-logo-wrap .brand-logo { width:140px; min-width:140px; }
+}
