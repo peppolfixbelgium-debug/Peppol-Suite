@@ -60,7 +60,8 @@
     "test:sample-vat-blocker": "node scripts/sample-vat-blocker-regression.js",
     "test:target10-sample": "node scripts/target10-sample-regression.js",
     "test:version-readiness": "node scripts/version-readiness-regression.js",
-    "test:custom-dropdowns": "node scripts/custom-dropdowns-regression.js"
+    "test:custom-dropdowns": "node scripts/custom-dropdowns-regression.js",
+    "test:ereporting-readiness": "node scripts/ereporting-readiness-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
