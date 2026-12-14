@@ -22,6 +22,7 @@ const copy = {
   en: {
     badge: "Getting ready for Belgian e-reporting · 1 January 2028",
     body: "Belgium adopted e-reporting on 3 December 2026. From 2028, domestic B2B invoice data goes to the VAT administration via Peppol, near real time — and both sides report. The exact dataset and deadlines will be set by Royal Decree, still to come.",
+    splitTitle: "Two sides, two reports",
     sentTitle: "Invoices you send",
     sentBody: "As supplier, you report the data of each structured invoice you issue, when it is issued.",
     receivedTitle: "Invoices you receive",
@@ -35,6 +36,7 @@ const copy = {
   fr: {
     badge: "Préparation à l’e-reporting belge · 1er janvier 2028",
     body: "La Belgique a adopté l’e-reporting le 3 décembre 2026. Dès 2028, les données des factures B2B domestiques iront à l’administration de la TVA via Peppol, en quasi temps réel — et les deux parties déclarent. Le jeu de données exact et les délais seront fixés par arrêté royal, encore à venir.",
+    splitTitle: "Deux parties, deux déclarations",
     sentTitle: "Factures que vous envoyez",
     sentBody: "Comme fournisseur, vous déclarez les données de chaque facture structurée émise, au moment de son émission.",
     receivedTitle: "Factures que vous recevez",
@@ -48,6 +50,7 @@ const copy = {
   nl: {
     badge: "Klaarstomen voor Belgische e-reporting · 1 januari 2028",
     body: "België nam e-reporting aan op 3 december 2026. Vanaf 2028 gaan binnenlandse B2B-factuurgegevens via Peppol naar de btw-administratie, bijna in realtime — en beide partijen rapporteren. De exacte dataset en termijnen worden bij koninklijk besluit vastgelegd, dat nog moet volgen.",
+    splitTitle: "Twee partijen, twee rapporteringen",
     sentTitle: "Facturen die u verstuurt",
     sentBody: "Als leverancier rapporteert u de gegevens van elke gestructureerde factuur die u uitreikt, op het moment van uitreiking.",
     receivedTitle: "Facturen die u ontvangt",
@@ -63,7 +66,7 @@ const copy = {
 export function EreportingReadiness({ lang }: { lang: Lang }) {
   const c = copy[lang];
   return (
-    <section aria-label={c.badge} className="mb-6 rounded-2xl border border-border bg-elevated p-5">
+    <section id="ereporting-2028" aria-label={c.badge} className="mb-6 scroll-mt-24 rounded-2xl border border-border bg-elevated p-5">
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
           <Landmark className="size-5" aria-hidden="true" />
@@ -71,7 +74,8 @@ export function EreportingReadiness({ lang }: { lang: Lang }) {
         <div className="min-w-0">
           <h2 className="font-display text-xl tracking-tight">{c.badge}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <p className="mt-4 text-sm font-semibold">{c.splitTitle}</p>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <ArrowUpFromLine className="size-4 text-accent" aria-hidden="true" />

@@ -11,6 +11,7 @@ const copy: Record<Lang, {
   checks: (completed: number, total: number) => string;
   next: (action: string) => string;
   complete: string;
+  scoreMeaning: string;
   attention: string;
   areas: Record<string, string>;
 }> = {
@@ -22,6 +23,7 @@ const copy: Record<Lang, {
     checks: (completed, total) => `${completed} of ${total} readiness checks complete`,
     next: (action) => `Next: ${action}`,
     complete: "Complete",
+    scoreMeaning: "Score = share of readiness checks complete. A pre-flight guide, not a Peppol compliance guarantee.",
     attention: "Needs attention",
     areas: { identity: "Identity", parties: "Parties", payment: "Payment", amounts: "Amounts & tax", lines: "Invoice lines", validation: "Validation" },
   },
@@ -33,6 +35,7 @@ const copy: Record<Lang, {
     checks: (completed, total) => `${completed} contrôle(s) sur ${total} terminé(s)`,
     next: (action) => `Ensuite : ${action}`,
     complete: "Terminé",
+    scoreMeaning: "Score = part des contrôles de préparation terminés. Un guide préalable, pas une garantie de conformité Peppol.",
     attention: "À vérifier",
     areas: { identity: "Identité", parties: "Parties", payment: "Paiement", amounts: "Montants et TVA", lines: "Lignes de facture", validation: "Validation" },
   },
@@ -44,6 +47,7 @@ const copy: Record<Lang, {
     checks: (completed, total) => `${completed} van ${total} gereedheidscontroles voltooid`,
     next: (action) => `Volgende: ${action}`,
     complete: "Voltooid",
+    scoreMeaning: "Score = aandeel voltooide gereedheidscontroles. Een voorcontrole, geen garantie voor Peppol-conformiteit.",
     attention: "Aandacht nodig",
     areas: { identity: "Identiteit", parties: "Partijen", payment: "Betaling", amounts: "Bedragen en btw", lines: "Factuurregels", validation: "Validatie" },
   },
@@ -69,6 +73,7 @@ export function ReadinessCenter({ summary, lang = "en" }: { summary: ReadinessSu
       </div>
 
       <p className="mt-3 text-sm font-medium">{labels.checks(summary.completed, summary.total)}</p>
+      <p className="mt-1 text-xs text-muted">{labels.scoreMeaning}</p>
       <p className="mt-1 text-xs text-muted">{labels.next(summary.nextAction)}</p>
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
