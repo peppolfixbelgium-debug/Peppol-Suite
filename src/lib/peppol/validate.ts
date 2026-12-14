@@ -18,6 +18,25 @@ const COMMON_UNECE_UNITS = new Set([
   "KWH", "TNE", "KMT", "MMT", "MLT", "SET", "PR", "PA", "BX", "CT", "BO", "BG", "PK", "RO", "TU",
 ]);
 
+
+// Additive Greek VAT readiness warning (Peppol BIS Billing 3.1.0,
+// mandatory 22 Feb 2027): BR-CO-09 in EN 16931 1.3.17 no longer accepts
+// the Greek VAT prefix EL, while Greek rule GR-R-003 still requires EL
+// for a Greek supplier — so a Greek seller invoice is refused with EL
+// and refused with GR until OpenPeppol's prepared correction lands
+// (outside this release). Warning only, and deliberately no EL<->GR
+// rewriting: leave Greek VAT records alone. Existing blocking
+// VAT-01/VAT-02/R043/R062 behaviour is unchanged.
+function greekVatWarning(rawVat: string, role: string): ValidationIssue | null {
+  const compact = rawVat.replace(/[\s.-]/g, "").toUpperCase();
+  if (!/^(EL|GR)\d/.test(compact)) return null;
+  return warn(
+    "BR-CO-09/GR-R-003",
+    `${role} Greek VAT number ${compact} hits the known Peppol BIS Billing 3.1.0 EL/GR conflict.`,
+    "Leave the Greek VAT prefix exactly as recorded — do not rewrite EL to GR or GR to EL to chase this. In 3.1.0 (mandatory 22 February 2027) BR-CO-09 no longer accepts EL while Greek rule GR-R-003 still requires EL for a Greek supplier, so the invoice is refused either way until OpenPeppol's prepared correction lands. Ask your Access Point what it plans to do.",
+  );
+}
+
 export function validateInvoice(data: InvoiceData): ValidationResult {
   const issues: ValidationIssue[] = [];
 
@@ -69,6 +88,11 @@ export function validateInvoice(data: InvoiceData): ValidationResult {
     if (/^\d{10}$/.test(enterprise) && !isValidBelgianEnterprise0208(enterprise)) {
       issues.push(warn("PEPPOL-COMMON-R062", `${role} Belgian VAT number ${normalizeBeVat(rawVat)} / 0208 enterprise number ${enterprise} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1 whose last two digits pass the Belgian modulo-97 check. Peppol BIS Billing 3.1.0 (mandatory 22 February 2027) introduces this as a warning; it becomes fatal in May 2027."));
     }
+  }
+
+  for (const [rawVat, role] of [[data.supplierVat.value, "seller"], [data.customerVat.value, "buyer"]] as const) {
+    const greek = greekVatWarning(rawVat, role);
+    if (greek) issues.push(greek);
   }
 
   if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) {
@@ -217,6 +241,10 @@ export function validateUblXml(xml: string): ValidationResult {
     if (/^BE/i.test(vatId) && !isValidBelgianVatR062(vatId)) {
       issues.push(warn("PEPPOL-COMMON-R062", `Belgian VAT number ${vatId} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1, without spaces or dots, whose last two digits pass modulo 97. Peppol BIS Billing 3.1.0 warning now, fatal in May 2027."));
     }
+  }
+  for (const vatId of [...new Set(vatCompanyIds)]) {
+    const greek = greekVatWarning(vatId, "party");
+    if (greek) issues.push(greek);
   }
   const identifiers0208 = [...trimmed.matchAll(/<cbc:(?:EndpointID|CompanyID)\b[^>]*schemeID=["']0208["'][^>]*>([^<]+)<\/cbc:(?:EndpointID|CompanyID)>/gi)].map((m) => m[1].trim());
   for (const identifier of [...new Set(identifiers0208)]) {

@@ -24,6 +24,7 @@ const copy = {
     now: "Now · 3.0.21 + hotfix 3.0.22",
     next: "22 Feb 2027 · 3.1.0 mandatory",
     later: "May 2027 · R062 becomes fatal",
+    greek: "Greek VAT (EL): known 3.1.0 conflict — BR-CO-09 rejects EL while GR-R-003 still requires it. Leave EL records unchanged; do not rewrite them to GR while OpenPeppol’s correction is pending.",
     source: "Official OpenPeppol 3.1.0 release notes",
   },
   fr: {
@@ -32,6 +33,7 @@ const copy = {
     now: "Aujourd’hui · 3.0.21 + correctif 3.0.22",
     next: "22 févr. 2027 · 3.1.0 obligatoire",
     later: "Mai 2027 · R062 devient fatal",
+    greek: "TVA grecque (EL) : conflit connu dans la 3.1.0 — BR-CO-09 rejette EL alors que GR-R-003 l’exige toujours. Laissez les numéros EL inchangés ; ne les réécrivez pas en GR tant que la correction OpenPeppol est en attente.",
     source: "Notes officielles OpenPeppol 3.1.0",
   },
   nl: {
@@ -40,6 +42,7 @@ const copy = {
     now: "Nu · 3.0.21 + hotfix 3.0.22",
     next: "22 feb 2027 · 3.1.0 verplicht",
     later: "Mei 2027 · R062 wordt fataal",
+    greek: "Griekse btw (EL): bekend conflict in 3.1.0 — BR-CO-09 weigert EL terwijl GR-R-003 het nog vereist. Laat EL-nummers ongewijzigd; herschrijf ze niet naar GR zolang de OpenPeppol-correctie uitstaat.",
     source: "Officiële OpenPeppol 3.1.0-release notes",
   },
 } as const;
@@ -58,6 +61,7 @@ export function VersionReadiness({ lang, compact = false }: { lang: Lang; compac
         <div className="min-w-0">
           <h2 className="font-display text-xl tracking-tight">{c.badge}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{c.greek}</p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
             <span className="rounded-full border border-border bg-surface px-3 py-1">{c.now}</span>
             <span className="rounded-full border border-accent/50 bg-accent-soft px-3 py-1 font-semibold text-accent">{c.next}</span>
