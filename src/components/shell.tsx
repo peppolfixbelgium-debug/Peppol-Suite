@@ -7,6 +7,7 @@ import { usePrefs } from "@/lib/peppol/prefs";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAppMode, type AppMode } from "@/lib/peppol/app-mode";
+import { SHOW_COMMAND_CENTER } from "@/lib/feature-flags";
 import { useModalDialog } from "@/components/use-modal-dialog";
 
 // Primary navigation stays focused on the core product journeys.
@@ -166,7 +167,7 @@ function MoreMenu({ lang, pathname, mode, chooseMode }: { lang: Lang; pathname: 
           <nav aria-label={moreLabel(lang)} className="flex flex-col">
             {items.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={itemClass(item.to)}>{navLabel(lang, item.to, item.key)}</Link>)}
             {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className={itemClass("/dashboard")}>{accountLabel(lang)}</Link> : null}
-            {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className={itemClass("/command-center")}>{shellCopy[lang].commandCenter}</Link> : null}
+            {SHOW_COMMAND_CENTER && user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className={itemClass("/command-center")}>{shellCopy[lang].commandCenter}</Link> : null}
             {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className={itemClass("/crm")}>{shellCopy[lang].crm}</Link> : null}
           </nav>
           {user ? (
@@ -238,7 +239,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted">{moreLabel(lang)}</p>
               {secondary.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 items-center rounded-md px-3 text-sm", pathname === item.to ? "bg-accent-soft text-accent" : "text-fg")}>{navLabel(lang, item.to, item.key)}</Link>)}
               {user ? <Link to="/dashboard" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm">{accountLabel(lang)}</Link> : null}
-              {user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-accent">{shellCopy[lang].commandCenter}</Link> : null}
+              {SHOW_COMMAND_CENTER && user?.role === "admin" ? <Link to="/command-center" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-accent">{shellCopy[lang].commandCenter}</Link> : null}
               {user?.role === "admin" ? <Link to="/crm" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-accent">{shellCopy[lang].internalCrm}</Link> : null}
               {user ? <button type="button" onClick={handleMobileSignOut} className="mt-1 flex min-h-11 w-full items-center gap-2 border-t border-border px-3 text-left text-sm text-muted hover:text-fg"><LogOut className="size-4" aria-hidden="true" />{t(lang, "nav_logout")}</button> : null}
             </div>

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowUpRight, CheckCircle2, CircleAlert, Clock3, GitCommitHorizontal, RefreshCw, ShieldAlert, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth/local";
+import { SHOW_COMMAND_CENTER } from "@/lib/feature-flags";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -83,7 +84,7 @@ function CommandCenter() {
   }, []);
 
   useEffect(() => {
-    if (!hydrated || user?.role !== "admin") return;
+    if (!SHOW_COMMAND_CENTER || !hydrated || user?.role !== "admin") return;
     const initialRefresh = window.setTimeout(() => void refresh(), 0);
     const timer = window.setInterval(() => void refresh(), 60_000);
     return () => { window.clearTimeout(initialRefresh); window.clearInterval(timer); };
@@ -98,6 +99,10 @@ function CommandCenter() {
   const bottleneck = error ? "GitHub status unavailable" : !latestRun || latestRun.status !== "completed" ? "CI verification in progress" : failedRun ? "Repository CI failure" : "Production release monitoring";
   const bottleneckLabel = error ? "UNAVAILABLE" : !latestRun || latestRun.status !== "completed" ? "TESTING" : failedRun ? "FIX NOW" : "MONITORING";
 
+  // Hidden behind SHOW_COMMAND_CENTER (src/lib/feature-flags.ts):
+  // direct visits get a generic not-available page and no board data
+  // is fetched. Flip the flag to true to restore the board as-is.
+  if (!SHOW_COMMAND_CENTER) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><ShieldAlert className="mx-auto size-8" /><h1 className="mt-4 font-display text-3xl">Page not available</h1><p className="mt-2 text-muted">This page is not available.</p><Button asChild className="mt-6"><Link to="/">Go to Peppol Suite home</Link></Button></main>;
   if (!hydrated) return <main className="mx-auto max-w-6xl px-4 py-12"><div className="h-72 animate-pulse rounded-2xl bg-surface" /></main>;
   if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><ShieldAlert className="mx-auto size-8" /><h1 className="mt-4 font-display text-3xl">CEO Command Center</h1><p className="mt-2 text-muted">Sign in with an administrator account to view execution state.</p><Button asChild className="mt-6"><Link to="/login">Sign in</Link></Button></main>;
   if (user.role !== "admin") return <main className="mx-auto max-w-xl px-4 py-20 text-center"><ShieldAlert className="mx-auto size-8" /><h1 className="mt-4 font-display text-3xl">Access restricted</h1><p className="mt-2 text-muted">This execution board is available to administrators only.</p></main>;
