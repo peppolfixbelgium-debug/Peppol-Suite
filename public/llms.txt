@@ -1,0 +1,56 @@
+# Peppol Suite
+
+> Peppol Suite turns a PDF invoice into Peppol BIS 3.0 UBL 2.1 XML — without sending the PDF anywhere. Single conversions run entirely in your browser. You get a UBL 2.1 file ready for your Peppol Access Point. Peppol Suite is not a certified Access Point and does not send invoices on the Peppol network.
+
+Belgian Peppol XML, prepared in your browser. The interface is available in English, French and Dutch. Built for the Belgian B2B e-invoicing mandate: from 1 January 2026, most B2B invoices in Belgium must be structured e-invoices on Peppol BIS 3.0. A PDF in an email is no longer enough. Peppol Suite prepares the XML; your Access Point delivers it.
+
+## What it is — and is not
+
+- A converter and checker: PDF → editable fields → EN16931 checks → Peppol BIS 3.0 UBL XML you download.
+- Not a Peppol Access Point. Delivery, C1/C4 legal roles, SMP lookup and network certificates stay with your AP (your accountant, bank, or certified provider).
+- Your PDF never leaves your device for single conversions. Single and bulk conversions run in the browser; history metadata is stored only if you sign in.
+- Text-based PDFs only: if pdf.js finds no text (scanned paper), it stops. It does not silently OCR or invent VAT numbers.
+
+## How it works
+
+1. Drop a text PDF — it is read with pdf.js in your browser tab. Scanned pages have no text and are refused instead of guessed.
+2. Review every field — VAT, totals and dates are editable, each with a confidence mark. Fix before you export.
+3. Download UBL XML — hand the file to your Access Point. Validate first if you want a second look.
+
+## Pricing (EUR)
+
+Sign in for five free conversions/month. No card for the free tier.
+
+- Free — €0: 5 document units/month, browser-side PDF conversion, basic EN16931 validation, XML download.
+- Pro — €14.90/month or €149/year: 100 document units/month, 500 bulk document units/month, bulk ZIP conversion, conversion history, full validation workflow.
+- Business — €44.90/month or €449/year: 1,000 document units/month, 10,000 bulk document units/month, bulk ZIP conversion, conversion history, API access.
+
+## FAQ
+
+### Do you send invoices on Peppol?
+
+No. We generate UBL XML. Your Access Point transmits it.
+
+### Where does my PDF go?
+
+Single and bulk conversions run in the browser. We store history metadata only if you sign in.
+
+### Will this satisfy the 2026 mandate?
+
+The mandate requires structured Peppol invoices. This tool produces the file; compliance also depends on complete data and a real Access Point.
+
+### What about scanned paper?
+
+If pdf.js finds no text, we stop. We do not silently OCR or invent VAT numbers.
+
+## Key pages
+
+- [Homepage](https://peppol-suite.vercel.app/): product overview, pricing and FAQ.
+- [Converter](https://peppol-suite.vercel.app/converter): convert a PDF invoice to Peppol BIS 3.0 UBL XML in the browser.
+- [Validate](https://peppol-suite.vercel.app/validate): validate UBL XML against Peppol BIS 3.0 / EN16931 rules.
+- [Pricing](https://peppol-suite.vercel.app/pricing): Free, Pro and Business plans.
+- [Readiness Center](https://peppol-suite.vercel.app/readiness): pre-flight check of an invoice before conversion.
+- [Bulk](https://peppol-suite.vercel.app/bulk): bulk ZIP conversion.
+- [Privacy](https://peppol-suite.vercel.app/privacy)
+- [Terms](https://peppol-suite.vercel.app/terms)
+- [Security](https://peppol-suite.vercel.app/security)
