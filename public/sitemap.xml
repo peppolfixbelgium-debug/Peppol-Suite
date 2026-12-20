@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://peppol-suite.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en-BE" href="https://peppol-suite.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://peppol-suite.vercel.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://peppol-suite.vercel.app/nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peppol-suite.vercel.app/"/>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -35,6 +39,56 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/use-cases</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/compare</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/about</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/contact</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/changelog</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-BE" href="https://peppol-suite.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://peppol-suite.vercel.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://peppol-suite.vercel.app/nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peppol-suite.vercel.app/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://peppol-suite.vercel.app/nl</loc>
+    <xhtml:link rel="alternate" hreflang="en-BE" href="https://peppol-suite.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://peppol-suite.vercel.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://peppol-suite.vercel.app/nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peppol-suite.vercel.app/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://peppol-suite.vercel.app/privacy</loc>

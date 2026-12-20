@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:regression": "vite build --ssr scripts/regression.ts --outDir .regression-dist && node .regression-dist/regression.js",
@@ -65,7 +65,8 @@
     "test:custom-dropdowns": "node scripts/custom-dropdowns-regression.js",
     "test:ereporting-readiness": "node scripts/ereporting-readiness-regression.js",
     "test:readiness-audit": "node scripts/readiness-audit-regression.js",
-    "test:greek-vat": "node scripts/greek-vat-el-gr-regression.js"
+    "test:greek-vat": "node scripts/greek-vat-el-gr-regression.js",
+    "test:seo-pages": "node scripts/seo-pages-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

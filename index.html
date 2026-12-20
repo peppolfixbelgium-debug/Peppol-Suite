@@ -8,12 +8,17 @@
     <meta name="description" content="Convert Belgian PDF invoices to Peppol BIS 3.0 UBL 2.1 XML in your browser. Free tier: 5 conversions/month, no card. Not a certified Access Point — your Access Point transmits." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://peppol-suite.vercel.app/" />
+    <link rel="alternate" hreflang="en-BE" href="https://peppol-suite.vercel.app/" />
+    <link rel="alternate" hreflang="fr-BE" href="https://peppol-suite.vercel.app/fr" />
+    <link rel="alternate" hreflang="nl-BE" href="https://peppol-suite.vercel.app/nl" />
+    <link rel="alternate" hreflang="x-default" href="https://peppol-suite.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Peppol Suite" />
     <meta property="og:title" content="Peppol Suite — Convert PDF Invoices to Peppol BIS 3.0 UBL XML" />
     <meta property="og:description" content="Convert Belgian PDF invoices to Peppol BIS 3.0 UBL 2.1 XML in your browser. Free tier: 5 conversions/month, no card. Not a certified Access Point — your Access Point transmits." />
     <meta property="og:url" content="https://peppol-suite.vercel.app/" />
     <meta property="og:image" content="https://peppol-suite.vercel.app/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Peppol Suite — Belgian Peppol XML, prepared in your browser" />
@@ -64,21 +69,9 @@
         ]
       }
     </script>
-    <script>
-      // The SPA serves this shell for every route; point the canonical and
-      // og:url at the public page actually being viewed (homepage default).
-      (function () {
-        var publicPaths = ["/converter", "/validate", "/pricing", "/readiness", "/bulk", "/privacy", "/terms", "/security"];
-        if (publicPaths.indexOf(window.location.pathname) !== -1) {
-          var url = "https://peppol-suite.vercel.app" + window.location.pathname;
-          var canonical = document.querySelector('link[rel="canonical"]');
-          if (canonical) canonical.setAttribute("href", url);
-          var ogUrl = document.querySelector('meta[property="og:url"]');
-          if (ogUrl) ogUrl.setAttribute("content", url);
-        }
-      })();
-    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   </head>
   <body style="background:#050b16;margin:0">
@@ -150,6 +143,7 @@
           <h3>What about scanned paper?</h3>
           <p>If pdf.js finds no text, we stop. We do not silently OCR or invent VAT numbers.</p>
         </section>
+        <nav aria-label="Peppol Suite pages" style="margin-top:3rem"><a style="color:#8ab4ff" href="/converter">Convert PDF to Peppol XML</a> · <a style="color:#8ab4ff" href="/validate">Validate UBL XML</a> · <a style="color:#8ab4ff" href="/readiness">Readiness Center</a> · <a style="color:#8ab4ff" href="/bulk">Bulk conversion</a> · <a style="color:#8ab4ff" href="/pricing">Pricing</a> · <a style="color:#8ab4ff" href="/use-cases">Use cases</a> · <a style="color:#8ab4ff" href="/compare">Compare: Access Point vs accounting software</a> · <a style="color:#8ab4ff" href="/about">About</a> · <a style="color:#8ab4ff" href="/contact">Contact</a> · <a style="color:#8ab4ff" href="/changelog">Changelog</a> · <a style="color:#8ab4ff" href="/privacy">Privacy</a> · <a style="color:#8ab4ff" href="/terms">Terms</a> · <a style="color:#8ab4ff" href="/security">Security</a> · <a style="color:#8ab4ff" href="/fr">Français</a> · <a style="color:#8ab4ff" href="/nl">Nederlands</a></nav>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

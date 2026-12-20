@@ -132,7 +132,7 @@ p { text-wrap: pretty; }
 .footer-brand { max-width:28rem; }
 .footer-logo { display:block; width:188px; max-width:100%; height:auto; }
 .footer-blurb { max-width:27rem; margin-top:1rem; color:var(--fg-muted); font-size:.88rem; line-height:1.7; }
-.footer-link-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+.footer-link-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
 .footer-link-heading { margin-bottom:.75rem; color:var(--fg-subtle); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
 .footer-link-list { display:grid; align-content:start; gap:.65rem; font-size:.86rem; }
 .footer-link-list a { width:fit-content; color:var(--fg-muted); transition:color 160ms ease; }
@@ -340,7 +340,7 @@ pre { border:1px solid var(--border); }
   .home-hero::after { width:24rem; height:24rem; right:-13rem; top:-8rem; }
   .home-hero-content { padding-top:2.25rem !important; padding-bottom:2.75rem !important; }
   .footer-grid { grid-template-columns:minmax(0,1fr); gap:2rem; }
-  .footer-link-groups { gap:1rem; }
+  .footer-link-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
   .dashboard-hero, .crm-hero { border-radius:1.35rem; }
   .dashboard-identity { width:100%; }
   .account-grid { grid-template-columns:minmax(0,1fr); }
