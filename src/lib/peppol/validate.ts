@@ -1,4 +1,4 @@
-import { enterpriseNumber, isValidBeVat, isValidBelgianEnterprise0208, isValidBelgianVatR062, isValidIban, normalizeBeVat, parseAmount } from "@/lib/utils";
+import { isValidBeVat, isValidIban, normalizeBeVat, parseAmount } from "@/lib/utils";
 import { calculateTotals, CUSTOMIZATION, PROFILE, lineNet } from "./xml";
 import type { InvoiceData, ValidationIssue, ValidationResult } from "./types";
 
@@ -17,25 +17,6 @@ const COMMON_UNECE_UNITS = new Set([
   "C62", "EA", "H87", "HUR", "KGM", "LTR", "MTR", "MTK", "MTQ", "DAY", "MON", "ANN", "MIN", "SEC",
   "KWH", "TNE", "KMT", "MMT", "MLT", "SET", "PR", "PA", "BX", "CT", "BO", "BG", "PK", "RO", "TU",
 ]);
-
-
-// Additive Greek VAT readiness warning (Peppol BIS Billing 3.1.0,
-// mandatory 22 Feb 2027): BR-CO-09 in EN 16931 1.3.17 no longer accepts
-// the Greek VAT prefix EL, while Greek rule GR-R-003 still requires EL
-// for a Greek supplier — so a Greek seller invoice is refused with EL
-// and refused with GR until OpenPeppol's prepared correction lands
-// (outside this release). Warning only, and deliberately no EL<->GR
-// rewriting: leave Greek VAT records alone. Existing blocking
-// VAT-01/VAT-02/R043/R062 behaviour is unchanged.
-function greekVatWarning(rawVat: string, role: string): ValidationIssue | null {
-  const compact = rawVat.replace(/[\s.-]/g, "").toUpperCase();
-  if (!/^(EL|GR)\d/.test(compact)) return null;
-  return warn(
-    "BR-CO-09/GR-R-003",
-    `${role} Greek VAT number ${compact} hits the known Peppol BIS Billing 3.1.0 EL/GR conflict.`,
-    "Leave the Greek VAT prefix exactly as recorded — do not rewrite EL to GR or GR to EL to chase this. In 3.1.0 (mandatory 22 February 2027) BR-CO-09 no longer accepts EL while Greek rule GR-R-003 still requires EL for a Greek supplier, so the invoice is refused either way until OpenPeppol's prepared correction lands. Ask your Access Point what it plans to do.",
-  );
-}
 
 export function validateInvoice(data: InvoiceData): ValidationResult {
   const issues: ValidationIssue[] = [];
@@ -76,23 +57,6 @@ export function validateInvoice(data: InvoiceData): ValidationResult {
   }
   if (data.customerCountry.value === "BE" && data.customerVat.value && !isValidBeVat(normalizeBeVat(data.customerVat.value))) {
     issues.push(err("PEPPOL-COMMON-R043", "Buyer Belgian enterprise number is invalid.", "The 0208 identifier must be 10 digits and satisfy the Belgian mod-97 rule."));
-  }
-
-  // Additive readiness warning (PEPPOL-COMMON-R062 in Peppol BIS Billing
-  // 3.1.0, mandatory 22 Feb 2027; warning now, fatal in May 2027): Belgian VAT/0208 enterprise numbers must
-  // start with 0 or 1 and pass mod-97. Warning only — existing blocking
-  // VAT-02/R043 behaviour is unchanged.
-  for (const [rawVat, role] of [[data.supplierVat.value, "seller"], [data.customerVat.value, "buyer"]] as const) {
-    if (!rawVat.trim()) continue;
-    const enterprise = enterpriseNumber(rawVat);
-    if (/^\d{10}$/.test(enterprise) && !isValidBelgianEnterprise0208(enterprise)) {
-      issues.push(warn("PEPPOL-COMMON-R062", `${role} Belgian VAT number ${normalizeBeVat(rawVat)} / 0208 enterprise number ${enterprise} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1 whose last two digits pass the Belgian modulo-97 check. Peppol BIS Billing 3.1.0 (mandatory 22 February 2027) introduces this as a warning; it becomes fatal in May 2027."));
-    }
-  }
-
-  for (const [rawVat, role] of [[data.supplierVat.value, "seller"], [data.customerVat.value, "buyer"]] as const) {
-    const greek = greekVatWarning(rawVat, role);
-    if (greek) issues.push(greek);
   }
 
   if (!data.buyerReference.value.trim() && !data.orderReference.value.trim()) {
@@ -195,10 +159,51 @@ function xmlText(xml: string, tag: string): string[] {
   return [...xml.matchAll(re)].map((m) => m[1].trim());
 }
 
+const CII_PROFILES: Array<[RegExp, string]> = [
+  [/urn:factur-x\.eu:1p0:minimum/i, "MINIMUM"],
+  [/urn:factur-x\.eu:1p0:basicwl/i, "BASIC WL"],
+  [/urn:factur-x\.eu:1p0:basic/i, "BASIC"],
+  [/urn:cen\.eu:en16931:2017/i, "EN 16931 (COMFORT)"],
+  [/urn:factur-x\.eu:1p0:extended/i, "EXTENDED"],
+  [/urn:zugferd\.de:2p0:extended/i, "EXTENDED"],
+  [/urn:xeinkauf\.de:kosit:xrechnung/i, "XRechnung (CII)"],
+];
+
+/**
+ * Detect UN/CEFACT CII documents (ZUGFeRD / Factur-X / XRechnung CII).
+ * Peppol Suite validates Peppol BIS Billing 3.0 UBL only, so a CII file
+ * must get one clear explanation instead of a cascade of missing-UBL-tag
+ * errors. Detection only — no CII validation is performed.
+ */
+export function detectCiiFormat(xml: string): { profile: string | null } | null {
+  const isCii =
+    /<([A-Za-z0-9_-]+:)?CrossIndustryInvoice\b/.test(xml) ||
+    /urn:un:unece:uncefact:data:standard:CrossIndustryInvoice/.test(xml);
+  if (!isCii) return null;
+  const guideline = xml.match(/GuidelineSpecifiedDocumentContextParameter[\s\S]*?<([A-Za-z0-9_-]+:)?ID[^>]*>([^<]+)</i)?.[2] ?? "";
+  const profile = CII_PROFILES.find(([re]) => re.test(guideline))?.[1] ?? null;
+  return { profile };
+}
+
 export function validateUblXml(xml: string): ValidationResult {
   const issues: ValidationIssue[] = [];
   const trimmed = xml.trim();
   if (!trimmed) return { ok: false, issues: [err("XML-00", "No XML provided.", "Paste or upload a UBL Invoice.")] };
+
+  const cii = detectCiiFormat(trimmed);
+  if (cii) {
+    const profileText = cii.profile ? ` (profile: ${cii.profile})` : "";
+    return {
+      ok: false,
+      issues: [
+        err(
+          "FORMAT-CII",
+          `This is a ZUGFeRD / Factur-X (UN/CEFACT CII) document${profileText}, not Peppol UBL.`,
+          "Peppol Suite checks Peppol BIS Billing 3.0 UBL 2.1 only, so no UBL checks were run. ZUGFeRD 2.6 / Factur-X 1.10 applies from 4 January 2027 and stays backward compatible with 2.5.2 — Belgian Peppol UBL users need no action. To validate this file, use a ZUGFeRD/Factur-X validator; to send it on Peppol, ask the sender for the Peppol BIS 3.0 UBL version or convert the invoice data to UBL first.",
+        ),
+      ],
+    };
+  }
 
   if (typeof DOMParser !== "undefined") {
     const doc = new DOMParser().parseFromString(trimmed, "application/xml");
@@ -233,24 +238,6 @@ export function validateUblXml(xml: string): ValidationResult {
   }
   for (const endpoint of endpoints) {
     if (!isValidBeVat(`BE${endpoint}`)) issues.push(err("PEPPOL-COMMON-R043", `Belgian 0208 identifier ${endpoint} fails the mod-97 check.`, "Correct the enterprise number."));
-  }
-  // Additive R062 readiness warnings for UBL: Belgian VAT CompanyIDs and
-  // every 0208 identifier (EndpointID/CompanyID) starting 0/1 + mod-97.
-  const vatCompanyIds = [...trimmed.matchAll(/<cac:PartyTaxScheme\b[\s\S]*?<cbc:CompanyID\b[^>]*>([^<]+)<\/cbc:CompanyID>[\s\S]*?<\/cac:PartyTaxScheme>/gi)].map((m) => m[1].trim());
-  for (const vatId of vatCompanyIds) {
-    if (/^BE/i.test(vatId) && !isValidBelgianVatR062(vatId)) {
-      issues.push(warn("PEPPOL-COMMON-R062", `Belgian VAT number ${vatId} does not satisfy the R062 format/mod-97 check.`, "Use BE followed by a 10-digit enterprise number starting with 0 or 1, without spaces or dots, whose last two digits pass modulo 97. Peppol BIS Billing 3.1.0 warning now, fatal in May 2027."));
-    }
-  }
-  for (const vatId of [...new Set(vatCompanyIds)]) {
-    const greek = greekVatWarning(vatId, "party");
-    if (greek) issues.push(greek);
-  }
-  const identifiers0208 = [...trimmed.matchAll(/<cbc:(?:EndpointID|CompanyID)\b[^>]*schemeID=["']0208["'][^>]*>([^<]+)<\/cbc:(?:EndpointID|CompanyID)>/gi)].map((m) => m[1].trim());
-  for (const identifier of [...new Set(identifiers0208)]) {
-    if (!isValidBelgianEnterprise0208(identifier)) {
-      issues.push(warn("PEPPOL-COMMON-R062", `Belgian 0208 enterprise number ${identifier} does not satisfy the R062 format/mod-97 check.`, "The 0208 enterprise number must be 10 digits starting with 0 or 1 and pass the Belgian modulo-97 check. Peppol BIS Billing 3.1.0 warning now, fatal in May 2027."));
-    }
   }
   if (/<(?:cbc:|cac:)[A-Za-z0-9]+(?:\s[^>]*)?\s*><\/(?:cbc:|cac:)[A-Za-z0-9]+>|<(?:cbc:|cac:)[A-Za-z0-9]+(?:\s[^>]*)?\s*\/>/i.test(trimmed)) {
     issues.push(err("PEPPOL-EN16931-R008", "XML contains an empty element.", "Peppol BIS forbids empty XML elements."));
