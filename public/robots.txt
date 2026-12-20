@@ -1,2 +1,24 @@
 User-agent: *
 Allow: /
+
+# AI search and answer-engine crawlers are explicitly welcome to read the
+# public pages (homepage content is prerendered; see also /llms.txt).
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://peppol-suite.vercel.app/sitemap.xml
