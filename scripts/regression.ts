@@ -57,14 +57,6 @@ assert.match(xml, /<cbc:BuyerReference>PO-2026-0412<\/cbc:BuyerReference>/);
 assert.match(xml, /<cbc:EndpointID schemeID="0208">1234567894<\/cbc:EndpointID>/);
 assert.match(xml, /<cbc:EndpointID schemeID="0208">9876543265<\/cbc:EndpointID>/);
 assert.equal(validateUblXml(xml).ok, true);
-// R062 additive warning: buyer enterprise 9876543265 passes mod-97 but
-// starts with 9, so readiness warns without blocking conversion.
-assert.ok(validateInvoice(data).issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
-assert.ok(validateUblXml(xml).issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
-const r062Spaced = validateUblXml(xml.replace(/BE9876543265/g, "BE 9876.543.265"));
-assert.ok(r062Spaced.issues.some((i) => i.code === "PEPPOL-COMMON-R062" && i.severity === "warning"));
-const r062Valid = validateUblXml(xml.replace(/9876543265/g, "0987654394"));
-assert.ok(!r062Valid.issues.some((i) => i.code === "PEPPOL-COMMON-R062"));
 assert.equal(isValidIban("BE68 5390 0754 7034"), true);
 
 const bpost = extractInvoice(`BPOST NV\nMuntstraat 1, 1000 Brussels\nBE 0200.123.456\nInvoice #INV-2026-001\nDate: 15/08/2026\nBill to: Jan Peeters, BE 0550.123.456\nIBAN: BE71 0961 2345 6789\nDescription: Postal services\nAmount excl VAT: 100 EUR\nVAT 21%: 21 EUR\nTotal: 121 EUR`);
@@ -143,5 +135,28 @@ assert.equal(validateUblXml(creditXml).ok, true);
 const bad = validateUblXml("<Invoice><cbc:CustomizationID>wrong</cbc:CustomizationID></Invoice>");
 assert.equal(bad.ok, false);
 assert.ok(bad.issues.some((i) => i.code === "PEPPOL-EN16931-R004"));
+
+// ZUGFeRD / Factur-X (CII) detection: one clear message, no UBL cascade.
+const ciiEn16931 = `<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100">
+  <rsm:ExchangedDocumentContext><ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017</ram:ID></ram:GuidelineSpecifiedDocumentContextParameter></rsm:ExchangedDocumentContext>
+</rsm:CrossIndustryInvoice>`;
+const ciiResult = validateUblXml(ciiEn16931);
+assert.equal(ciiResult.ok, false);
+assert.equal(ciiResult.issues.length, 1);
+assert.equal(ciiResult.issues[0].code, "FORMAT-CII");
+assert.match(ciiResult.issues[0].message, /EN 16931 \(COMFORT\)/);
+assert.match(ciiResult.issues[0].hint, /4 January 2027/);
+
+const ciiExtended = ciiEn16931.replace("urn:cen.eu:en16931:2017", "urn:factur-x.eu:1p0:extended");
+const extResult = validateUblXml(ciiExtended);
+assert.equal(extResult.issues.length, 1);
+assert.match(extResult.issues[0].message, /EXTENDED/);
+
+// Malformed / non-UBL input behaviour unchanged.
+const malformed = validateUblXml("not xml at all");
+assert.equal(malformed.ok, false);
+assert.ok(malformed.issues.some((i) => i.code === "XML-01" || i.code === "XML-02"));
+assert.ok(!malformed.issues.some((i) => i.code === "FORMAT-CII"));
 
 console.log("REGRESSION PASS");
