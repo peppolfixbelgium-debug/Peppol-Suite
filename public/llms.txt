@@ -51,6 +51,13 @@ If pdf.js finds no text, we stop. We do not silently OCR or invent VAT numbers.
 - [Pricing](https://peppol-suite.vercel.app/pricing): Free, Pro and Business plans.
 - [Readiness Center](https://peppol-suite.vercel.app/readiness): pre-flight check of an invoice before conversion.
 - [Bulk](https://peppol-suite.vercel.app/bulk): bulk ZIP conversion.
+- [Use cases](https://peppol-suite.vercel.app/use-cases): freelancers, accountants, SMEs with batches, XML checking.
+- [Compare](https://peppol-suite.vercel.app/compare): Peppol Suite (prepare the file) vs a Peppol Access Point (deliver it) vs accounting software (run the books).
+- [About](https://peppol-suite.vercel.app/about): what the product is and is not, why browser-first.
+- [Contact](https://peppol-suite.vercel.app/contact): operator legal identity and contact email are published before paid plans open; none is published yet.
+- [Changelog](https://peppol-suite.vercel.app/changelog): dated product changes.
+- [Français](https://peppol-suite.vercel.app/fr): French landing page.
+- [Nederlands](https://peppol-suite.vercel.app/nl): Dutch landing page.
 - [Privacy](https://peppol-suite.vercel.app/privacy)
 - [Terms](https://peppol-suite.vercel.app/terms)
 - [Security](https://peppol-suite.vercel.app/security)

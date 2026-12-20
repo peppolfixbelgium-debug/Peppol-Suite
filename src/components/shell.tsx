@@ -44,26 +44,33 @@ function accountLabel(lang: Lang) {
 // Shell chrome copy (aria labels, mode switch, admin links) that is not
 // part of the shared i18n dictionary.
 const shellCopy = {
-  en: { language: "Language", simple: "Simple", accountant: "Accountant", commandCenter: "Command Center", crm: "CRM", internalCrm: "Internal CRM", skip: "Skip to content", home: "Peppol Suite home", primaryNav: "Primary navigation", toggleTheme: "Toggle theme", menu: "Menu", product: "Product", trust: "Trust", trustNav: "Trust and policies" },
-  fr: { language: "Langue", simple: "Simple", accountant: "Comptable", commandCenter: "Centre de commande", crm: "CRM", internalCrm: "CRM interne", skip: "Aller au contenu", home: "Accueil Peppol Suite", primaryNav: "Navigation principale", toggleTheme: "Changer de thème", menu: "Menu", product: "Produit", trust: "Confiance", trustNav: "Confiance et politiques" },
-  nl: { language: "Taal", simple: "Eenvoudig", accountant: "Accountant", commandCenter: "Commandocentrum", crm: "CRM", internalCrm: "Interne CRM", skip: "Ga naar inhoud", home: "Peppol Suite-startpagina", primaryNav: "Hoofdnavigatie", toggleTheme: "Thema wisselen", menu: "Menu", product: "Product", trust: "Vertrouwen", trustNav: "Vertrouwen en beleid" },
+  en: { language: "Language", simple: "Simple", accountant: "Accountant", commandCenter: "Command Center", crm: "CRM", internalCrm: "Internal CRM", skip: "Skip to content", home: "Peppol Suite home", primaryNav: "Primary navigation", toggleTheme: "Toggle theme", menu: "Menu", product: "Product", trust: "Trust", trustNav: "Trust and policies", company: "Company", readiness: "Readiness", useCases: "Use cases", compare: "Compare", about: "About", contact: "Contact", changelog: "Changelog" },
+  fr: { language: "Langue", simple: "Simple", accountant: "Comptable", commandCenter: "Centre de commande", crm: "CRM", internalCrm: "CRM interne", skip: "Aller au contenu", home: "Accueil Peppol Suite", primaryNav: "Navigation principale", toggleTheme: "Changer de thème", menu: "Menu", product: "Produit", trust: "Confiance", trustNav: "Confiance et politiques", company: "Entreprise", readiness: "Préparation", useCases: "Cas d’usage", compare: "Comparer", about: "À propos", contact: "Contact", changelog: "Journal des modifications" },
+  nl: { language: "Taal", simple: "Eenvoudig", accountant: "Accountant", commandCenter: "Commandocentrum", crm: "CRM", internalCrm: "Interne CRM", skip: "Ga naar inhoud", home: "Peppol Suite-startpagina", primaryNav: "Hoofdnavigatie", toggleTheme: "Thema wisselen", menu: "Menu", product: "Product", trust: "Vertrouwen", trustNav: "Vertrouwen en beleid", company: "Bedrijf", readiness: "Gereedheid", useCases: "Toepassingen", compare: "Vergelijken", about: "Over ons", contact: "Contact", changelog: "Wijzigingen" },
 } as const;
 
 
 // Per-route document titles (header/tab titles were all "Peppol Suite").
 const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
   "/": { en: "Peppol Suite — PDF invoice to Peppol BIS 3.0 XML", fr: "Peppol Suite — Facture PDF vers XML Peppol BIS 3.0", nl: "Peppol Suite — Pdf-factuur naar Peppol BIS 3.0-XML" },
-  "/converter": { en: "Convert PDF to Peppol XML", fr: "Convertir un PDF en XML Peppol", nl: "Pdf omzetten naar Peppol-XML" },
-  "/bulk": { en: "Bulk conversion", fr: "Conversion en lot", nl: "Bulkconversie" },
-  "/validate": { en: "Validate Peppol XML", fr: "Valider le XML Peppol", nl: "Peppol-XML valideren" },
-  "/pricing": { en: "Pricing", fr: "Tarifs", nl: "Prijzen" },
+  "/converter": { en: "Convert PDF Invoice to Peppol BIS 3.0 UBL XML", fr: "Convertir un PDF en XML Peppol", nl: "Pdf omzetten naar Peppol-XML" },
+  "/bulk": { en: "Bulk Convert PDF Invoices to Peppol UBL XML", fr: "Conversion en lot", nl: "Bulkconversie" },
+  "/validate": { en: "Validate Peppol BIS 3.0 UBL XML Online", fr: "Valider le XML Peppol", nl: "Peppol-XML valideren" },
+  "/pricing": { en: "Pricing — Free, Pro €14.90 and Business €44.90", fr: "Tarifs", nl: "Prijzen" },
   "/login": { en: "Sign in", fr: "Se connecter", nl: "Aanmelden" },
   "/dashboard": { en: "Account dashboard", fr: "Tableau de bord du compte", nl: "Accountdashboard" },
-  "/readiness": { en: "Readiness", fr: "Préparation", nl: "Gereedheid" },
+  "/readiness": { en: "Peppol Readiness Check Before Conversion", fr: "Préparation", nl: "Gereedheid" },
   "/workspace": { en: "Workspace", fr: "Cabinet", nl: "Kantoor" },
-  "/privacy": { en: "Privacy", fr: "Confidentialité", nl: "Privacy" },
-  "/terms": { en: "Terms", fr: "Conditions", nl: "Voorwaarden" },
-  "/security": { en: "Security", fr: "Sécurité", nl: "Beveiliging" },
+  "/privacy": { en: "Privacy — How Peppol Suite Handles Documents", fr: "Confidentialité", nl: "Privacy" },
+  "/terms": { en: "Terms of Use", fr: "Conditions", nl: "Voorwaarden" },
+  "/security": { en: "Security — Account Isolation and Browser-First Conversion", fr: "Sécurité", nl: "Beveiliging" },
+  "/about": { en: "About Peppol Suite — Belgian Peppol XML in Your Browser", fr: "À propos de Peppol Suite", nl: "Over Peppol Suite" },
+  "/contact": { en: "Contact Peppol Suite — Legal Identity and Support", fr: "Contact", nl: "Contact" },
+  "/use-cases": { en: "Use Cases — Who Peppol Suite Is For", fr: "Cas d’usage", nl: "Toepassingen" },
+  "/compare": { en: "Peppol Suite vs Access Point vs Accounting Software", fr: "Comparer", nl: "Vergelijken" },
+  "/changelog": { en: "Changelog — What Changed in Peppol Suite", fr: "Journal des modifications", nl: "Wijzigingen" },
+  "/fr": { en: "Peppol Suite — Convertir une facture PDF en XML Peppol BIS 3.0", fr: "Peppol Suite — Convertir une facture PDF en XML Peppol BIS 3.0", nl: "Peppol Suite — Convertir une facture PDF en XML Peppol BIS 3.0" },
+  "/nl": { en: "Peppol Suite — Pdf-factuur omzetten naar Peppol BIS 3.0 XML", fr: "Peppol Suite — Pdf-factuur omzetten naar Peppol BIS 3.0 XML", nl: "Peppol Suite — Pdf-factuur omzetten naar Peppol BIS 3.0 XML" },
   "/reset-password": { en: "Reset password", fr: "Réinitialiser le mot de passe", nl: "Wachtwoord opnieuw instellen" },
 };
 
@@ -196,9 +203,18 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { hydrate(); }, [hydrate]);
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    const routeTitle = ROUTE_TITLES[pathname]?.[lang];
-    document.title = pathname === "/" ? (routeTitle ?? "Peppol Suite") : routeTitle ? `${routeTitle} — Peppol Suite` : "Peppol Suite";
+    const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    const routeTitle = ROUTE_TITLES[normalizedPath]?.[lang];
+    document.title = !routeTitle ? "Peppol Suite" : routeTitle.includes("Peppol Suite") ? routeTitle : `${routeTitle} — Peppol Suite`;
     document.documentElement.lang = lang;
+    // Keep canonical/og:url on the public page being viewed during SPA
+    // navigation (prerendered HTML already carries the right values).
+    const publicPaths = ["/", "/converter", "/validate", "/pricing", "/readiness", "/bulk", "/about", "/contact", "/use-cases", "/compare", "/changelog", "/privacy", "/terms", "/security", "/fr", "/nl"];
+    if (publicPaths.includes(normalizedPath)) {
+      const url = "https://peppol-suite.vercel.app" + (normalizedPath === "/" ? "/" : normalizedPath);
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+      document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    }
   }, [pathname, lang]);
 
   const secondary = secondaryNav(mode, user);
@@ -265,7 +281,10 @@ export function Shell({ children }: { children: ReactNode }) {
                   <Link to="/converter">{t(lang, "nav_convert")}</Link>
                   <Link to="/bulk">{t(lang, "nav_bulk")}</Link>
                   <Link to="/validate">{t(lang, "nav_validate")}</Link>
+                  <Link to="/readiness">{shellCopy[lang].readiness}</Link>
                   <Link to="/pricing">{t(lang, "nav_pricing")}</Link>
+                  <Link to="/use-cases">{shellCopy[lang].useCases}</Link>
+                  <Link to="/compare">{shellCopy[lang].compare}</Link>
                 </nav>
               </div>
               <div>
@@ -274,6 +293,16 @@ export function Shell({ children }: { children: ReactNode }) {
                   <Link to="/terms">{t(lang, "footer_terms")}</Link>
                   <Link to="/privacy">{t(lang, "footer_privacy")}</Link>
                   <Link to="/security">{t(lang, "footer_security")}</Link>
+                </nav>
+              </div>
+              <div>
+                <p className="footer-link-heading">{shellCopy[lang].company}</p>
+                <nav className="footer-link-list" aria-label={shellCopy[lang].company}>
+                  <Link to="/about">{shellCopy[lang].about}</Link>
+                  <Link to="/contact">{shellCopy[lang].contact}</Link>
+                  <Link to="/changelog">{shellCopy[lang].changelog}</Link>
+                  <a href="/fr" hrefLang="fr-BE">Français</a>
+                  <a href="/nl" hrefLang="nl-BE">Nederlands</a>
                 </nav>
               </div>
             </div>

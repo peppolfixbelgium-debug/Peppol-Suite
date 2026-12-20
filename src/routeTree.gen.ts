@@ -20,6 +20,13 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ValidateRouteImport } from './routes/validate'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ChangelogRouteImport } from './routes/changelog'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FrRouteImport } from './routes/fr'
+import { Route as NlRouteImport } from './routes/nl'
+import { Route as UseCasesRouteImport } from './routes/use-cases'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
 
 const BillingPreviewRoute = BillingPreviewRouteImport.update({ id: '/billing-preview', path: '/billing-preview', getParentRoute: () => rootRouteImport } as any)
@@ -39,6 +46,13 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({ id: '/reset-passwor
 const SecurityRoute = SecurityRouteImport.update({ id: '/security', path: '/security', getParentRoute: () => rootRouteImport } as any)
 const TermsRoute = TermsRouteImport.update({ id: '/terms', path: '/terms', getParentRoute: () => rootRouteImport } as any)
 const ValidateRoute = ValidateRouteImport.update({ id: '/validate', path: '/validate', getParentRoute: () => rootRouteImport } as any)
+const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
+const ChangelogRoute = ChangelogRouteImport.update({ id: '/changelog', path: '/changelog', getParentRoute: () => rootRouteImport } as any)
+const CompareRoute = CompareRouteImport.update({ id: '/compare', path: '/compare', getParentRoute: () => rootRouteImport } as any)
+const ContactRoute = ContactRouteImport.update({ id: '/contact', path: '/contact', getParentRoute: () => rootRouteImport } as any)
+const FrRoute = FrRouteImport.update({ id: '/fr', path: '/fr', getParentRoute: () => rootRouteImport } as any)
+const NlRoute = NlRouteImport.update({ id: '/nl', path: '/nl', getParentRoute: () => rootRouteImport } as any)
+const UseCasesRoute = UseCasesRouteImport.update({ id: '/use-cases', path: '/use-cases', getParentRoute: () => rootRouteImport } as any)
 const WorkspaceRoute = WorkspaceRouteImport.update({ id: '/workspace', path: '/workspace', getParentRoute: () => rootRouteImport } as any)
 
 export interface FileRoutesByFullPath {
@@ -61,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
   '/workspace': typeof WorkspaceRoute
+  '/about': typeof AboutRoute
 }
 export interface FileRoutesByTo extends FileRoutesByFullPath {}
 export interface FileRoutesById {
@@ -82,6 +97,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/validate': typeof ValidateRoute
   '/workspace': typeof WorkspaceRoute
+  '/about': typeof AboutRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +127,13 @@ declare module '@tanstack/react-router' { interface FileRoutesByPath {
   '/terms': { id: '/terms'; path: '/terms'; fullPath: '/terms'; preLoaderRoute: typeof TermsRouteImport; parentRoute: typeof rootRouteImport }
   '/validate': { id: '/validate'; path: '/validate'; fullPath: '/validate'; preLoaderRoute: typeof ValidateRouteImport; parentRoute: typeof rootRouteImport }
   '/workspace': { id: '/workspace'; path: '/workspace'; fullPath: '/workspace'; preLoaderRoute: typeof WorkspaceRouteImport; parentRoute: typeof rootRouteImport }
+  '/about': { id: '/about'; path: '/about'; fullPath: '/about'; preLoaderRoute: typeof AboutRouteImport; parentRoute: typeof rootRouteImport }
+  '/changelog': { id: '/changelog'; path: '/changelog'; fullPath: '/changelog'; preLoaderRoute: typeof ChangelogRouteImport; parentRoute: typeof rootRouteImport }
+  '/compare': { id: '/compare'; path: '/compare'; fullPath: '/compare'; preLoaderRoute: typeof CompareRouteImport; parentRoute: typeof rootRouteImport }
+  '/contact': { id: '/contact'; path: '/contact'; fullPath: '/contact'; preLoaderRoute: typeof ContactRouteImport; parentRoute: typeof rootRouteImport }
+  '/fr': { id: '/fr'; path: '/fr'; fullPath: '/fr'; preLoaderRoute: typeof FrRouteImport; parentRoute: typeof rootRouteImport }
+  '/nl': { id: '/nl'; path: '/nl'; fullPath: '/nl'; preLoaderRoute: typeof NlRouteImport; parentRoute: typeof rootRouteImport }
+  '/use-cases': { id: '/use-cases'; path: '/use-cases'; fullPath: '/use-cases'; preLoaderRoute: typeof UseCasesRouteImport; parentRoute: typeof rootRouteImport }
 }}
-const rootRouteChildren = { BillingPreviewRoute, IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, CrmRoute, FirmWorkflowRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ReviewQueueRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute }
+const rootRouteChildren = { BillingPreviewRoute, IndexRoute, BulkRoute, ConverterRoute, DashboardRoute, CommandCenterRoute, CrmRoute, FirmWorkflowRoute, LoginRoute, PricingRoute, PrivacyRoute, ReadinessRoute, ReviewQueueRoute, ResetPasswordRoute, SecurityRoute, TermsRoute, ValidateRoute, WorkspaceRoute, AboutRoute, ChangelogRoute, CompareRoute, ContactRoute, FrRoute, NlRoute, UseCasesRoute }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
