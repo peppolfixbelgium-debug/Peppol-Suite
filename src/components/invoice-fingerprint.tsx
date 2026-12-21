@@ -290,6 +290,7 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
   }, []);
 
   return (
+    <>
     <section ref={sectionRef} className="qf-hero">
       <canvas ref={canvasRef} className="qf-sky" aria-hidden="true" />
       <div className="qf-glow qf-g1" aria-hidden="true" />
@@ -439,6 +440,13 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
             </div>
           </div>
         </div>
+      </div>
+    </section>
+    {/* Deck sits on the normal page background, same as every section
+        below it (Veeresh: why is the second section dark?). Only the
+        hero keeps the dark fingerprint stage. */}
+    <section className="qf-deck-section">
+      <div className="qf-deck-wrap">
         <div className="qf-deck">
           {c.deck.map(([k, title, body]) => (
             <div className="qf-step" key={k}>
@@ -453,5 +461,6 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
         </div>
       </div>
     </section>
+    </>
   );
 }
