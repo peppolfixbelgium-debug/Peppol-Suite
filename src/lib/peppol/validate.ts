@@ -1,5 +1,5 @@
 import { isValidBeVat, isValidBelgianEnterprise0208, isValidBelgianVatR062, isValidIban, normalizeBeVat, parseAmount } from "@/lib/utils";
-import { calculateTotals, CUSTOMIZATION, PROFILE, lineNet } from "./xml";
+import { calculateTotals, CUSTOMIZATION, PROFILE } from "./xml";
 import type { InvoiceData, ValidationIssue, ValidationResult } from "./types";
 
 function err(code: string, message: string, hint: string): ValidationIssue {

@@ -1,4 +1,4 @@
-import { clearOAuthStateCookie, createSession, getCookie, getSessionUser, requireSameOrigin, securityEvent, sessionCookie } from "../../../_lib/auth.js";
+import { clearOAuthStateCookie, createSession, getCookie, getSessionUser, securityEvent, sessionCookie } from "../../../_lib/auth.js";
 import { createUserWithFreePlan, getDb, requireEnv } from "../../../_lib/db.js";
 import { decideOAuthLink } from "../../../_lib/oauth-policy.js";
 import { consumeOAuthState, oauthStateBindingValid, providerAccountId, verifyIdToken } from "../../[...path].js";

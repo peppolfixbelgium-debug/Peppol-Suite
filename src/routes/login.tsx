@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +14,6 @@ type Lang = "en" | "fr" | "nl";
 
 function Login() {
   const lang = usePrefs((s) => s.lang);
-  const navigate = useNavigate();
   const { signIn, signUp } = useAuth();
   const planParam = new URLSearchParams(window.location.search).get("plan");
   const intervalParam = new URLSearchParams(window.location.search).get("interval") === "month" ? "month" : "year";

@@ -2,8 +2,6 @@ import { getDb } from "./db.js";
 import { getSessionUser, requireSameOrigin, securityEvent } from "./auth.js";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-type VercelRequest = { method?: string; url?: string; headers: Record<string, string | string[] | undefined>; body?: unknown; [key: string]: unknown };
-type VercelResponse = { statusCode?: number; setHeader(name: string, value: string | string[]): VercelResponse; end(body?: string): void };
 const stages = ["Research", "Qualified", "Contact approved", "Contacted", "Discovery", "Trial", "Paid", "Lost"];
 const segments = ["Accountant", "Bookkeeper", "SME", "Freelancer", "Integration partner", "Other"];
 const types = ["Note", "Call", "Email", "Meeting", "Reply"];

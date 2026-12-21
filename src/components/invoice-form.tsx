@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -196,7 +196,16 @@ export function InvoiceForm({
 
   // Count only material medium/low fields: required fields even when empty,
   // optional fields only once they carry a meaningful (non-zero) value.
-  const [advancedOpen, setAdvancedOpen] = useState(false);
+  // Advanced section: derived open state (material amounts present, or a
+  // deep link to an advanced field) with a user override once toggled.
+  // No setState-in-effect: the deep-link check is a lazy initializer.
+  const [advancedOverride, setAdvancedOverride] = useState<boolean | null>(null);
+  const [deepLinkAdvanced] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      /^invoice-field-(documentAllowance|documentCharge|prepaid|rounding|payment)/.test(window.location.hash.slice(1)),
+  );
+  const setAdvancedOpen = (open: boolean) => setAdvancedOverride(open);
   const requiredKeys = [
     "invoiceNumber", "issueDate", "currency", "supplierName", "supplierVat", "supplierStreet",
     "supplierPostal", "supplierCity", "supplierCountry", "customerName", "customerVat",
@@ -265,16 +274,7 @@ export function InvoiceForm({
     data.documentAllowanceAmount, data.documentAllowanceVatRate, data.documentChargeAmount,
     data.documentChargeVatRate, data.prepaidAmount, data.roundingAmount,
   ].some(hasMeaningfulValue);
-  useEffect(() => {
-    if (hasMaterialAdvanced) setAdvancedOpen(true);
-  }, [hasMaterialAdvanced]);
-  useEffect(() => {
-    // A deep link to an advanced field must not land on a collapsed section.
-    const target = window.location.hash.slice(1);
-    if (/^invoice-field-(documentAllowance|documentCharge|prepaid|rounding|payment)/.test(target)) {
-      setAdvancedOpen(true);
-    }
-  }, []);
+  const advancedOpen = advancedOverride ?? (hasMaterialAdvanced || deepLinkAdvanced);
 
   return (
     <div className="invoice-form grid gap-6">

@@ -8,8 +8,10 @@ import { cn } from "@/lib/utils";
  * Q — Invoice Fingerprint (2026-12-21).
  * The forever invoice card, transformed: drag the </> orb seam across it and
  * the PDF literally becomes valid UBL under your finger, inside a living
- * constellation fingerprint. Prove = scan beam + seam sweep + PROVEN stamp.
- * Demo data only (NORTHLINE sample); real conversion lives in /converter.
+ * constellation fingerprint. Prove runs the real extract → UBL → validate pipeline on the built-in
+ * sample invoice and only then stamps PROVEN; a flagged
+ * sample gets no stamp. The card itself is demo data (NORTHLINE);
+ * real conversion of your own PDF lives in /converter.
  */
 
 export type FingerprintVisual = {
@@ -30,7 +32,10 @@ export type FingerprintVisual = {
 
 const copy = {
   en: {
-    prove: "Prove this invoice",
+    prove: "Prove the sample invoice",
+    proving: "Running the real validator on the sample invoice…",
+    provedNote: (warnings:number)=>`Sample verified in your browser: 0 blocking errors${warnings?`, ${warnings} warning${warnings>1?"s":""}`:""}. The card is demo data — prove your own PDF in the converter.`,
+    flaggedNote: (code:string)=>`Sample flagged by the validator (${code}) — no stamp. Open the converter to see the checks.`,
     drop: "Drop your PDF",
     sample: "Try a sample invoice",
     honest:
@@ -53,7 +58,10 @@ const copy = {
     marquee: "PDF → UBL ✦ BIS BILLING 3.0 ✦ VAT ✓ ✦ ENDPOINT 0208 ✓ ✦ IBAN ✓ ✦ €774.40 ✓ ✦ PROVEN BEFORE IT TRAVELS ✦ ",
   },
   fr: {
-    prove: "Prouver cette facture",
+    prove: "Prouver la facture exemple",
+    proving: "Validation réelle de la facture exemple en cours…",
+    provedNote: (warnings:number)=>`Exemple vérifié dans votre navigateur : 0 erreur bloquante${warnings?`, ${warnings} avertissement${warnings>1?"s":""}`:""}. La carte est une démo — prouvez votre propre PDF dans le convertisseur.`,
+    flaggedNote: (code:string)=>`Exemple signalé par le validateur (${code}) — aucun tampon. Ouvrez le convertisseur pour voir les contrôles.`,
     drop: "Déposez votre PDF",
     sample: "Essayer un exemple",
     honest:
@@ -76,7 +84,10 @@ const copy = {
     marquee: "PDF → UBL ✦ BIS BILLING 3.0 ✦ TVA ✓ ✦ POINT 0208 ✓ ✦ IBAN ✓ ✦ 774,40 € ✓ ✦ PROUVÉ AVANT DE VOYAGER ✦ ",
   },
   nl: {
-    prove: "Bewijs deze factuur",
+    prove: "Bewijs de voorbeeldfactuur",
+    proving: "De echte validator controleert de voorbeeldfactuur…",
+    provedNote: (warnings:number)=>`Voorbeeld geverifieerd in uw browser: 0 blokkerende fouten${warnings?`, ${warnings} waarschuwing${warnings>1?"en":""}`:""}. De kaart is demodata — bewijs uw eigen pdf in de converter.`,
+    flaggedNote: (code:string)=>`Voorbeeld gemarkeerd door de validator (${code}) — geen stempel. Open de converter om de controles te zien.`,
     drop: "Sleep uw pdf hierheen",
     sample: "Probeer een voorbeeld",
     honest:
@@ -104,16 +115,29 @@ const clampSplit = (v: number) => Math.max(8, Math.min(92, v));
 
 export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: FingerprintVisual }) {
   const c = copy[lang];
-  const [split, setSplit] = useState(52);
-  const [phase, setPhase] = useState<"idle" | "proving" | "proved">("idle");
+  const [phase, setPhase] = useState<"idle" | "proving" | "proved" | "flagged">("idle");
+  const [proofNote, setProofNote] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const dragging = useRef(false);
-  const timers = useRef<number[]>([]);
+  const interacted = useRef(false);
   const burstRef = useRef<(() => void) | null>(null);
-  const splitRef = useRef(split);
-  splitRef.current = split;
+  const sweepRaf = useRef(0);
+  // The seam position lives in a ref + the card's CSS variable, never in
+  // React state: drag/intro/prove animation frames must not re-render
+  // the whole hero at 60fps.
+  const splitRef = useRef(52);
+  const applySplit = useCallback((v: number) => {
+    const next = clampSplit(v);
+    splitRef.current = next;
+    const el = cardRef.current;
+    if (el) {
+      el.style.setProperty("--qf-split", `${next}%`);
+      el.setAttribute("aria-valuenow", String(Math.round(next)));
+      el.setAttribute("aria-valuetext", `${Math.round(next)}%`);
+    }
+  }, []);
 
   const reducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,16 +149,17 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
     const start = performance.now();
     const tick = (now: number) => {
       const t = (now - start) / 1000;
+      if (interacted.current) return;
       if (t > 2.4 || dragging.current) {
-        if (!dragging.current) setSplit(52);
+        if (!dragging.current) applySplit(52);
         return;
       }
-      setSplit(52 + Math.sin(t * 2.6) * 30 * Math.max(0, 1 - t / 2.4));
+      applySplit(52 + Math.sin(t * 2.6) * 30 * Math.max(0, 1 - t / 2.4));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [applySplit]);
 
   // Constellation fingerprint canvas: mouse-reactive, pauses offscreen/hidden.
   useEffect(() => {
@@ -221,26 +246,29 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const shouldRun = entry.isIntersecting && !document.hidden;
-        if (shouldRun && !running) {
-          running = true;
-          raf = requestAnimationFrame(loop);
-        } else if (!shouldRun) {
-          running = false;
-          cancelAnimationFrame(raf);
-        }
-      },
-      { threshold: 0.02 },
-    );
-    io.observe(section);
-    const onVis = () => {
-      if (document.hidden) {
+    // Pause offscreen/hidden, and restart on BOTH signals: returning to
+    // a visible tab does not re-fire IntersectionObserver, so the
+    // visibility handler must restart the loop itself.
+    let intersecting = true;
+    const syncRunning = () => {
+      const shouldRun = intersecting && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        raf = requestAnimationFrame(loop);
+      } else if (!shouldRun && running) {
         running = false;
         cancelAnimationFrame(raf);
       }
     };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        intersecting = entry.isIntersecting;
+        syncRunning();
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(section);
+    const onVis = () => syncRunning();
     document.addEventListener("visibilitychange", onVis);
     return () => {
       running = false;
@@ -253,41 +281,77 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
     };
   }, []);
 
-  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
+  useEffect(() => () => cancelAnimationFrame(sweepRaf.current), []);
 
-  const fromPointer = useCallback((clientX: number) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    setSplit(clampSplit(((clientX - rect.left) / rect.width) * 100));
-  }, []);
+  const fromPointer = useCallback(
+    (clientX: number) => {
+      const el = cardRef.current;
+      if (!el) return;
+      interacted.current = true;
+      cancelAnimationFrame(sweepRaf.current);
+      const rect = el.getBoundingClientRect();
+      applySplit(((clientX - rect.left) / rect.width) * 100);
+    },
+    [applySplit],
+  );
 
-  const prove = useCallback(() => {
-    timers.current.forEach((id) => window.clearTimeout(id));
-    timers.current = [];
-    if (reducedMotion()) {
-      setSplit(12);
-      setPhase("proved");
-      return;
-    }
+  // Prove = the real pipeline, not theatre: extract the built-in sample
+  // invoice, build its UBL XML, and run the same validators the
+  // converter/validate pages use. The PROVEN stamp appears only when
+  // there are zero blocking errors; otherwise the sample is flagged
+  // with the first error code and no stamp.
+  const prove = useCallback(async () => {
+    interacted.current = true;
+    cancelAnimationFrame(sweepRaf.current);
     setPhase("proving");
-    const target = 12;
-    const step = () => {
-      const cur = splitRef.current;
-      const next = cur + (target - cur) * 0.12;
-      setSplit(next);
-      if (Math.abs(next - target) > 1) {
-        timers.current.push(window.setTimeout(step, 30));
+    setProofNote(c.proving);
+    let errors: { code: string }[] = [];
+    let warnings = 0;
+    try {
+      const [{ extractInvoice }, { SAMPLE_INVOICE_TEXT }, { validateInvoice, validateUblXml }, { buildUblXml }] =
+        await Promise.all([
+          import("@/lib/peppol/extract"),
+          import("@/lib/peppol/sample"),
+          import("@/lib/peppol/validate"),
+          import("@/lib/peppol/xml"),
+        ]);
+      const data = extractInvoice(SAMPLE_INVOICE_TEXT);
+      const issues = [...validateInvoice(data).issues, ...validateUblXml(buildUblXml(data)).issues];
+      errors = issues.filter((i) => i.severity === "error");
+      warnings = issues.filter((i) => i.severity === "warning").length;
+    } catch {
+      errors = [{ code: "VALIDATOR-LOAD" }];
+    }
+    const finish = () => {
+      if (errors.length === 0) {
+        setPhase("proved");
+        setProofNote(c.provedNote(warnings));
+        burstRef.current?.();
+      } else {
+        setPhase("flagged");
+        setProofNote(c.flaggedNote(errors[0].code));
       }
     };
-    step();
-    timers.current.push(
-      window.setTimeout(() => {
-        setPhase("proved");
-        burstRef.current?.();
-      }, 1450),
-    );
-  }, []);
+    if (reducedMotion()) {
+      applySplit(12);
+      finish();
+      return;
+    }
+    const from = splitRef.current;
+    const target = 12;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 1100);
+      const eased = 1 - Math.pow(1 - t, 3);
+      applySplit(from + (target - from) * eased);
+      if (t < 1 && !dragging.current) {
+        sweepRaf.current = requestAnimationFrame(step);
+      } else {
+        finish();
+      }
+    };
+    sweepRaf.current = requestAnimationFrame(step);
+  }, [applySplit, c]);
 
   return (
     <>
@@ -306,7 +370,7 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
             <h1 className="qf-title">{t(lang, "hero_title")}</h1>
             <p className="qf-sub">{t(lang, "hero_sub")}</p>
             <div className="qf-cta">
-              <button type="button" className="qf-btn" onClick={prove}>
+              <button type="button" className="qf-btn" onClick={prove} disabled={phase === "proving"} aria-busy={phase === "proving"}>
                 <Sparkles className="size-4" aria-hidden="true" />
                 {c.prove}
               </button>
@@ -315,6 +379,11 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
+            {proofNote ? (
+              <p className="qf-proofnote" data-phase={phase} role="status">
+                {proofNote}
+              </p>
+            ) : null}
             <p className="qf-honest">{c.honest}</p>
             <p className="qf-privacy">
               <Lock className="size-3.5" aria-hidden="true" />
@@ -345,13 +414,14 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
             </div>
             <div
               ref={cardRef}
-              className={cn("qf-card", phase === "proving" && "qf-proving", phase === "proved" && "qf-proved")}
-              style={{ "--qf-split": `${split}%` } as React.CSSProperties}
+              className={cn("qf-card", phase === "proving" && "qf-proving", phase === "proved" && "qf-proved", phase === "flagged" && "qf-flagged")}
+              style={{ "--qf-split": "52%" } as React.CSSProperties}
               role="slider"
               aria-label={c.sliderLabel}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(split)}
+              aria-valuemin={8}
+              aria-valuemax={92}
+              aria-valuenow={52}
+              aria-valuetext="52%"
               aria-orientation="horizontal"
               tabIndex={0}
               onPointerDown={(e) => {
@@ -369,16 +439,26 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
                 dragging.current = false;
               }}
               onKeyDown={(e) => {
-                if (e.key === "ArrowLeft") {
+                interacted.current = true;
+                const stepBy: Record<string, number> = {
+                  ArrowLeft: -4,
+                  ArrowDown: -4,
+                  ArrowRight: 4,
+                  ArrowUp: 4,
+                  PageDown: -10,
+                  PageUp: 10,
+                };
+                if (e.key in stepBy) {
                   e.preventDefault();
-                  setSplit((s) => clampSplit(s - 4));
-                }
-                if (e.key === "ArrowRight") {
+                  cancelAnimationFrame(sweepRaf.current);
+                  applySplit(splitRef.current + stepBy[e.key]);
+                } else if (e.key === "Home") {
                   e.preventDefault();
-                  setSplit((s) => clampSplit(s + 4));
+                  applySplit(8);
+                } else if (e.key === "End") {
+                  e.preventDefault();
+                  applySplit(92);
                 }
-                if (e.key === "Home") setSplit(8);
-                if (e.key === "End") setSplit(92);
               }}
             >
               <div className="qf-layer qf-pdf">
@@ -445,7 +525,7 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
       </div>
     </section>
     {/* Deck sits on the normal page background, same as every section
-        below it (Veeresh: why is the second section dark?). Only the
+        below it. Only the
         hero keeps the dark fingerprint stage. */}
     <section className="qf-deck-section">
       <div className="qf-deck-wrap">
