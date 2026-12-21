@@ -73,8 +73,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <!-- Boot shell: runs before first paint. Applies the saved theme
+         (default dark, matching the app store) so there is no light/dark
+         flash, and covers the prerendered SEO copy inside #root with a
+         theme-matched shell until React mounts and removes it. Without
+         JavaScript the overlay never appears and the prerendered copy
+         stays readable for crawlers. -->
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var t = localStorage.getItem("peppol.theme");
+          if (t === "light" || t === "dark") theme = t;
+        } catch (e) { /* private mode: keep default */ }
+        var root = document.documentElement;
+        root.classList.toggle("dark", theme === "dark");
+        root.classList.add("js-boot");
+        root.style.background = theme === "dark" ? "#0a1119" : "#f7f7f3";
+        root.style.colorScheme = theme;
+        // Failsafe: if the app bundle never mounts, reveal the
+        // prerendered content instead of trapping the user on the shell.
+        setTimeout(function () {
+          if (!window.__peppolBooted) {
+            var boot = document.getElementById("boot-shell");
+            if (boot) boot.remove();
+          }
+        }, 4000);
+      })();
+    </script>
+    <style>
+      #boot-shell { display: none; }
+      html.js-boot #boot-shell {
+        display: flex; position: fixed; inset: 0; z-index: 100;
+        align-items: center; justify-content: center;
+        background: #f7f7f3; color: #17232e;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        transition: opacity 180ms ease;
+      }
+      html.js-boot.dark #boot-shell { background: #0a1119; color: #eff5f6; }
+      #boot-shell.boot-done { opacity: 0; pointer-events: none; }
+      #boot-shell .boot-mark { display: flex; align-items: center; gap: .65rem; font-weight: 600; letter-spacing: .01em; }
+      #boot-shell .boot-dot {
+        width: .65rem; height: .65rem; border-radius: 999px;
+        background: #315ee8; animation: boot-pulse 900ms ease-in-out infinite alternate;
+      }
+      html.dark #boot-shell .boot-dot { background: #83a1ff; }
+      @keyframes boot-pulse { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.15); } }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-shell { transition: none; }
+        #boot-shell .boot-dot { animation: none; }
+      }
+    </style>
   </head>
   <body style="background:#050b16;margin:0">
+    <div id="boot-shell" aria-hidden="true"><span class="boot-mark"><span class="boot-dot"></span>Peppol Suite</span></div>
     <!-- Prerendered homepage content (same copy as the client app) so search
          engines and AI crawlers that do not run JavaScript can extract the
          hero, pricing and FAQ. React replaces this on mount. -->
