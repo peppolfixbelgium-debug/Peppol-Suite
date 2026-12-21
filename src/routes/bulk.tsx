@@ -83,16 +83,20 @@ function BulkPage() {
   async function run(inputFiles: File[]) {
     if (!user) return;
     setBusy(true);
+    // Refresh quota first: the initial state is 0/0, so processing before
+    // the first fetch resolves would wrongly report the limit as reached.
+    let freshQuota = quota;
+    try { freshQuota = await fetchQuota(); setQuota(freshQuota); } catch { /* keep last known quota; server still enforces */ }
     const files = await expandInputFiles(inputFiles);
     setBatchProgress({ current: 0, total: files.length, file: "" });
     const next: Row[] = [];
-    let bulkRemaining = quota.bulkRemaining ?? 0;
+    let bulkRemaining = freshQuota.bulkRemaining ?? 0;
     for (const [index, file] of files.entries()) {
       setBatchProgress({ current: index + 1, total: files.length, file: file.name });
       if (/\.zip$/i.test(file.name)) { next.push({ name: file.name, status: file.size === 0 ? copy.zipRejected : copy.zipUnreadable }); continue; }
       if (bulkRemaining <= 0) { next.push({ name: file.name, status: copy.limitReached }); continue; }
       const extracted = await extractPdfText(file);
-      if (!extracted.success) { next.push({ name: file.name, status: `FAIL — ${extracted.error?.code ?? "PDF_READ"}: ${extracted.error?.userMessage ?? "Could not read PDF."}` }); continue; }
+      if (!extracted.success) { const code = extracted.error?.code ?? "PDF_READ"; next.push({ name: file.name, status: `${lang === "fr" ? "ÉCHEC" : lang === "nl" ? "MISLUKT" : "FAIL"} — ${code}: ${lang === "fr" ? "PDF illisible ou sans texte extractible." : lang === "nl" ? "Pdf onleesbaar of zonder uitleesbare tekst." : "Could not read PDF or no extractable text."}` }); continue; }
       if (!looksLikeInvoice(extracted.fullText)) { next.push({ name: file.name, status: copy.notInvoice }); continue; }
       const data = extractInvoice(extracted.fullText);
       const result = validateInvoice(data);
@@ -100,11 +104,11 @@ function BulkPage() {
       const xml = buildUblXml(data);
       const invoice = suggestedFilename(data);
       try { await saveBulkConversion(user.id, { invoice_id: data.invoiceNumber.value || "untitled", supplier: data.supplierName.value, customer: data.customerName.value, total: data.payableAmount.value, currency: data.currency.value, status: "ok", issue_count: result.issues.length }); bulkRemaining -= 1; next.push({ name: file.name, status: copy.ready, xml, invoice }); }
-      catch (e) { next.push({ name: file.name, status: e instanceof Error ? e.message : copy.limitReached }); break; }
+      catch (e) { const message = e instanceof Error ? e.message : ""; next.push({ name: file.name, status: /limit|free plan/i.test(message) ? copy.limitReached : (lang === "fr" ? "ÉCHEC — enregistrement impossible, réessayez." : lang === "nl" ? "MISLUKT — opslaan mislukt, probeer opnieuw." : "FAIL — could not save, please retry.") }); break; }
     }
     setRows(next); setBatchProgress({ current: files.length, total: files.length, file: "" }); void fetchQuota().then(setQuota).catch(() => undefined); setBusy(false);
   }
-  async function zipAll() { const zip = new JSZip(); const summary = ["file,status,xml"]; const used = new Set<string>(); for (const row of rows) { const output = row.xml && row.invoice ? uniqueFilename(row.invoice, used) : ""; if (row.xml && output) zip.file(output, row.xml); summary.push([row.name, row.status, output].map(csvCell).join("\\n")); } zip.file("summary.csv", summary.join("\\n")); downloadBlob("peppol-bulk.zip", await zip.generateAsync({ type: "blob" })); }
+  async function zipAll() { const zip = new JSZip(); const summary = ["file,status,xml"]; const used = new Set<string>(); for (const row of rows) { const output = row.xml && row.invoice ? uniqueFilename(row.invoice, used) : ""; if (row.xml && output) zip.file(output, row.xml); summary.push([row.name, row.status, output].map(csvCell).join(",")); } zip.file("summary.csv", summary.join("\\n")); downloadBlob("peppol-bulk.zip", await zip.generateAsync({ type: "blob" })); }
   function downloadReport() { const blocking = new Map<string, number>(); for (const row of rows) for (const code of row.blockingCodes ?? []) blocking.set(code, (blocking.get(code) ?? 0) + 1); const ready = rows.filter(isReady).length; const unreadable = rows.filter(isUnreadable).length; const notInvoice = rows.filter(isNotInvoice).length; const blocked = rows.length - ready - unreadable - notInvoice; const lines = [["metric", "count"], [copy.readyCount, String(ready)], [copy.blockedCount, String(blocked)], [copy.invalidCount, String(unreadable)], [copy.noInvoiceCount, String(notInvoice)], [], [copy.blockingIssues, "count"], ...[...blocking.entries()].sort((a, b) => b[1] - a[1]).map(([code, count]) => [code, String(count)]), [], ["file", "status"], ...rows.map((row) => [row.name, row.status])]; downloadBlob("peppol-bulk-readiness-report.csv", new Blob([lines.map((line) => line.map(csvCell).join(",")).join("\\n")], { type: "text/csv;charset=utf-8" })); }
   const readyCount = rows.filter(isReady).length;
   const unreadableCount = rows.filter(isUnreadable).length;

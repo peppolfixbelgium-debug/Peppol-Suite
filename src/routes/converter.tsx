@@ -102,7 +102,7 @@ const converterCopy = {
     pdfLoaded: "PDF loaded",
     awaitingPdf: "Awaiting PDF",
     xmlGeneratedLabel: "Generated UBL XML",
-    xmlLockedLabel: "XML preview locked until prepared",
+    xmlLockedLabel: "XML locked until prepared",
     notInvoice: "This PDF does not contain enough invoice evidence. Upload an invoice with an invoice number or issue date plus VAT/tax and total details.",
     anonQuotaUsed: "Your anonymous trial quota is used up. Create a free account to continue.",
     convertFailed: "Unable to convert invoice. Please try again.",
@@ -110,6 +110,7 @@ const converterCopy = {
       NOT_PDF: "This file is not a PDF invoice. Choose a .pdf file.",
       EMPTY_FILE: "This PDF file is empty. Choose a real invoice PDF.",
       TOO_LARGE: "This PDF is {size} MB. The in-browser limit is 20 MB — split the file or export a smaller PDF.",
+      TOO_MANY_PAGES: "This PDF has more than 50 pages. The in-browser limit is 50 pages — split the file so no invoice page is silently dropped.",
       NO_TEXT: "This PDF has no extractable text. Scanned invoices need OCR, which we do not run in your browser. Export a text-based PDF from your accounting tool.",
       PASSWORD: "This PDF is password-protected. Remove the password and try again.",
       CORRUPT: "We could not read this PDF. Try re-exporting it from the original tool.",
@@ -160,7 +161,7 @@ const converterCopy = {
     pdfLoaded: "PDF chargé",
     awaitingPdf: "En attente du PDF",
     xmlGeneratedLabel: "XML UBL généré",
-    xmlLockedLabel: "Aperçu XML verrouillé jusqu’à la préparation",
+    xmlLockedLabel: "XML verrouillé jusqu’à la préparation",
     notInvoice: "Ce PDF ne contient pas assez d’éléments de facture. Importez une facture avec un numéro ou une date d’émission, plus la TVA et les totaux.",
     anonQuotaUsed: "Votre quota d’essai anonyme est épuisé. Créez un compte gratuit pour continuer.",
     convertFailed: "Impossible de convertir la facture. Veuillez réessayer.",
@@ -168,6 +169,7 @@ const converterCopy = {
       NOT_PDF: "Ce fichier n’est pas une facture PDF. Choisissez un fichier .pdf.",
       EMPTY_FILE: "Ce fichier PDF est vide. Choisissez une vraie facture PDF.",
       TOO_LARGE: "Ce PDF fait {size} Mo. La limite dans le navigateur est de 20 Mo — divisez le fichier ou exportez un PDF plus petit.",
+      TOO_MANY_PAGES: "Ce PDF compte plus de 50 pages. La limite dans le navigateur est de 50 pages — divisez le fichier pour ne perdre aucune page silencieusement.",
       NO_TEXT: "Ce PDF ne contient aucun texte extractible. Les factures scannées nécessitent un OCR, que nous n’exécutons pas dans votre navigateur. Exportez un PDF texte depuis votre outil comptable.",
       PASSWORD: "Ce PDF est protégé par mot de passe. Retirez le mot de passe et réessayez.",
       CORRUPT: "Impossible de lire ce PDF. Essayez de le réexporter depuis l’outil d’origine.",
@@ -218,7 +220,7 @@ const converterCopy = {
     pdfLoaded: "Pdf geladen",
     awaitingPdf: "Wachten op pdf",
     xmlGeneratedLabel: "Gegenereerde UBL-XML",
-    xmlLockedLabel: "XML-voorbeeld vergrendeld tot voorbereiding",
+    xmlLockedLabel: "XML vergrendeld tot voorbereiding",
     notInvoice: "Deze pdf bevat onvoldoende factuurgegevens. Upload een factuur met een factuurnummer of factuurdatum plus btw- en totaalgegevens.",
     anonQuotaUsed: "Uw anonieme proefquota is op. Maak een gratis account om door te gaan.",
     convertFailed: "Factuur omzetten mislukt. Probeer het opnieuw.",
@@ -226,6 +228,7 @@ const converterCopy = {
       NOT_PDF: "Dit bestand is geen pdf-factuur. Kies een .pdf-bestand.",
       EMPTY_FILE: "Dit pdf-bestand is leeg. Kies een echte pdf-factuur.",
       TOO_LARGE: "Deze pdf is {size} MB. De limiet in de browser is 20 MB — splits het bestand of exporteer een kleinere pdf.",
+      TOO_MANY_PAGES: "Deze pdf heeft meer dan 50 pagina's. De limiet in de browser is 50 pagina's — splits het bestand zodat geen factuurpagina stilzwijgend wordt weggelaten.",
       NO_TEXT: "Deze pdf bevat geen uitleesbare tekst. Gescande facturen vereisen OCR, die we niet in uw browser uitvoeren. Exporteer een tekst-pdf uit uw boekhoudtool.",
       PASSWORD: "Deze pdf is met een wachtwoord beveiligd. Verwijder het wachtwoord en probeer opnieuw.",
       CORRUPT: "We konden deze pdf niet lezen. Exporteer hem opnieuw uit de oorspronkelijke tool.",
@@ -239,7 +242,7 @@ const converterCopy = {
 const sourceCopy = {
   en: {
     hint: "Select a field to see where its value appears in the source document.",
-    found: (page: number) => `Found on page ${page} — highlighted in the preview.`,
+    found: (page: number) => `Found on page ${page} — highlighted in the document view.`,
     foundText: "Found in the source text — highlighted below.",
     matches: (count: number) => `${count} matches in the document; showing the first — check it is the right one.`,
     partial: (page: number, matched: string) => `Partial match on page ${page} (“${matched}”) — the full value is not printed as-is.`,
@@ -258,7 +261,7 @@ const sourceCopy = {
   },
   fr: {
     hint: "Sélectionnez un champ pour voir où sa valeur apparaît dans le document source.",
-    found: (page: number) => `Trouvé page ${page} — surligné dans l’aperçu.`,
+    found: (page: number) => `Trouvé page ${page} — surligné dans le document.`,
     foundText: "Trouvé dans le texte source — surligné ci-dessous.",
     matches: (count: number) => `${count} occurrences dans le document ; la première est affichée — vérifiez que c’est la bonne.`,
     partial: (page: number, matched: string) => `Correspondance partielle page ${page} (« ${matched} ») — la valeur complète n’est pas imprimée telle quelle.`,
@@ -277,7 +280,7 @@ const sourceCopy = {
   },
   nl: {
     hint: "Selecteer een veld om te zien waar de waarde in het brondocument staat.",
-    found: (page: number) => `Gevonden op pagina ${page} — gemarkeerd in het voorbeeld.`,
+    found: (page: number) => `Gevonden op pagina ${page} — gemarkeerd in het document.`,
     foundText: "Gevonden in de brontekst — hieronder gemarkeerd.",
     matches: (count: number) => `${count} treffers in het document; de eerste wordt getoond — controleer of het de juiste is.`,
     partial: (page: number, matched: string) => `Gedeeltelijke treffer op pagina ${page} (“${matched}”) — de volledige waarde staat er niet letterlijk.`,
@@ -807,7 +810,7 @@ function ConverterPage() {
               <h2 className="mt-1 text-sm font-medium">{t(lang, "fields")}</h2>
             </div>
             {formRevealed ? (
-              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? (warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent text-accent-fg") : "bg-danger/10 text-danger")}>
+              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? (warningIssues > 0 ? "bg-warn/20 text-warn" : "bg-accent text-accent-fg") : "bg-danger/10 text-danger")}>
                 {result.ok ? (conversionReady ? copy.passReady : warningIssues > 0 ? copy.passWarnings(warningIssues) : copy.passReview) : copy.fail(blockingIssues)}
               </span>
             ) : (
@@ -896,7 +899,7 @@ function ConverterPage() {
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
           {conversionReady ? (
-            <p data-bis-badge role="status" className={cn("mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3.5 py-2 text-xs font-bold", warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent-soft text-accent")}>
+            <p data-bis-badge role="status" className={cn("mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3.5 py-2 text-xs font-bold", warningIssues > 0 ? "bg-warn/20 text-warn" : "bg-accent-soft text-accent")}>
               <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
               {warningIssues > 0 ? copy.bisBadgeWarnings(warningIssues) : copy.bisBadge}
             </p>

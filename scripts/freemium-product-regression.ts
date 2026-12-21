@@ -30,7 +30,7 @@ assert.match(conversionApi, /requireSameOrigin\(request\)/, "State-changing conv
 assert.match(conversionApi, /conversion_history_deleted/, "History deletion must emit a security audit event");
 assert.match(conversionsSource, /deleteConversionHistory/, "Client conversion library must expose history deletion");
 assert.match(dashboardSource, /deleteConversionHistory\(\)/, "Dashboard must invoke the authenticated history deletion path");
-assert.match(dashboardSource, /onClick=\{handleDeleteHistory\}/, "Dashboard must expose an authenticated history deletion control");
+assert.match(dashboardSource, /onClick=\{(?:\(\) => void )?handleDeleteHistory(?:\(\))?\}/, "Dashboard must expose an authenticated history deletion control");
 assert.match(dashboardSource, /tx\(\"delete\"\)/, "History deletion control must use the localized account copy key");
 assert.match(pageCopySource, /delete: \"Delete history\"/, "English history deletion copy must be defined");
 assert.match(pageCopySource, /delete: \"Supprimer l'historique\"/, "French history deletion copy must be defined");

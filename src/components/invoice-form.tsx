@@ -303,7 +303,7 @@ export function InvoiceForm({
                     "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold",
                     f.confidence === "low"
                       ? "border-danger/40 bg-danger/10 text-danger"
-                      : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200",
+                      : "border-warn/50 bg-warn/15 text-warn hover:bg-warn/25",
                   )}
                 >
                   {f.label}

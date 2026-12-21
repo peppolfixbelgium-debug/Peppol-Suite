@@ -21,7 +21,7 @@ assert.match(source, /reviewRows/);
 assert.match(source, /visibleRows/);
 assert.match(source, /row\.status === "issues"/);
 assert.match(source, /row\.status !== "issues"/);
-assert.match(source, /onClick=\{handleDeleteHistory\}/);
+assert.match(source, /onClick=\{\(\) => void handleDeleteHistory\(\)\}/);
 assert.match(source, /tx\("firm_queue"\)/);
 assert.match(source, /FirmReviewQueue rows=\{rows\}/);
 assert.doesNotMatch(source, /to="\/review-queue"/);

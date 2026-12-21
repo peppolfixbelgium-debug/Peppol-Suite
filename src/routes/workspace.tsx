@@ -71,7 +71,7 @@ function WorkspacePage() {
     setEmail("");
   }
 
-  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><Users className="mx-auto size-8 text-accent" /><h1 className="mt-4 font-display text-3xl">Accountant Workspace</h1><p className="mt-2 text-muted">{tx.signIn}</p></main>;
+  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><Users className="mx-auto size-8 text-accent" /><h1 className="mt-4 font-display text-3xl">{tx.title}</h1><p className="mt-2 text-muted">{tx.signIn}</p></main>;
   if (mode !== "accountant") return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{tx.title}</h1><p className="mt-3 text-muted">{tx.switch}</p></main>;
 
   return <main className="mx-auto max-w-5xl px-4 py-10 sm:py-12">

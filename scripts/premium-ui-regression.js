@@ -9,6 +9,7 @@ const crm = read("src/routes/crm.tsx");
 const converter = read("src/routes/converter.tsx");
 const invoiceForm = read("src/components/invoice-form.tsx");
 const home = read("src/routes/index.tsx");
+const fingerprint = read("src/components/invoice-fingerprint.tsx");
 const bulk = read("src/routes/bulk.tsx");
 const pricing = read("src/routes/pricing.tsx");
 const quota = read("src/lib/peppol/quota.ts");
@@ -46,7 +47,7 @@ assert.ok(crm.includes("is-mobile-hidden") && crm.includes("is-mobile-visible"),
 assert.ok(crm.includes("Activity history"), "CRM activity history remains available");
 assert.ok(converter.includes("workflow-progress"), "Converter progress presentation missing");
 assert.ok(converter.includes("consumeAnonymousQuota()") && converter.includes("saveConversion(user.id"), "Existing converter quota/history operations must remain");
-assert.ok(home.includes("hero-mobile-visual"), "Responsive invoice preview missing");
+assert.ok(home.includes("InvoiceFingerprint") && fingerprint.includes("qf-card") && fingerprint.includes("qf-orb"), "Responsive invoice fingerprint preview missing");
 assert.ok(!crm.includes("crm-metric-rail"), "CRM metrics must not imply progress with decorative rails");
 assert.ok(dashboard.includes("page-section-nav") && dashboard.includes('id="usage"'), "Account page section navigation missing");
 assert.ok(dashboard.includes("Administrator test mode") && dashboard.includes("usage?.adminTestMode"), "Admin test allowance must be identified in account usage");
@@ -80,8 +81,8 @@ for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files"
   assert.ok(authStory.includes(phrase), "Missing auth product-story content: " + phrase);
 }
 assert.ok(styles.includes(".auth-page {\n  display:block;\n  min-height:0;"), "Auth page should not leave a viewport-sized blank gap above the footer");
-assert.ok(home.includes("home-workspace-preview") && home.includes("home-document-preview") && home.includes("home-xml-preview"), "Landing page needs a composed invoice-to-UBL split-view preview");
-for (const token of [".home-workspace-preview", ".home-document-preview", ".home-xml-preview", ".converter-workspace", ".pdf-paper-stage", ".pdf-empty-state", ".bulk-hero-flow", ".bulk-progress-track", ".bulk-file-row", "@media (min-width:1024px)"]) {
+assert.ok(fingerprint.includes("qf-pdf") && fingerprint.includes("qf-xml") && fingerprint.includes("qf-seam"), "Landing page needs the draggable invoice-to-UBL fingerprint split-view");
+for (const token of [".qf-hero", ".qf-card", ".qf-seam", ".qf-orb", ".qf-stamp", ".converter-workspace", ".pdf-paper-stage", ".pdf-empty-state", ".bulk-hero-flow", ".bulk-progress-track", ".bulk-file-row", "@media (min-width:1024px)"]) {
   assert.ok(styles.includes(token), "Missing premium workspace / responsiveness style: " + token);
 }
 assert.ok(converter.includes("converter-workspace") && converter.includes("pdf-paper-stage") && converter.includes("pdf-upload-target"), "Converter must provide a designed PDF source panel beside fields and XML");
@@ -90,7 +91,7 @@ assert.ok(bulk.includes("bulk-hero-flow") && bulk.includes("bulk-file-list") && 
 assert.ok(bulk.includes("onDrop=") && bulk.includes("setBatchProgress({ current: index + 1"), "Bulk workspace must support dropping files and report processing progress");
 assert.ok(bulk.includes("saveBulkConversion(user.id") && bulk.includes("zipAll()") && bulk.includes("downloadReport"), "Bulk save, ZIP export and report actions must remain wired");
 assert.ok(styles.includes('--font-display: "Fraunces", Georgia, serif;') && styles.includes("--accent: #315ee8;") && styles.includes("--accent: #83a1ff;"), "Premium editorial typography and light/dark brand palette must be present");
-assert.ok(home.includes("<span className=\"home-document-stamp\">DEMO</span>"), "Marketing preview should clearly mark its invoice as demo data");
+assert.ok(fingerprint.includes("qf-demo") && fingerprint.includes("visual.demo"), "Marketing preview should clearly mark its invoice as demo data");
 
 assert.ok(!converter.includes("max-h-[80vh] overflow-auto"), "Invoice editor should use natural page scrolling");
 assert.ok(styles.includes(".converter-fields-panel{max-height:none;overflow:visible}"), "Invoice editor should follow natural page scrolling");

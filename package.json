@@ -66,7 +66,8 @@
     "test:ereporting-readiness": "node scripts/ereporting-readiness-regression.js",
     "test:readiness-audit": "node scripts/readiness-audit-regression.js",
     "test:greek-vat": "node scripts/greek-vat-el-gr-regression.js",
-    "test:seo-pages": "node scripts/seo-pages-regression.js"
+    "test:seo-pages": "node scripts/seo-pages-regression.js",
+    "test:audit2-functional": "vite build --ssr scripts/audit2-functional-regression.ts --outDir .audit2-dist && node .audit2-dist/audit2-functional-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
