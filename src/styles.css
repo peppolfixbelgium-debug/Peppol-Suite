@@ -1976,3 +1976,47 @@ pre { border:1px solid var(--border); }
   .qf-privacy { margin-top:.5rem; }
   .qf-draghint { margin-top:.55rem; }
 }
+
+/* Q identity site-wide (preview): fingerprint stage on every page.
+   Deep-navy constellation in dark, cream/blue atelier in light,
+   gradient seam (sky→violet→mint) as the recurring signature. */
+:root { --bg:#edf1fb; --surface:#e2e9f8; --elevated:#fffdf4; --fg:#13233f; --fg-muted:#4d5f7d; --fg-subtle:#71809c; --accent:#2563eb; --accent-soft:#dbeafe; --ok:#059669; }
+.dark { --bg:#040918; --surface:#081226; --elevated:#0b1a33; --fg:#eef3ff; --fg-muted:#aebdd6; --fg-subtle:#7e90b2; --border:color-mix(in oklab,#38bdf8 18%,transparent); --accent:#38bdf8; --accent-fg:#04121f; --accent-soft:#0c2a4a; --ok:#34d399; }
+.app-shell { background-image:
+  radial-gradient(ellipse 60% 42% at 88% -6%, color-mix(in oklab,#2563eb 26%,transparent), transparent 70%),
+  radial-gradient(ellipse 46% 36% at -8% 22%, color-mix(in oklab,#7c3aed 18%,transparent), transparent 70%),
+  radial-gradient(ellipse 38% 30% at 55% 108%, color-mix(in oklab,#059669 14%,transparent), transparent 70%),
+  radial-gradient(color-mix(in oklab,var(--accent) 20%,transparent) 1px, transparent 1.4px);
+  background-size:auto,auto,auto,26px 26px; background-attachment:fixed; }
+.app-shell::before { content:""; position:fixed; inset:0 0 auto; height:3px; z-index:60; background:linear-gradient(90deg,#38bdf8,#a78bfa,#34d399,#38bdf8); background-size:200% 100%; animation:qf-seamline 9s linear infinite; pointer-events:none; }
+@keyframes qf-seamline { to { background-position:200% 0; } }
+/* Slim nav: one compact bar, no wasted height */
+.app-header { backdrop-filter:blur(16px) saturate(1.4); background:color-mix(in oklab,var(--bg) 78%,transparent); box-shadow:inset 0 -1px 0 color-mix(in oklab,#38bdf8 32%,transparent), 0 12px 34px rgb(2 8 30 / .22); }
+.app-header .app-header-inner { min-height:3rem; padding-top:.22rem; padding-bottom:.22rem; gap:.6rem; }
+.app-header .brand-logo-wrap, .app-header .brand-logo { width:116px; max-width:116px; }
+.app-header nav a, .app-header .app-header-login { min-height:2.2rem; padding:.3rem .65rem; font-size:.84rem; border-radius:999px; }
+.app-header nav a[aria-current="page"] { background:linear-gradient(135deg,#2563eb,#06b6d4); color:#fff; box-shadow:0 8px 22px rgb(37 99 235 / .45); }
+.app-header button { min-height:2.2rem; height:2.2rem; width:auto; min-width:2.2rem; border-radius:999px; padding-inline:.7rem; font-size:.84rem; }
+.app-header button[aria-pressed] { min-width:2rem; padding-inline:.45rem; }
+.app-header-actions { gap:.4rem; }
+/* Headings carry the fingerprint gradient */
+#main h1 { background:linear-gradient(94deg,var(--fg) 34%,#38bdf8 64%,#a78bfa 84%,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#main h2 { letter-spacing:-.03em; }
+.qf-hero h1 { background:linear-gradient(92deg,#fff 30%,#7dd3fc 62%,#a78bfa 82%,#34d399); -webkit-background-clip:text; background-clip:text; }
+/* Glass cards + glow on every page */
+#main .rounded-xl, #main .rounded-2xl { border-color:color-mix(in oklab,#38bdf8 24%,var(--border)); box-shadow:0 22px 54px rgb(2 8 30 / .20), inset 0 1px 0 color-mix(in oklab,#fff 14%,transparent); }
+#main .bg-elevated { background:color-mix(in oklab,var(--elevated) 88%,transparent); backdrop-filter:blur(10px); }
+#main .bg-surface { background:color-mix(in oklab,var(--surface) 82%,transparent); }
+/* Primary actions = orb gradient */
+#main button.bg-accent, #main a.bg-accent, .app-header button.bg-accent { background-image:linear-gradient(135deg,#2563eb,#06b6d4); color:#fff; border:0; box-shadow:0 14px 34px rgb(37 99 235 / .42); transition:transform .22s, box-shadow .22s; }
+#main button.bg-accent:hover, #main a.bg-accent:hover { transform:translateY(-2px); box-shadow:0 20px 44px rgb(37 99 235 / .52); }
+#main input:focus, #main textarea:focus, #main select:focus { outline:2px solid #38bdf8; outline-offset:1px; box-shadow:0 0 0 5px rgb(56 189 248 / .18); }
+#main a:not(.qf-btn2) { text-underline-offset:3px; }
+.app-footer { background:radial-gradient(ellipse 52% 90% at 90% 0%, rgb(37 99 235 / .34), transparent 65%), radial-gradient(ellipse 40% 80% at 0% 100%, rgb(124 58 237 / .26), transparent 65%), #040918; color:#dbeafe; border-top:1px solid rgb(56 189 248 / .3); }
+.app-footer .footer-blurb, .app-footer .footer-link-list a { color:#aebdd6; }
+.app-footer .footer-link-heading { color:#6ee7b7; font-family:var(--font-mono); }
+.app-footer .footer-bottom { color:#7e90b2; border-color:rgb(56 189 248 / .22); }
+.app-footer .brand-logo-light { display:none; }
+.app-footer .brand-logo-dark { display:block; }
+::selection { background:#2563eb; color:#fff; }
+@media (prefers-reduced-motion: reduce) { .app-shell::before { animation:none; } }
