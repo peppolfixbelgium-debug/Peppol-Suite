@@ -382,8 +382,10 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
               }}
             >
               <div className="qf-layer qf-pdf">
-                <span className="qf-tag">{visual.invoice.toUpperCase()}</span>{" "}
-                <span className="qf-demo">{visual.demo}</span>
+                <span className="qf-tagrow">
+                  <span className="qf-tag">{visual.invoice.toUpperCase()}</span>
+                  <span className="qf-demo">{visual.demo}</span>
+                </span>
                 <h2>NORTHLINE</h2>
                 <p>{c.invoiceMeta}</p>
                 <div className="qf-rows">

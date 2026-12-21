@@ -2129,3 +2129,49 @@ pre { border:1px solid var(--border); }
 .dark .app-footer .footer-bottom { color:#7e90b2; border-color:rgb(56 189 248 / .22); }
 .dark .app-footer .brand-logo-light { display:none; }
 .dark .app-footer .brand-logo-dark { display:block; }
+
+/* Card full-view at 100% (Veeresh: only fits at 90% zoom).
+   Root cause: card height shrank with vh but inner layer content did
+   not — amounts/Valid pill clipped inside the card at laptop heights,
+   and later repair rules overrode the compact media tiers.
+   Fix: layer is a flex column, total pinned to the bottom, and
+   height tiers scale the whole card content with the viewport. */
+.qf-layer { display:flex; flex-direction:column; }
+.qf-layer .qf-total { margin-top:auto; padding-top:.9rem; }
+.qf-xml .qf-valid { align-self:flex-end; }
+.qf-pdf .qf-tag { align-self:flex-start; }
+.qf-xml .qf-tag { align-self:flex-end; }
+@media (min-width:901px) and (max-height:900px) {
+  .qf-wrap { padding-top:1.35rem; padding-bottom:1.35rem; }
+  .qf-stage { padding:1.35rem .5rem; }
+  .qf-card { height:clamp(340px,55vh,440px); }
+  .qf-layer { padding:1.2rem 1.7rem; }
+  .qf-layer h2 { margin:.65rem 0 .15rem; font-size:1.65rem; }
+  .qf-rows { margin-top:.8rem; }
+  .qf-row { padding:.55rem .1rem; font-size:.94rem; }
+  .qf-xml .qf-row { font-size:.85rem; }
+  .qf-total strong { font-size:2.05rem; }
+  .qf-pdf .qf-total strong { font-size:1.65rem; }
+  .qf-valid { margin-top:.6rem; padding:.45rem .8rem; font-size:.86rem; }
+  .qf-stamp { bottom:8rem; }
+}
+@media (min-width:901px) and (max-height:720px) {
+  .qf-wrap { padding-top:1rem; padding-bottom:1rem; }
+  .qf-stage { padding:1.1rem .5rem; }
+  .qf-card { height:clamp(310px,52vh,375px); }
+  .qf-layer { padding:1rem 1.45rem; }
+  .qf-tag { font-size:.6rem; padding:.36rem .58rem; }
+  .qf-layer h2 { margin:.5rem 0 .1rem; font-size:1.42rem; }
+  .qf-layer p { font-size:.88rem; }
+  .qf-rows { margin-top:.6rem; }
+  .qf-row { padding:.44rem .1rem; font-size:.88rem; }
+  .qf-xml .qf-row { font-size:.8rem; }
+  .qf-layer .qf-total { padding-top:.6rem; }
+  .qf-total strong { font-size:1.75rem; }
+  .qf-pdf .qf-total strong { font-size:1.4rem; }
+  .qf-valid { margin-top:.5rem; padding:.4rem .7rem; font-size:.8rem; }
+  .qf-orb { width:62px; height:62px; font-size:1rem; }
+  .qf-stamp { bottom:6.8rem; font-size:1.05rem; }
+  .qf-chip { font-size:.7rem; padding:.45rem .65rem; }
+}
+.qf-tagrow { display:flex; align-items:center; gap:.55rem; align-self:flex-start; }
