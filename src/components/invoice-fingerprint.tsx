@@ -44,13 +44,6 @@ const copy = {
     proven: "PROVEN ✓",
     endpointChip: "Endpoint 0208",
     ibanChip: "IBAN BE68 ···· 9012",
-    steps: [
-      ["01 · DROP", "PDF in", "Any invoice PDF. No template, no retyping."],
-      ["02 · DRAG", "See the truth", "Slide the seam — human invoice, machine UBL, side by side."],
-      ["03 · PROVE", "Fingerprint checked", "VAT, endpoint, IBAN, totals — lit up or flagged."],
-      ["04 · SEND", "Your AP delivers", "Hand proven UBL to your Access Point with confidence."],
-    ],
-    marquee: "PDF → UBL ✦ BIS BILLING 3.0 ✦ VAT ✓ ✦ ENDPOINT 0208 ✓ ✦ IBAN ✓ ✦ PROVEN BEFORE IT TRAVELS ✦ ",
   },
   fr: {
     prove: "Prouver cette facture",
@@ -67,13 +60,6 @@ const copy = {
     proven: "PROUVÉ ✓",
     endpointChip: "Point de terminaison 0208",
     ibanChip: "IBAN BE68 ···· 9012",
-    steps: [
-      ["01 · DÉPOSER", "PDF entrant", "Tout PDF de facture. Aucun modèle, aucune ressaisie."],
-      ["02 · GLISSER", "Voir la vérité", "Faites glisser la couture — facture humaine, UBL machine, côte à côte."],
-      ["03 · PROUVER", "Empreinte vérifiée", "TVA, point de terminaison, IBAN, totaux — allumés ou signalés."],
-      ["04 · ENVOYER", "Votre AP livre", "Remettez l’UBL prouvé à votre point d’accès en confiance."],
-    ],
-    marquee: "PDF → UBL ✦ BIS BILLING 3.0 ✦ TVA ✓ ✦ POINT 0208 ✓ ✦ IBAN ✓ ✦ PROUVÉE AVANT DE VOYAGER ✦ ",
   },
   nl: {
     prove: "Bewijs deze factuur",
@@ -90,13 +76,6 @@ const copy = {
     proven: "BEWEZEN ✓",
     endpointChip: "Eindpunt 0208",
     ibanChip: "IBAN BE68 ···· 9012",
-    steps: [
-      ["01 · SLEPEN", "Pdf erin", "Elke factuur-pdf. Geen sjabloon, niet opnieuw typen."],
-      ["02 · SCHUIVEN", "Zie de waarheid", "Schuif de naad — menselijke factuur, machine-UBL, naast elkaar."],
-      ["03 · BEWIJZEN", "Vingerafdruk gecontroleerd", "Btw, eindpunt, IBAN, totalen — opgelicht of gemarkeerd."],
-      ["04 · VERSTUREN", "Uw AP levert", "Geef bewezen UBL met vertrouwen aan uw toegangspunt."],
-    ],
-    marquee: "PDF → UBL ✦ BIS BILLING 3.0 ✦ BTW ✓ ✦ EINDPUNT 0208 ✓ ✦ IBAN ✓ ✦ BEWEZEN VÓÓR ZE REIST ✦ ",
   },
 } as const;
 
@@ -440,21 +419,6 @@ export function InvoiceFingerprint({ lang, visual }: { lang: Lang; visual: Finge
           </div>
         </div>
 
-        <div className="qf-deck">
-          {c.steps.map(([k, title, body]) => (
-            <div key={k} className="qf-step">
-              <small>{k}</small>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="qf-marquee" aria-hidden="true">
-          <div>
-            {c.marquee}
-            {c.marquee}
-          </div>
-        </div>
       </div>
     </section>
   );
