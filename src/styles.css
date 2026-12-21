@@ -1845,3 +1845,55 @@ pre { border:1px solid var(--border); }
 /* Review-field jump flash */
 .review-jump-flash { outline:3px solid #d97706 !important; outline-offset:2px; box-shadow:0 0 0 5px rgb(245 158 11 / .25) !important; transition:box-shadow 200ms ease; }
 @media (prefers-reduced-motion: reduce) { .review-jump-flash { transition:none; } }
+
+/* P Proof Atelier (preview branch) — warm canvas around the forever invoice card */
+.proof-atelier { background: radial-gradient(900px 520px at 8% -8%, rgb(253 230 138 / .35), transparent 60%), radial-gradient(820px 560px at 96% 6%, rgb(191 219 254 / .4), transparent 60%), linear-gradient(160deg,#fdf6e3,#f6f0dd 55%,#efe6cb); }
+.dark .proof-atelier { background: radial-gradient(900px 520px at 8% -8%, rgb(217 119 6 / .14), transparent 60%), radial-gradient(820px 560px at 96% 6%, rgb(37 99 235 / .18), transparent 60%), linear-gradient(160deg,#14100a,#0d1420 55%,#0a1119); }
+.proof-atelier h1 { font-weight:600; }
+.proof-stage { box-shadow:0 30px 70px rgb(2 10 30 / .28); }
+.proof-live-tag { position:absolute; top:-14px; right:22px; z-index:5; background:#0e2240; color:#fdf6e3; font:800 11px var(--font-mono); letter-spacing:.14em; padding:7px 13px; border-radius:999px; box-shadow:0 10px 24px rgb(14 34 64 / .3); }
+.proof-live-tag b { color:#34d399; animation:proof-blink 2s infinite; }
+@keyframes proof-blink { 50% { opacity:.35; } }
+.proof-stat { background:rgb(255 253 244 / .88); border:1px solid #e2d7b8; border-radius:20px; padding:20px 22px; box-shadow:0 16px 34px rgb(14 34 64 / .07); }
+.dark .proof-stat { background:rgb(22 36 49 / .85); border-color:var(--border); }
+.proof-stat b { font-size:clamp(22px,3vw,30px); letter-spacing:-.02em; }
+.proof-stat p { margin:5px 0 0; color:var(--fg-muted); font-size:13.5px; line-height:1.45; }
+.proof-stepcard { text-align:left; background:rgb(255 253 244 / .75); border:1px solid #e2d7b8; border-radius:22px; padding:24px; cursor:pointer; transition:transform .3s, background .3s, color .3s; color:var(--fg); min-height:44px; }
+.dark .proof-stepcard { background:rgb(22 36 49 / .75); border-color:var(--border); }
+.proof-stepcard:hover { transform:translateY(-3px); }
+.proof-stepcard.is-on { background:#0e2240; color:#fdf6e3; border-color:#0e2240; box-shadow:0 22px 44px rgb(14 34 64 / .3); }
+.proof-step-no { font:900 13px var(--font-mono); color:#2563eb; }
+.proof-stepcard.is-on .proof-step-no { color:#fbbf24; }
+.proof-stepcard h3 { margin:12px 0 8px; font-size:19px; }
+.proof-stepcard p { margin:0; color:var(--fg-muted); line-height:1.55; font-size:14.5px; }
+.proof-stepcard.is-on p { color:#c3d2e6; }
+.proof-work-card { background:rgb(255 253 244 / .82); border:1px solid #e2d7b8; border-radius:28px; padding:clamp(22px,4vw,34px); box-shadow:0 24px 54px rgb(14 34 64 / .09); }
+.dark .proof-work-card { background:rgb(22 36 49 / .82); border-color:var(--border); }
+.proof-tabs { display:inline-flex; gap:4px; flex-wrap:wrap; background:rgb(255 253 244 / .9); border:1px solid #e2d7b8; border-radius:999px; padding:5px; }
+.dark .proof-tabs { background:rgb(13 20 32 / .9); border-color:var(--border); }
+.proof-tab { border:0; background:none; padding:10px 18px; min-height:44px; border-radius:999px; font-weight:750; color:var(--fg-muted); cursor:pointer; transition:.25s; }
+.proof-tab.is-on { background:#0e2240; color:#fdf6e3; box-shadow:0 6px 16px rgb(14 34 64 / .28); }
+.proof-panel { margin-top:26px; animation:proof-rise .5s cubic-bezier(.2,.9,.3,1); }
+.proof-panel h3 { font-family:var(--font-display); font-size:clamp(24px,3vw,34px); margin:0 0 10px; }
+.proof-panel p { color:var(--fg-muted); max-width:560px; line-height:1.6; margin:0 0 20px; }
+@keyframes proof-rise { from { opacity:0; transform:translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .proof-panel,.proof-live-tag b { animation:none; } .proof-stepcard,.proof-tab { transition:none; } }
+
+/* P Proof Atelier v2 — unmistakable above the fold (preview branch) */
+.app-header { background: color-mix(in oklab, #fdf6e3 88%, transparent); border-bottom: 2px solid #e2d7b8; backdrop-filter: blur(14px); }
+.dark .app-header { background: color-mix(in oklab, #171208 88%, transparent); border-bottom-color: #4a3a17; }
+.proof-atelier { background: radial-gradient(1000px 560px at 6% -10%, rgb(251 191 36 / .5), transparent 60%), radial-gradient(900px 600px at 98% 4%, rgb(147 197 253 / .55), transparent 60%), repeating-radial-gradient(circle at 88% 30%, transparent 0 118px, rgb(180 83 9 / .07) 118px 119px), linear-gradient(155deg,#fdf6e3,#f7ecd2 52%,#efe0ba); border-bottom: 2px solid #e2d7b8; }
+.dark .proof-atelier { background: radial-gradient(1000px 560px at 6% -10%, rgb(217 119 6 / .34), transparent 60%), radial-gradient(900px 600px at 98% 4%, rgb(37 99 235 / .32), transparent 60%), repeating-radial-gradient(circle at 88% 30%, transparent 0 118px, rgb(251 191 36 / .08) 118px 119px), linear-gradient(155deg,#1c1408,#141a26 55%,#0c1322); border-bottom-color:#4a3a17; }
+.proof-kicker { display:inline-flex; align-items:center; gap:.55rem; background:#0e2240; color:#fdf6e3; font:800 11px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; padding:.55rem .95rem; border-radius:999px; box-shadow:0 10px 24px rgb(14 34 64 / .25); }
+.proof-kicker-dot { width:8px; height:8px; border-radius:50%; background:#34d399; animation:proof-blink 2s infinite; }
+.proof-h1 { font-weight:600; }
+.proof-h1 em { font-style:italic; color:#b45309; background:linear-gradient(transparent 62%, rgb(251 191 36 / .55) 62%); padding:0 .08em; }
+.dark .proof-h1 em { color:#fbbf24; background:linear-gradient(transparent 62%, rgb(217 119 6 / .45) 62%); }
+.proof-ticks { display:flex; flex-wrap:wrap; gap:.5rem .6rem; margin:1.4rem 0 0; padding:0; list-style:none; }
+.proof-ticks li { display:inline-flex; align-items:center; gap:.4rem; background:rgb(255 253 244 / .9); border:1px solid #e2d7b8; color:#0e2240; font-size:.82rem; font-weight:650; padding:.45rem .8rem; border-radius:999px; }
+.dark .proof-ticks li { background:rgb(28 20 8 / .85); border-color:#4a3a17; color:#fdf6e3; }
+.proof-ticks svg { color:#059669; }
+.proof-stage { outline:10px solid rgb(255 253 244 / .75); outline-offset:0; box-shadow:0 36px 80px rgb(120 72 10 / .35), 0 0 0 1px #e2d7b8; transform:rotate(.6deg); }
+.dark .proof-stage { outline-color:rgb(251 191 36 / .14); box-shadow:0 36px 80px rgb(0 0 0 / .55), 0 0 0 1px #4a3a17; }
+@media (max-width:767px){ .proof-stage{ transform:none; outline-width:6px; } .proof-h1{ font-size:2.6rem; } }
+@media (prefers-reduced-motion: reduce){ .proof-kicker-dot{ animation:none; } }
