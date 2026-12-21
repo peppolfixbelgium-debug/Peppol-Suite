@@ -1,8 +1,8 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, FileCheck2, FileText, Lock, ShieldOff } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { FileCheck2, ShieldOff } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { HomeInvoiceJourney } from "@/components/home-invoice-journey";
+import { InvoiceFingerprint } from "@/components/invoice-fingerprint";
 import { PRICING } from "@/lib/peppol/pricing";
 import { t } from "@/lib/peppol/i18n";
 import { usePrefs } from "@/lib/peppol/prefs";
@@ -35,34 +35,7 @@ function Home() {
     new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   return (
     <main>
-      <section className="home-hero border-b border-border">
-        <div className="home-hero-content mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-20 md:grid-cols-[1.02fr_.98fr] md:gap-8 xl:grid-cols-[1.05fr_.95fr] xl:gap-14">
-          <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{t(lang, "hero_kicker")}</p>
-            <h1 className="mt-4 max-w-3xl break-words font-display text-4xl leading-[1.06] tracking-tight sm:text-5xl md:text-[2.65rem] lg:text-5xl xl:text-6xl">{t(lang, "hero_title")}</h1>
-            <p className="mt-6 max-w-2xl text-base text-muted sm:text-lg">{t(lang, "hero_sub")}</p>
-            <div className="home-hero-cta mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button asChild size="lg"><Link to="/converter">{t(lang, "hero_cta")}<ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/converter" search={{ sample: true }}>{t(lang, "hero_sample")}</Link></Button></div>
-            <div className="hero-mobile-visual hv-mobile-strip mt-7" aria-hidden="true">
-              <div className="hero-mobile-file-icon hv-mobile-icon"><FileText className="size-5" /></div>
-              <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{visual.invoice}</p><p className="mt-0.5 text-[11px] text-muted">{visual.pdfLabel}</p></div>
-              <span className="hv-mobile-flow"><i /><i /><i /></span>
-              <ArrowRight className="hv-mobile-arrow size-4 shrink-0 text-muted" />
-              <div className="hero-mobile-xml-icon hv-mobile-icon hv-mobile-icon-xml"><FileCheck2 className="size-5" /></div>
-              <div className="hidden min-w-0 sm:block"><p className="truncate text-xs font-semibold">{visual.standard}</p><p className="mt-0.5 text-[11px] text-muted">{visual.valid}</p></div>
-              <span className="hero-mobile-status hv-mobile-check hidden sm:inline-flex"><CheckCircle2 className="size-3.5" />{visual.ready}</span>
-            </div>
-            <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
-          </div>
-          <div className="home-workspace-preview hv-shell relative hidden overflow-hidden rounded-[28px] md:block">
-            <HomeInvoiceJourney
-              visual={visual}
-              documentClassName="home-document-preview"
-              xmlClassName="home-xml-preview"
-              stamp={<span className="home-document-stamp">{visual.demo}</span>}
-            />
-          </div>
-        </div>
-      </section>
+      <InvoiceFingerprint lang={lang} visual={visual} />
       <section className="home-trust-section border-y border-border bg-surface"><div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 xl:grid-cols-2"><div><h2 className="font-display text-3xl tracking-tight">{t(lang, "honest_title")}</h2><p className="mt-4 text-muted">{t(lang, "honest_is")}</p><p className="mt-4 flex items-start gap-2 text-muted"><ShieldOff className="mt-1 size-4 shrink-0 text-accent" />{t(lang, "honest_isnot")}</p></div><div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">{[{ t: "how_1_t", d: "how_1" },{ t: "how_2_t", d: "how_2" },{ t: "how_3_t", d: "how_3" }].map((item, i) => <div key={item.t} className="home-how-step rounded-xl border border-border bg-elevated p-4"><p className="home-how-step-number">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-1 font-medium">{t(lang, item.t as "how_1_t")}</h3><p className="mt-1 text-sm text-muted">{t(lang, item.d as "how_1")}</p></div>)}</div></div></section>
       <section className="home-mandate-section mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "mandate_title")}</h2><p className="mt-4 max-w-3xl text-muted">{t(lang, "mandate_body")}</p></section>
       <section className="home-pricing-section border-t border-border bg-surface"><div className="mx-auto max-w-6xl px-4 py-16"><h2 className="font-display text-3xl tracking-tight">{t(lang, "pricing_title")}</h2><p className="mt-2 text-muted">{t(lang, "pricing_sub")}</p>
