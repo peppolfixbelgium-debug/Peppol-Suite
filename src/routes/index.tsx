@@ -14,6 +14,8 @@ type BillingInterval = "month" | "year";
 function Home() {
   const lang = usePrefs((s) => s.lang);
   const [interval, setInterval] = useState<BillingInterval>("year");
+  const [spine, setSpine] = useState(1);
+  const [workTab, setWorkTab] = useState<"convert"|"validate"|"pricing">("convert");
   const copy = {
     en: { monthly: "Monthly", annual: "Annual", save: "Save 16.7%", saveYear: "Save", effective: "effective / month", year: "year", month: "month", billingPeriod: "Billing period", popular: "Popular" },
     fr: { monthly: "Mensuel", annual: "Annuel", save: "Économisez 16,7 %", saveYear: "Économisez", effective: "effectif / mois", year: "an", month: "mois", billingPeriod: "Période de facturation", popular: "Populaire" },
@@ -29,13 +31,20 @@ function Home() {
     fr: "Le coût, simplement : 1 unité de document = 1 XML de facture préparé. Importer, vérifier, valider, copier et télécharger ne coûtent rien, et l'exemple est toujours gratuit. Le lot ZIP a sa propre allocation séparée. Prix en EUR ; le traitement de la TVA sera confirmé avant l'ouverture de la facturation — aucun paiement aujourd'hui.",
     nl: "Kosten, eenvoudig: 1 documenteenheid = 1 voorbereide factuur-XML. Uploaden, controleren, valideren, kopiëren en downloaden kosten niets, en het voorbeeld is altijd gratis. Bulk-ZIP heeft een eigen aparte toelage. Prijzen in EUR; de btw-behandeling wordt bevestigd vóór facturatie opent — vandaag geen betaling.",
   } as const;
+
+  const proof = {
+    en: { live:"LIVE PROOF", stats:[["€774.40","payable amount, proven on the card"],["0208","Belgian endpoint scheme checked"],["21%","VAT reconciled line by line"],["4","BIS checks lit before handoff"]], spineTitle:"Proven, step by step.", spineLede:"Tap a step — the card above is the same journey, alive.", steps:[["Drop the PDF","It never leaves your browser. Fields are read locally, nothing is uploaded."],["Prove every field","VAT, endpoint, totals and IBAN are checked against Peppol BIS 3.0 rules."],["Hand to your AP","Download valid UBL 2.1 XML and send it through your own Access Point. We prepare — APs deliver."]], workTitle:"The atelier, open.", workLede:"Convert, validate, or see pricing — payments are not open yet, and we say so plainly.", tabs:{convert:"Convert",validate:"Validate",pricing:"Pricing"}, convertT:"PDF in. Valid UBL out.", convertD:"Open the converter, drop an invoice, review every field before anything is prepared.", convertC:"Open converter", validateT:"Check any UBL against BIS 3.0.", validateD:"Paste XML and get plain-language issues — including a clear message for ZUGFeRD/Factur-X files.", validateC:"Open validator", pricingT:"Honest pricing, not open yet.", pricingD:"Plans are shown below. No payment today — billing opens only when everything behind it is ready.", pricingC:"See plans" },
+    fr: { live:"PREUVE EN DIRECT", stats:[["774,40 €","montant payable, prouvé sur la carte"],["0208","schéma d'endpoint belge vérifié"],["21 %","TVA rapprochée ligne par ligne"],["4","contrôles BIS avant remise"]], spineTitle:"Prouvé, étape par étape.", spineLede:"Touchez une étape — la carte ci-dessus est le même parcours, en direct.", steps:[["Déposez le PDF","Il ne quitte jamais votre navigateur. Les champs sont lus localement, rien n'est envoyé."],["Prouvez chaque champ","TVA, endpoint, totaux et IBAN sont vérifiés selon les règles Peppol BIS 3.0."],["Remettez à votre AP","Téléchargez un XML UBL 2.1 valide et envoyez-le via votre propre point d'accès. Nous préparons — les AP livrent."]], workTitle:"L'atelier, ouvert.", workLede:"Convertissez, validez ou voyez les prix — les paiements ne sont pas encore ouverts, et nous le disons clairement.", tabs:{convert:"Convertir",validate:"Valider",pricing:"Tarifs"}, convertT:"PDF entrant. UBL valide sortant.", convertD:"Ouvrez le convertisseur, déposez une facture, vérifiez chaque champ avant toute préparation.", convertC:"Ouvrir le convertisseur", validateT:"Vérifiez tout UBL selon BIS 3.0.", validateD:"Collez du XML et recevez des problèmes en langage clair — y compris un message clair pour ZUGFeRD/Factur-X.", validateC:"Ouvrir le validateur", pricingT:"Des prix honnêtes, pas encore ouverts.", pricingD:"Les formules sont ci-dessous. Aucun paiement aujourd'hui — la facturation ouvrira quand tout sera prêt.", pricingC:"Voir les formules" },
+    nl: { live:"LIVE BEWIJS", stats:[["€ 774,40","te betalen bedrag, bewezen op de kaart"],["0208","Belgisch endpointschema gecontroleerd"],["21%","btw regel per regel afgestemd"],["4","BIS-controles vóór overdracht"]], spineTitle:"Bewezen, stap voor stap.", spineLede:"Tik op een stap — de kaart hierboven is dezelfde reis, levend.", steps:[["Sleep de pdf erin","Hij verlaat uw browser nooit. Velden worden lokaal gelezen, niets wordt geüpload."],["Bewijs elk veld","Btw, endpoint, totalen en IBAN worden gecontroleerd volgens Peppol BIS 3.0."],["Geef aan uw AP","Download geldige UBL 2.1 XML en verstuur via uw eigen Access Point. Wij bereiden voor — AP's leveren."]], workTitle:"Het atelier, open.", workLede:"Converteer, valideer of bekijk prijzen — betalingen zijn nog niet open, en dat zeggen we eerlijk.", tabs:{convert:"Converteren",validate:"Valideren",pricing:"Prijzen"}, convertT:"Pdf erin. Geldige UBL eruit.", convertD:"Open de converter, sleep een factuur erin en controleer elk veld vóór er iets wordt voorbereid.", convertC:"Open converter", validateT:"Controleer elke UBL volgens BIS 3.0.", validateD:"Plak XML en krijg problemen in klare taal — inclusief een duidelijke melding voor ZUGFeRD/Factur-X.", validateC:"Open validator", pricingT:"Eerlijke prijzen, nog niet open.", pricingD:"De plannen staan hieronder. Vandaag geen betaling — facturatie opent pas als alles erachter klaar is.", pricingC:"Bekijk plannen" },
+  } as const;
+  const pf = proof[lang];
   const visual = visualCopy[lang];
   const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
   const money = (value: number, digits = 0) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   return (
     <main>
-      <section className="home-hero border-b border-border">
+      <section className="home-hero proof-atelier border-b border-border">
         <div className="home-hero-content mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-20 md:grid-cols-[1.02fr_.98fr] md:gap-8 xl:grid-cols-[1.05fr_.95fr] xl:gap-14">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{t(lang, "hero_kicker")}</p>
@@ -53,13 +62,38 @@ function Home() {
             </div>
             <p className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-xs text-muted"><Lock className="size-3.5 shrink-0" />{t(lang, "privacy_chip")}</p>
           </div>
-          <div className="home-workspace-preview hv-shell relative hidden overflow-hidden rounded-[28px] md:block">
+          <div className="home-workspace-preview hv-shell proof-stage relative hidden overflow-visible rounded-[28px] md:block"><span className="proof-live-tag" aria-hidden="true">{pf.live} <b>●</b></span>
             <HomeInvoiceJourney
               visual={visual}
               documentClassName="home-document-preview"
               xmlClassName="home-xml-preview"
               stamp={<span className="home-document-stamp">{visual.demo}</span>}
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="proof-strip mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-10 lg:grid-cols-4" aria-label={pf.live}>
+        {pf.stats.map(([v,d]) => <div key={d} className="proof-stat"><b>{v}</b><p>{d}</p></div>)}
+      </section>
+      <section className="proof-spine mx-auto max-w-6xl px-4 pb-14">
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">{pf.spineTitle}</h2>
+        <p className="mt-2 text-muted">{pf.spineLede}</p>
+        <div className="mt-6 grid gap-3 md:grid-cols-3" role="tablist" aria-label={pf.spineTitle}>
+          {pf.steps.map(([title,desc],i) => <button key={title} type="button" role="tab" aria-selected={spine===i} onClick={() => setSpine(i)} className={cn("proof-stepcard", spine===i && "is-on")}><span className="proof-step-no">{String(i+1).padStart(2,"0")}</span><h3>{title}</h3><p>{desc}</p></button>)}
+        </div>
+      </section>
+      <section className="proof-work mx-auto max-w-6xl px-4 pb-16">
+        <div className="proof-work-card">
+          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">{pf.workTitle}</h2>
+          <p className="mt-2 max-w-2xl text-muted">{pf.workLede}</p>
+          <div className="proof-tabs mt-6" role="tablist" aria-label={pf.workTitle}>
+            {(["convert","validate","pricing"] as const).map((tab) => <button key={tab} type="button" role="tab" aria-selected={workTab===tab} onClick={() => setWorkTab(tab)} className={cn("proof-tab", workTab===tab && "is-on")}>{pf.tabs[tab]}</button>)}
+          </div>
+          <div key={workTab} className="proof-panel" role="tabpanel">
+            {workTab==="convert" && <><h3>{pf.convertT}</h3><p>{pf.convertD}</p><Button asChild size="lg"><Link to="/converter">{pf.convertC}<ArrowRight className="size-4" /></Link></Button></>}
+            {workTab==="validate" && <><h3>{pf.validateT}</h3><p>{pf.validateD}</p><Button asChild size="lg"><Link to="/validate">{pf.validateC}<ArrowRight className="size-4" /></Link></Button></>}
+            {workTab==="pricing" && <><h3>{pf.pricingT}</h3><p>{pf.pricingD}</p><Button asChild size="lg" variant="outline"><Link to="/pricing">{pf.pricingC}<ArrowRight className="size-4" /></Link></Button></>}
           </div>
         </div>
       </section>
