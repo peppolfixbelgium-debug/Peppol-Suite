@@ -2056,3 +2056,76 @@ pre { border:1px solid var(--border); }
 #main .max-w-3xl h2::before, #main .max-w-5xl h2::before { content:""; position:absolute; left:0; top:.18em; bottom:.18em; width:3px; border-radius:3px; background:linear-gradient(#38bdf8,#a78bfa,#34d399); }
 #main table { border-color:color-mix(in oklab,#38bdf8 22%,var(--border)); }
 #main thead { background:color-mix(in oklab,#2563eb 14%,transparent); }
+
+/* Contrast repair (Veeresh mobile light-mode audit 2026-12-21):
+   root cause — the site-wide `#main h1` gradient (ID specificity)
+   overrode `.qf-hero h1`, so in light theme the headline started at
+   --fg #13233f on the always-dark hero stage: dark-on-dark.
+   Rules: hero stage is dark in BOTH themes, so its text is always
+   light; light-theme gradients use deep stops that pass AA on light
+   backgrounds; small-text tokens pass 4.5:1. */
+:root { --fg-subtle:#55637d; --ok:#047857; }
+#main h1 { background:linear-gradient(94deg,var(--fg) 18%,#1d4ed8 52%,#6d28d9 78%,#047857); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.dark #main h1 { background:linear-gradient(94deg,#fff 18%,#7dd3fc 58%,#a78bfa 80%,#34d399); -webkit-background-clip:text; background-clip:text; }
+#main .qf-hero h1.qf-title, .dark #main .qf-hero h1.qf-title { background:linear-gradient(92deg,#fff 26%,#7dd3fc 58%,#c4b5fd 80%,#6ee7b7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* White text on orb gradient: cyan end was 2.43:1 — deepen both stops */
+.qf-btn, #main button.bg-accent, #main a.bg-accent, .app-header button.bg-accent, .app-header nav a[aria-current="page"] { background-image:linear-gradient(135deg,#1e40af,#0369a1); color:#fff; }
+/* Small text on the cream PDF layer / dark XML layer */
+.qf-total small { color:#55637d; }
+.qf-xml .qf-total small { color:#93a5c2; }
+.qf-layer p { color:#4d5f7d; }
+.qf-xml p { color:#93a5c2; }
+.qf-demo { color:#92400e; border-color:#92400e; opacity:1; }
+/* Deck/marquee small mono labels in light theme */
+.qf-marquee { color:var(--fg-muted); }
+/* Contrast repair 2: token scoping + accent surfaces */
+:root { --accent:#1d4ed8; }
+.dark { --fg-subtle:#93a5c2; --ok:#34d399; --accent:#38bdf8; }
+#main .bg-accent, .app-header .bg-accent { background-image:linear-gradient(135deg,#1e40af,#0369a1); color:#fff; }
+.pricing-interval-option.is-active { background-image:linear-gradient(135deg,#1e40af,#0369a1); color:#fff; }
+.qf-orb { background:radial-gradient(circle at 32% 28%,#0284c7,#1d4ed8 58%,#172554); }
+.pdf-empty-state p { color:var(--fg-muted); }
+.pdf-empty-privacy { color:var(--ok); }
+/* Contrast repair 3 */
+.qf-orb { background:radial-gradient(circle at 32% 28%,#0369a1,#1e40af 58%,#172554); }
+.pdf-empty-state p { color:#43536b; }
+.pdf-empty-privacy { color:#065f46; }
+.app-header button[aria-pressed="false"] { color:var(--fg-muted); }
+.text-muted { color:var(--fg-muted); }
+
+/* Card surface/amounts repair (Veeresh): warm paper, not harsh white;
+   compress layer rhythm so €774.40 + Valid pill sit inside the card;
+   chips straddle the edge instead of covering amounts. */
+.qf-pdf { background:linear-gradient(150deg,#f7edd3,#ead9b4); color:#13233f; }
+.qf-layer { padding:1.55rem 2rem; }
+.qf-layer h2 { margin:.9rem 0 .2rem; }
+.qf-rows { margin-top:1.15rem; }
+.qf-row { padding:.72rem .1rem; }
+.qf-total { margin-top:1.05rem; }
+.qf-pdf .qf-total strong { color:#0b1a33; font-weight:900; }
+.qf-valid { margin-top:.75rem; }
+.qf-c1 { top:-14px; } .qf-c2 { top:-8px; }
+.qf-c3 { bottom:-14px; } .qf-c4 { bottom:-14px; }
+.qf-stamp { bottom:9.5rem; }
+@media (max-width:520px) {
+  .qf-layer { padding:1.25rem 1.05rem; }
+  .qf-card { height:460px; }
+  .qf-rows { margin-top:.9rem; }
+  .qf-row { padding:.6rem .1rem; }
+  .qf-total { margin-top:.85rem; }
+}
+.qf-total small { color:#43536b; }
+.qf-xml .qf-total small { color:#93a5c2; }
+/* Footer follows theme (Veeresh: light mode footer stayed dark) */
+.app-footer { background:radial-gradient(ellipse 52% 90% at 90% 0%, rgb(37 99 235 / .14), transparent 65%), radial-gradient(ellipse 40% 80% at 0% 100%, rgb(124 58 237 / .10), transparent 65%), #e8edf9; color:var(--fg); border-top:1px solid color-mix(in oklab,#38bdf8 30%,var(--border)); }
+.app-footer .footer-blurb, .app-footer .footer-link-list a { color:var(--fg-muted); }
+.app-footer .footer-link-heading { color:#047857; }
+.app-footer .footer-bottom { color:var(--fg-muted); border-color:var(--border); }
+.app-footer .brand-logo-light { display:block; }
+.app-footer .brand-logo-dark { display:none; }
+.dark .app-footer { background:radial-gradient(ellipse 52% 90% at 90% 0%, rgb(37 99 235 / .34), transparent 65%), radial-gradient(ellipse 40% 80% at 0% 100%, rgb(124 58 237 / .26), transparent 65%), #040918; color:#dbeafe; border-top:1px solid rgb(56 189 248 / .3); }
+.dark .app-footer .footer-blurb, .dark .app-footer .footer-link-list a { color:#aebdd6; }
+.dark .app-footer .footer-link-heading { color:#6ee7b7; }
+.dark .app-footer .footer-bottom { color:#7e90b2; border-color:rgb(56 189 248 / .22); }
+.dark .app-footer .brand-logo-light { display:none; }
+.dark .app-footer .brand-logo-dark { display:block; }
