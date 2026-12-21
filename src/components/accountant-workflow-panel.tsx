@@ -26,7 +26,6 @@ export function AccountantWorkflowPanel({ rows }: { rows: WorkflowRow[] }) {
       const saved = storageKey ? window.localStorage.getItem(storageKey) ?? "" : "";
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setClient(saved);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDraft(saved);
     } catch {
       /* local-only enhancement */

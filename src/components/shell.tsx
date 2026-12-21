@@ -149,8 +149,15 @@ function AuthSlot() {
 // account page and the workspace-mode switch.
 function MoreMenu({ lang, pathname, mode, chooseMode }: { lang: Lang; pathname: string; mode: AppMode; chooseMode: (mode: AppMode) => void }) {
   const user = useAuth((s) => s.user);
-  const [open, setOpen] = useState(false);
-  useEffect(() => { setOpen(false); }, [pathname]);
+  // Open state is keyed to the path it was opened on, so navigating
+  // closes the menu by derivation — no setState-in-effect.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
+    setOpenPath((prev) => {
+      const value = typeof next === "function" ? next(prev === pathname) : next;
+      return value ? pathname : null;
+    });
   const items = secondaryNav(mode, user);
   const itemClass = (to: string) => cn("flex min-h-11 items-center rounded-lg px-3 text-sm whitespace-nowrap", pathname === to ? "bg-accent-soft font-medium text-accent" : "text-fg hover:bg-accent-soft");
   return (
@@ -196,12 +203,17 @@ export function Shell({ children }: { children: ReactNode }) {
   const setTheme = usePrefs((s) => s.setTheme);
   const hydrate = usePrefs((s) => s.hydrate);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
+    setOpenPath((prev) => {
+      const value = typeof next === "function" ? next(prev === pathname) : next;
+      return value ? pathname : null;
+    });
   const user = useAuth((s) => s.user);
   const { mode, chosen, chooseMode } = useAppMode();
 
   useEffect(() => { hydrate(); }, [hydrate]);
-  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
     const routeTitle = ROUTE_TITLES[normalizedPath]?.[lang];

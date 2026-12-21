@@ -100,7 +100,6 @@ function FirmWorkflow() {
         if (Array.isArray(parsed) && parsed.every((item) => typeof item?.id === "string" && typeof item?.name === "string")) {
           // eslint-disable-next-line react-hooks/set-state-in-effect
           setClients(parsed);
-          // eslint-disable-next-line react-hooks/set-state-in-effect
           setSelected(parsed.some((item) => item.id === "all") ? "all" : parsed[0]?.id ?? "all");
         }
       }

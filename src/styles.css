@@ -1873,6 +1873,9 @@ pre { border:1px solid var(--border); }
 .qf-btn:hover { transform:translateY(-2px) scale(1.02); }
 .qf-btn2 { display:inline-flex; align-items:center; gap:.5rem; background:#ffffff10; border:1px solid #ffffff2a; color:#eef3ff; border-radius:1rem; padding:1rem 1.5rem; font-weight:850; text-decoration:none; backdrop-filter:blur(8px); transition:transform .25s, background .25s; }
 .qf-btn2:hover { transform:translateY(-2px); background:#ffffff1c; }
+.qf-proofnote { color:#c7d6ee; font-size:.83rem; line-height:1.55; border-left:3px solid #34d399; padding-left:.75rem; max-width:28rem; margin:0 0 .75rem; }
+.qf-proofnote[data-phase="flagged"] { border-left-color:#f59e0b; }
+.qf-btn:disabled { opacity:.65; cursor:wait; }
 .qf-honest { color:#93a5c2; font-size:.83rem; line-height:1.6; border-left:3px solid #f59e0b; padding-left:.75rem; max-width:28rem; margin:0; }
 .qf-privacy { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; color:#7e90b2; font-size:.8rem; margin:1rem 0 0; }
 .qf-privacy a { color:#7dd3fc; }

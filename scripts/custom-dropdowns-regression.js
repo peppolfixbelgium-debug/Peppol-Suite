@@ -1,5 +1,4 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 function walk(dir) {
   return readdirSync(new URL(`../${dir}`, import.meta.url)).flatMap((name) => {
