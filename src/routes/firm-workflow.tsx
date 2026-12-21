@@ -34,7 +34,7 @@ const copy = {
     bulkDocs: "Bulk documents",
     scoped: "Scoped to this signed-in account; client labels are local workspace metadata.",
     loading: "Loading workflow data…",
-    signIn: "Sign in to use the firm workflow.",
+    signIn: "Sign in to use the firm workflow.", signInCta: "Sign in",
   },
   fr: {
     kicker: "WORKFLOW COMPTABLE / CABINET",
@@ -55,7 +55,7 @@ const copy = {
     bulkDocs: "Documents par lot",
     scoped: "Lié au compte connecté ; les noms de clients sont des métadonnées locales.",
     loading: "Chargement…",
-    signIn: "Connectez-vous pour utiliser le workflow cabinet.",
+    signIn: "Connectez-vous pour utiliser le workflow cabinet.", signInCta: "Se connecter",
   },
   nl: {
     kicker: "ACCOUNTANT / KANTOOR WORKFLOW",
@@ -76,7 +76,7 @@ const copy = {
     bulkDocs: "Bulkenheden",
     scoped: "Gebonden aan dit account; klantnamen zijn lokale werkruimtemetadata.",
     loading: "Laden…",
-    signIn: "Meld je aan om de kantoorworkflow te gebruiken.",
+    signIn: "Meld je aan om de kantoorworkflow te gebruiken.", signInCta: "Aanmelden",
   },
 } as const;
 
@@ -130,7 +130,7 @@ function FirmWorkflow() {
   const readyCount = reviewRows.filter((row) => row.status === "ok").length;
   const issueCount = reviewRows.length - readyCount;
 
-  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><Users className="mx-auto size-8 text-accent" /><h1 className="mt-4 font-display text-3xl">{tx.workspace}</h1><p className="mt-2 text-muted">{tx.signIn}</p><Button asChild className="mt-6"><Link to="/login">Sign in</Link></Button></main>;
+  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><Users className="mx-auto size-8 text-accent" /><h1 className="mt-4 font-display text-3xl">{tx.workspace}</h1><p className="mt-2 text-muted">{tx.signIn}</p><Button asChild className="mt-6"><Link to="/login">{tx.signInCta}</Link></Button></main>;
 
   return <main className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
     <div className="flex flex-wrap items-end justify-between gap-4">

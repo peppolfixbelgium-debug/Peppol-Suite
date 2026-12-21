@@ -25,7 +25,7 @@ export type HomeVisualCopy = {
 
 type HomeInvoiceJourneyProps = {
   visual: HomeVisualCopy;
-  /** Legacy preview hooks kept so the composed split-view styling/tests stay wired. */
+  /** Legacy view hooks kept so the composed split-view styling/tests stay wired. */
   documentClassName: string;
   xmlClassName: string;
   stamp: ReactNode;

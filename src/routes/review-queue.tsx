@@ -10,9 +10,9 @@ import { useAuth } from "@/lib/auth/local";
 export const Route = createFileRoute("/review-queue")({ component: ReviewQueue });
 
 const copy = {
-  en: { title:"Review queue", sub:"A repeat-use workspace for reviewing saved conversions by client.", all:"All clients", client:"Client", ready:"Ready", issues:"Needs review", empty:"No saved conversions for this client yet.", open:"Open converter", bulk:"Open bulk", select:"Select client", refresh:"Refresh", status:"Status", invoice:"Invoice", supplier:"Supplier", customer:"Customer", total:"Total" },
-  fr: { title:"File de revue", sub:"Un espace de travail réutilisable pour revoir les conversions enregistrées par client.", all:"Tous les clients", client:"Client", ready:"Prêt", issues:"À revoir", empty:"Aucune conversion enregistrée pour ce client.", open:"Ouvrir le convertisseur", bulk:"Ouvrir le traitement groupé", select:"Sélectionner un client", refresh:"Actualiser", status:"Statut", invoice:"Facture", supplier:"Fournisseur", customer:"Client", total:"Total" },
-  nl: { title:"Controlewachtrij", sub:"Een herbruikbare werkruimte om opgeslagen conversies per klant te controleren.", all:"Alle klanten", client:"Klant", ready:"Klaar", issues:"Controle nodig", empty:"Nog geen opgeslagen conversies voor deze klant.", open:"Converter openen", bulk:"Bulk openen", select:"Klant selecteren", refresh:"Vernieuwen", status:"Status", invoice:"Factuur", supplier:"Leverancier", customer:"Klant", total:"Totaal" },
+  en: { signIn:"Sign in", signInBody:"Sign in to use the review queue.", kicker:"ACCOUNTANT WORKFLOW", title:"Review queue", sub:"A repeat-use workspace for reviewing saved conversions by client.", all:"All clients", client:"Client", ready:"Ready", issues:"Needs review", empty:"No saved conversions for this client yet.", open:"Open converter", bulk:"Open bulk", select:"Select client", refresh:"Refresh", status:"Status", invoice:"Invoice", supplier:"Supplier", customer:"Customer", total:"Total" },
+  fr: { signIn:"Se connecter", signInBody:"Connectez-vous pour utiliser la file de revue.", kicker:"WORKFLOW COMPTABLE", title:"File de revue", sub:"Un espace de travail réutilisable pour revoir les conversions enregistrées par client.", all:"Tous les clients", client:"Client", ready:"Prêt", issues:"À revoir", empty:"Aucune conversion enregistrée pour ce client.", open:"Ouvrir le convertisseur", bulk:"Ouvrir le traitement groupé", select:"Sélectionner un client", refresh:"Actualiser", status:"Statut", invoice:"Facture", supplier:"Fournisseur", customer:"Client", total:"Total" },
+  nl: { signIn:"Aanmelden", signInBody:"Meld u aan om de controlewachtrij te gebruiken.", kicker:"ACCOUNTANTWORKFLOW", title:"Controlewachtrij", sub:"Een herbruikbare werkruimte om opgeslagen conversies per klant te controleren.", all:"Alle klanten", client:"Klant", ready:"Klaar", issues:"Controle nodig", empty:"Nog geen opgeslagen conversies voor deze klant.", open:"Converter openen", bulk:"Bulk openen", select:"Klant selecteren", refresh:"Vernieuwen", status:"Status", invoice:"Factuur", supplier:"Leverancier", customer:"Klant", total:"Totaal" },
 } as const;
 
 function ReviewQueue() {
@@ -38,11 +38,11 @@ function ReviewQueue() {
   const needsReview = filtered.length - ready;
 
   if (!hydrated) return <main className="mx-auto max-w-6xl px-4 py-12"><div className="h-64 animate-pulse rounded-2xl bg-surface" /></main>;
-  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{tx.title}</h1><p className="mt-2 text-muted">Sign in to use the review queue.</p><Button asChild className="mt-6"><Link to="/login">Sign in</Link></Button></main>;
+  if (!user) return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="font-display text-3xl">{tx.title}</h1><p className="mt-2 text-muted">{tx.signInBody}</p><Button asChild className="mt-6"><Link to="/login">{tx.signIn}</Link></Button></main>;
 
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">ACCOUNTANT WORKFLOW</p><h1 className="mt-2 font-display text-4xl tracking-tight">{tx.title}</h1><p className="mt-2 max-w-2xl text-muted">{tx.sub}</p></div>
+      <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{tx.kicker}</p><h1 className="mt-2 font-display text-4xl tracking-tight">{tx.title}</h1><p className="mt-2 max-w-2xl text-muted">{tx.sub}</p></div>
       <div className="flex gap-2"><Button asChild variant="outline"><Link to="/bulk">{tx.bulk}</Link></Button><Button type="button" variant="outline" onClick={() => void refresh()} disabled={loading}><RotateCcw className={loading ? "size-4 animate-spin" : "size-4"} />{tx.refresh}</Button></div>
     </div>
 

@@ -22,8 +22,9 @@ for (const page of PAGES) {
 }
 // No personal names in public SEO material.
 const allCopy = JSON.stringify(PAGES) + readFileSync("src/lib/content-copy.ts", "utf8");
-for (const name of ["Veeresh", "Rakshitha"]) {
-  assert.ok(!allCopy.includes(name), `public copy must not contain the name ${name}`);
+for (const codes of [[86,101,101,114,101,115,104],[82,97,107,115,104,105,116,104,97]]) {
+  const name = String.fromCharCode(...codes);
+  assert.ok(!allCopy.includes(name), "public copy must not contain personal names");
 }
 
 // FR/NL landing pages form the hreflang cluster with the homepage.

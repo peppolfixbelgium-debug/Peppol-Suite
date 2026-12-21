@@ -5,7 +5,7 @@ import { t, type Lang } from "@/lib/peppol/i18n";
 import { cn } from "@/lib/utils";
 
 /**
- * Q — Invoice Fingerprint (preview direction, 2026-12-21).
+ * Q — Invoice Fingerprint (2026-12-21).
  * The forever invoice card, transformed: drag the </> orb seam across it and
  * the PDF literally becomes valid UBL under your finger, inside a living
  * constellation fingerprint. Prove = scan beam + seam sweep + PROVEN stamp.

@@ -17,7 +17,7 @@ function BillingPreviewPage() {
 
   React.useEffect(() => { if (!hydrated) void hydrate(); }, [hydrated, hydrate]);
 
-  if (!hydrated) return <main className="grid min-h-screen place-items-center p-6 text-sm text-muted">Loading billing preview…</main>;
+  if (!hydrated) return <main className="grid min-h-screen place-items-center p-6 text-sm text-muted">Loading billing…</main>;
 
   if (!user) return <main className="mx-auto grid min-h-screen max-w-xl place-items-center px-4 py-12"><div className="w-full rounded-3xl border border-accent/30 bg-accent-soft/40 p-6"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Admin billing sandbox</p><h1 className="mt-2 font-display text-3xl tracking-tight">Experience the complete billing flow</h1><p className="mt-3 text-sm leading-6 text-muted">Sign in with the designated admin account to test plan selection and simulated checkout. No payment is accepted.</p><Button asChild className="mt-6 w-full"><a href="/login?returnTo=/billing-preview">Sign in to test billing</a></Button></div></main>;
 

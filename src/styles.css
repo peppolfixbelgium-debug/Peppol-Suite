@@ -1021,7 +1021,7 @@ pre { border:1px solid var(--border); }
 }
 
 
-/* Premium product preview: a composed invoice page beside real-looking UBL source. */
+/* Premium product view: a composed invoice page beside real-looking UBL source. */
 .home-workspace-preview {
   isolation:isolate;
   border:1px solid color-mix(in oklab,var(--accent) 23%,var(--border));
@@ -1851,7 +1851,7 @@ pre { border:1px solid var(--border); }
 .review-jump-flash { outline:3px solid #d97706 !important; outline-offset:2px; box-shadow:0 0 0 5px rgb(245 158 11 / .25) !important; transition:box-shadow 200ms ease; }
 @media (prefers-reduced-motion: reduce) { .review-jump-flash { transition:none; } }
 
-/* Q — Invoice Fingerprint hero (preview direction 2026-12-21).
+/* Q — Invoice Fingerprint hero (2026-12-21).
    Dark stage in both themes: the forever card is cream on the left and
    deep navy on the right, split by a draggable </> seam. */
 .qf-hero { position:relative; overflow:hidden; background:#040918; color:#eef3ff; border-bottom:1px solid #ffffff1c; isolation:isolate; }
@@ -1982,7 +1982,7 @@ pre { border:1px solid var(--border); }
   .qf-draghint { margin-top:.55rem; }
 }
 
-/* Q identity site-wide (preview): fingerprint stage on every page.
+/* Q identity site-wide: fingerprint stage on every page.
    Deep-navy constellation in dark, cream/blue atelier in light,
    gradient seam (sky→violet→mint) as the recurring signature. */
 :root { --bg:#edf1fb; --surface:#e2e9f8; --elevated:#fffdf4; --fg:#13233f; --fg-muted:#4d5f7d; --fg-subtle:#71809c; --accent:#2563eb; --accent-soft:#dbeafe; --ok:#059669; }
@@ -2180,3 +2180,33 @@ pre { border:1px solid var(--border); }
   .qf-chip { font-size:.7rem; padding:.45rem .65rem; }
 }
 .qf-tagrow { display:flex; align-items:center; gap:.55rem; align-self:flex-start; }
+
+/* AUDIT 1 repair (2026-12-21): computed-AA fails + card seam clipping.
+   Contrast: light footer heading 4.17, dark footer-bottom 3.14
+   (worst gradient stop), pdf page chip 4.26, Google mark 3.56.
+   Card: orb covered the middle PDF amount on desktop; on mobile
+   amounts/labels/Valid pill clipped at the 52% seam. */
+.app-footer .footer-link-heading { color:#065f46; }
+.dark .app-footer .footer-bottom { color:#aebdd6; }
+.pdf-viewer-page-chip { color:#43536b; }
+.auth-google-mark { color:#1a56db; }
+.qf-pdf .qf-rows { margin-right:55%; }
+@media (max-width:520px) {
+  .qf-stage { margin-top:1.6rem; }
+  .qf-tag { font-size:.54rem; letter-spacing:.1em; padding:.34rem .5rem; }
+  .qf-demo { font-size:.54rem; padding:.2rem .36rem; }
+  .qf-pdf h2 { font-size:1.22rem; }
+  .qf-xml h2 { font-size:1.02rem; }
+  .qf-layer p { font-size:.72rem; }
+  .qf-xml p { font-size:.6rem; }
+  .qf-pdf .qf-rows { margin-right:57%; }
+  .qf-row { font-size:.7rem; gap:.4rem; }
+  .qf-xml .qf-rows { margin-left:54%; }
+  .qf-xml .qf-row { font-size:.55rem; gap:.3rem; white-space:nowrap; }
+  .qf-pdf .qf-total { margin-right:50%; }
+  .qf-pdf .qf-total strong { font-size:1.12rem; }
+  .qf-total small { font-size:.56rem; letter-spacing:.1em; }
+  .qf-xml .qf-total strong { font-size:1.32rem; }
+  .qf-xml .qf-total small { font-size:.5rem; }
+  .qf-valid { font-size:.56rem; padding:.4rem .5rem; white-space:nowrap; }
+}

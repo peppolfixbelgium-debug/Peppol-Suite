@@ -70,7 +70,19 @@ export async function extractPdfText(
     const loadingTask = pdfjs.getDocument({ data, password: "" });
     const pdf = await loadingTask.promise;
     const pageCount = pdf.numPages;
-    const limit = Math.min(pageCount, MAX_PAGES);
+    if (pageCount > MAX_PAGES) {
+      return {
+        success: false,
+        fullText: "",
+        pages: [],
+        pageCount,
+        error: {
+          code: "TOO_MANY_PAGES",
+          userMessage: `This PDF has ${pageCount} pages. The in-browser limit is ${MAX_PAGES} pages — split the file so no invoice page is silently dropped.`,
+        },
+      };
+    }
+    const limit = pageCount;
     const pages: { pageNumber: number; text: string }[] = [];
 
     for (let i = 1; i <= limit; i += 1) {
