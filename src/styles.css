@@ -2020,3 +2020,35 @@ pre { border:1px solid var(--border); }
 .app-footer .brand-logo-dark { display:block; }
 ::selection { background:#2563eb; color:#fff; }
 @media (prefers-reduced-motion: reduce) { .app-shell::before { animation:none; } }
+
+/* Restored 01–04 deck + marquee (removed in fit fix, back per Veeresh) */
+.qf-deck { margin-top:2.4rem; display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; }
+.qf-step { background:#ffffff0d; border:1px solid #ffffff1f; border-radius:20px; padding:1.25rem; backdrop-filter:blur(10px); transition:transform .3s, border-color .3s; }
+.qf-step:hover { transform:translateY(-4px); border-color:#38bdf866; }
+.qf-step small { font:900 .68rem var(--font-mono); letter-spacing:.2em; color:#38bdf8; }
+.qf-step h3 { margin:.6rem 0 .4rem; font-size:1.18rem; color:#eef3ff; }
+.qf-step p { margin:0; color:#93a5c2; font-size:.88rem; line-height:1.55; }
+.qf-marquee { margin-top:2.1rem; overflow:hidden; white-space:nowrap; border-block:1px solid #ffffff1c; padding:.8rem 0; font:900 .8rem var(--font-mono); letter-spacing:.22em; color:#7e90b2; }
+.qf-marquee div { display:inline-block; animation:qf-mq 26s linear infinite; }
+@media (max-width:900px) { .qf-deck { grid-template-columns:1fr 1fr; } }
+@media (max-width:520px) { .qf-deck { grid-template-columns:1fr; } }
+
+/* Q site-wide specificity repair: older .dark rules outranked the Q layer,
+   so constellation bg / glass never landed on dark pages (Veeresh audit). */
+.dark .app-shell, .app-shell { background-image:
+  radial-gradient(ellipse 62% 44% at 88% -6%, color-mix(in oklab,#2563eb 34%,transparent), transparent 70%),
+  radial-gradient(ellipse 48% 38% at -8% 22%, color-mix(in oklab,#7c3aed 24%,transparent), transparent 70%),
+  radial-gradient(ellipse 40% 32% at 55% 108%, color-mix(in oklab,#059669 18%,transparent), transparent 70%),
+  radial-gradient(color-mix(in oklab,#38bdf8 26%,transparent) 1px, transparent 1.5px);
+  background-size:auto,auto,auto,26px 26px; background-attachment:fixed; }
+.dark .app-header, .app-header { background:color-mix(in oklab,var(--bg) 78%,transparent); backdrop-filter:blur(16px) saturate(1.4); }
+#main .rounded-3xl, #main .access-screen-card, #main .auth-card { border-color:color-mix(in oklab,#38bdf8 28%,var(--border)); box-shadow:0 26px 64px rgb(2 8 30 / .26), inset 0 1px 0 color-mix(in oklab,#fff 14%,transparent); }
+#main .auth-card { position:relative; overflow:hidden; }
+#main .auth-card::after { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#38bdf8,#a78bfa,#34d399); pointer-events:none; }
+#main h1 { background:linear-gradient(94deg,var(--fg) 18%,#38bdf8 58%,#a78bfa 80%,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* Content/legal pages: glass section cards + seam ticks, not plain text */
+#main .max-w-3xl > section, #main .max-w-5xl > section { background:color-mix(in oklab,var(--elevated) 82%,transparent); border:1px solid color-mix(in oklab,#38bdf8 22%,var(--border)); border-radius:1.25rem; padding:1.4rem 1.6rem; backdrop-filter:blur(10px); box-shadow:0 22px 54px rgb(2 8 30 / .18), inset 0 1px 0 color-mix(in oklab,#fff 12%,transparent); }
+#main .max-w-3xl h2, #main .max-w-5xl h2 { position:relative; padding-left:1rem; }
+#main .max-w-3xl h2::before, #main .max-w-5xl h2::before { content:""; position:absolute; left:0; top:.18em; bottom:.18em; width:3px; border-radius:3px; background:linear-gradient(#38bdf8,#a78bfa,#34d399); }
+#main table { border-color:color-mix(in oklab,#38bdf8 22%,var(--border)); }
+#main thead { background:color-mix(in oklab,#2563eb 14%,transparent); }
