@@ -20,7 +20,7 @@ function applyTheme(theme: Theme) {
 
 export const usePrefs = create<Prefs>((set) => ({
   lang: "en",
-  theme: "dark",
+  theme: "light",
   hydrated: false,
   setLang: (lang) => {
     try {
@@ -41,7 +41,7 @@ export const usePrefs = create<Prefs>((set) => ({
   },
   hydrate: () => {
     let lang: Lang = "en";
-    let theme: Theme = "dark";
+    let theme: Theme = "light";
     try {
       const l = localStorage.getItem("peppol.lang");
       if (l === "fr" || l === "nl" || l === "en") lang = l;
