@@ -807,7 +807,7 @@ function ConverterPage() {
               <h2 className="mt-1 text-sm font-medium">{t(lang, "fields")}</h2>
             </div>
             {formRevealed ? (
-              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? (warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent text-accent-fg") : "bg-danger/10 text-danger")}>
+              <span role="status" aria-live="polite" className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide", result.ok ? (warningIssues > 0 ? "bg-warn/20 text-warn" : "bg-accent text-accent-fg") : "bg-danger/10 text-danger")}>
                 {result.ok ? (conversionReady ? copy.passReady : warningIssues > 0 ? copy.passWarnings(warningIssues) : copy.passReview) : copy.fail(blockingIssues)}
               </span>
             ) : (
@@ -896,7 +896,7 @@ function ConverterPage() {
             <li aria-current={conversionReady ? "step" : undefined} className={cn(conversionReady && "font-semibold text-accent")}>3. {copy.downloadStep}</li>
           </ol>
           {conversionReady ? (
-            <p data-bis-badge role="status" className={cn("mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3.5 py-2 text-xs font-bold", warningIssues > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-200" : "bg-accent-soft text-accent")}>
+            <p data-bis-badge role="status" className={cn("mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3.5 py-2 text-xs font-bold", warningIssues > 0 ? "bg-warn/20 text-warn" : "bg-accent-soft text-accent")}>
               <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
               {warningIssues > 0 ? copy.bisBadgeWarnings(warningIssues) : copy.bisBadge}
             </p>
