@@ -10,6 +10,8 @@ type AuthState = {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   resendVerification: (email: string) => Promise<void>;
+  requestOtp: (email: string) => Promise<void>;
+  verifyOtp: (email: string, code: string) => Promise<void>;
 };
 
 export class AuthRequestError extends Error {
@@ -46,6 +48,13 @@ export const useAuth = create<AuthState>((set) => ({
   },
   resendVerification: async (email) => {
     await request("verify/resend", { method: "POST", body: JSON.stringify({ email }) });
+  },
+  requestOtp: async (email) => {
+    await request("otp/request", { method: "POST", body: JSON.stringify({ email }) });
+  },
+  verifyOtp: async (email, code) => {
+    const data = await request("otp/verify", { method: "POST", body: JSON.stringify({ email, code }) });
+    set({ user: data.user ?? null, hydrated: true });
   },
   signOut: async () => {
     await request("signout", { method: "POST", body: "{}" });

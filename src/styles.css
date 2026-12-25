@@ -2290,3 +2290,27 @@ pre { border:1px solid var(--border); }
 .auth-resend-verification{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:.8rem;padding:.65rem .8rem;border:1px solid color-mix(in oklab,var(--accent) 45%,var(--border));border-radius:.8rem;background:transparent;color:var(--accent);font-size:.85rem;font-weight:600;cursor:pointer}
 .auth-resend-verification:disabled{opacity:.55;cursor:not-allowed}
 .liquid-auth .auth-resend-verification{color:#D9B98A;border-color:rgba(217,185,138,.5)}
+
+/* Email OTP (2026-12-25): liquid B1 6-box, champagne seal. */
+.auth-otp-open{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-bottom:1rem;padding:.65rem .8rem;border:1px solid rgba(217,185,138,.5);border-radius:14px;background:rgba(245,239,226,.06);color:#D9B98A;font-weight:700;cursor:pointer}
+.auth-otp{display:grid;gap:.9rem;margin-bottom:1rem}
+.auth-otp-title{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.35rem;color:#F5EFE2}
+.auth-otp-sub{margin:0;color:rgba(245,239,226,.78);font-size:.88rem;line-height:1.55}
+.auth-otp label{color:rgba(245,239,226,.85);font-size:.8rem;font-weight:650}
+.auth-otp input[type="email"]{background:rgba(10,22,51,.6);border:1px solid rgba(245,239,226,.28);color:#F5EFE2;min-height:54px;border-radius:14px;padding:0 .9rem;width:100%}
+.auth-otp>button[type="button"]:not(.auth-otp-resend):not(.auth-otp-back){min-height:56px;border-radius:14px;background:linear-gradient(120deg,#D9B98A,#c9a76f);color:#0A1633;font-weight:800;border:0;cursor:pointer}
+.auth-otp-boxes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.auth-otp-boxes legend{color:rgba(245,239,226,.85);font-size:.8rem;font-weight:650;margin-bottom:.45rem}
+.auth-otp-box{width:100%;aspect-ratio:.82;min-height:52px;text-align:center;font-size:1.45rem;font-weight:800;color:#F5EFE2;background:linear-gradient(180deg,rgba(42,74,143,.55),rgba(10,22,51,.75));border:1px solid rgba(217,185,138,.45);border-radius:14px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.auth-otp-box:focus{outline:none;border-color:#D9B98A;box-shadow:0 0 0 3px rgba(217,185,138,.28);transform:translateY(-2px)}
+.auth-otp[data-status="error"] .auth-otp-box{border-color:rgba(248,113,113,.8);animation:otp-shake .4s ease}
+.auth-otp[data-status="success"] .auth-otp-box{border-color:#D9B98A;background:linear-gradient(180deg,rgba(217,185,138,.35),rgba(10,22,51,.7))}
+@keyframes otp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.auth-otp-seal{display:grid;place-items:center;margin:0}
+.auth-otp-seal svg{width:64px;height:64px;fill:none;stroke:#D9B98A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.auth-otp-seal circle{stroke-dasharray:151;stroke-dashoffset:151;animation:otp-draw .7s ease forwards}
+.auth-otp-seal path{stroke-dasharray:40;stroke-dashoffset:40;animation:otp-draw .45s .45s ease forwards}
+@keyframes otp-draw{to{stroke-dashoffset:0}}
+.auth-otp-resend,.auth-otp-back{background:none;border:0;color:#D9B98A;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.auth-otp-resend:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.auth-otp-box,.auth-otp-seal circle,.auth-otp-seal path{animation:none!important;transition:none!important;stroke-dashoffset:0}}
