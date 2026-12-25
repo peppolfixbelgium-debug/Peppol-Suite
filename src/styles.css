@@ -2287,3 +2287,6 @@ pre { border:1px solid var(--border); }
   .liquid-auth .auth-story-eyebrow{display:inline-flex;width:fit-content;margin:0;background:rgba(10,22,51,.72);border:1px solid rgba(217,185,138,.4);border-radius:999px;padding:.34rem .65rem}
   .liquid-auth .auth-card{position:relative;z-index:2;width:100%;max-width:100%;margin:0}
 }
+.auth-resend-verification{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:.8rem;padding:.65rem .8rem;border:1px solid color-mix(in oklab,var(--accent) 45%,var(--border));border-radius:.8rem;background:transparent;color:var(--accent);font-size:.85rem;font-weight:600;cursor:pointer}
+.auth-resend-verification:disabled{opacity:.55;cursor:not-allowed}
+.liquid-auth .auth-resend-verification{color:#D9B98A;border-color:rgba(217,185,138,.5)}
