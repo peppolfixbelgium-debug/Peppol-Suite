@@ -22,8 +22,8 @@ for (const required of [
   if (!styles.includes(required)) throw new Error(`Dark-mode logo CSS missing: ${required}`);
 }
 
-if (!lightLogo.includes('fill="#0B2545">Peppol</text>')) throw new Error("Light logo wordmark contract changed unexpectedly.");
-if (!darkLogo.includes('fill="#F4F1EB">Peppol</text>')) throw new Error("Dark logo must use a high-contrast Peppol wordmark.");
-if (!darkLogo.includes('fill="#60A5FA">Suite</text>')) throw new Error("Dark logo must use the accessible blue Suite wordmark.");
+if (!lightLogo.includes('fill="#0B2545">Peppol</tspan>')) throw new Error("Light logo wordmark contract changed unexpectedly.");
+if (!darkLogo.includes('fill="#F4F1EB">Peppol</tspan>')) throw new Error("Dark logo must use a high-contrast Peppol wordmark.");
+if (!darkLogo.includes('fill="#60A5FA">Suite</tspan>')) throw new Error("Dark logo must use the accessible blue Suite wordmark.");
 
 console.log("LOGO THEME REGRESSION PASS");
