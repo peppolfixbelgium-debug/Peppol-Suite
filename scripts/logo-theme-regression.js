@@ -6,8 +6,8 @@ const lightLogo = fs.readFileSync("public/logo.svg", "utf8");
 const darkLogo = fs.readFileSync("public/logo-dark.svg", "utf8");
 
 for (const required of [
-  'src="/logo.svg"',
-  'src="/logo-dark.svg"',
+  'src="/logo.svg?v=3"',
+  'src="/logo-dark.svg?v=3"',
   "brand-logo-light",
   "brand-logo-dark",
 ]) {

@@ -48,7 +48,7 @@ export function AuthStory({ lang }: { lang: Lang }) {
   const text = copy[lang];
   return (
     <aside className="auth-story" aria-label={text.aria}>
-      <img src="/logo-dark.svg" alt="Peppol Suite" className="liquid-auth-logo" /><div className="auth-story-heading">
+      <img src="/logo-dark.svg?v=3" alt="Peppol Suite" className="liquid-auth-logo" /><div className="auth-story-heading">
         <span className="auth-story-eyebrow"><span className="auth-story-eyebrow-mark" />{text.eyebrow}</span>
         <h2>{text.title}</h2>
         <p>{text.description}</p>
