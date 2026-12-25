@@ -17,7 +17,13 @@ assert.ok(login.includes("/api/auth/providers"));
 assert.ok(authLib.includes("oauthConfigured"));
 // Email verification dead-end fixed
 assert.ok(handler.includes('code: "email_not_verified"'));
-assert.ok(handler.includes('path === "verify/resend"'));
+assert.ok(handler.includes('path === "verify-resend"'), "canonical single-segment resend route");
+assert.ok(handler.includes('path === "password-reset-request"'), "canonical single-segment reset request route");
+assert.ok(handler.includes('path === "password-reset-complete"'), "canonical single-segment reset complete route");
+assert.ok(local.includes('request("verify-resend"'), "frontend resend caller single-segment");
+assert.ok(!local.includes('request("verify/resend"'), "frontend must not call nested resend route");
+assert.ok(handler.includes('verification_email_not_configured') && handler.includes('password_reset_email_not_configured'), "fail-closed honest when Resend env absent");
+assert.ok(handler.includes('verify-resend-email:') && handler.includes('password-reset-email:'), "per-email rate limits preserved/added");
 assert.ok(login.includes("handleResend"));
 assert.ok(local.includes("resendVerification"));
 // Signup email failure must not 500 after account creation
