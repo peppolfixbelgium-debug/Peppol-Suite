@@ -2266,3 +2266,24 @@ pre { border:1px solid var(--border); }
 .liquid-auth-band{width:62%}
 @media (max-width:900px){.liquid-auth .auth-story-points,.liquid-auth-proof{display:none}.liquid-auth-logo{margin-bottom:.6rem}}
 .liquid-auth .auth-form>button{background:linear-gradient(120deg,#D9B98A,#c9a76f)!important;color:#0A1633!important;min-height:56px;border-radius:14px;font-weight:800}
+
+/* Login defect repair 2026-12-25 (Veeresh phone screenshots):
+   mobile crest/dot crossed badge+card, logo gap, empty dotted shell. */
+.liquid-auth{min-height:calc(100dvh - 7.5rem);display:flex}
+.liquid-auth .auth-layout{flex:1;align-content:center;width:100%}
+@media (max-width:900px){
+  .liquid-auth{min-height:0;display:block;margin:.5rem;padding:1rem .8rem 1.4rem}
+  .liquid-auth .auth-layout{grid-template-columns:minmax(0,1fr)!important;max-width:31.5rem;gap:.9rem}
+  .liquid-auth-band{left:-12%;right:-12%;top:-70px;bottom:auto;width:auto;height:210px;border-radius:0 0 52% 48%/0 0 42% 38%}
+  .liquid-auth[data-mode="up"] .liquid-auth-band{transform:translateY(14px);border-radius:0 0 46% 54%/0 0 36% 46%}
+  .liquid-auth-crest{top:auto;bottom:10px;left:12%;right:12%;width:auto;height:3px;background:linear-gradient(90deg,transparent,#D9B98A,transparent)}
+  .liquid-auth[data-mode="up"] .liquid-auth-crest{left:12%;right:12%}
+  .liquid-auth-drop-a{right:14%;left:auto;top:auto;bottom:22px}
+  .liquid-auth-drop-b{right:20%;left:auto;top:auto;bottom:34px}
+  .liquid-auth[data-mode="up"] .liquid-auth-drop-a{right:14%;left:auto}
+  .liquid-auth[data-mode="up"] .liquid-auth-drop-b{right:20%;left:auto}
+  .liquid-auth .auth-story{position:relative;z-index:2;margin:0}
+  .liquid-auth-logo{height:42px;margin-bottom:.7rem}
+  .liquid-auth .auth-story-eyebrow{display:inline-flex;width:fit-content;margin:0;background:rgba(10,22,51,.72);border:1px solid rgba(217,185,138,.4);border-radius:999px;padding:.34rem .65rem}
+  .liquid-auth .auth-card{position:relative;z-index:2;width:100%;max-width:100%;margin:0}
+}

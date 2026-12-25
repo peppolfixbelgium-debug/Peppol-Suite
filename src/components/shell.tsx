@@ -238,8 +238,8 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="app-header sticky top-0 z-40 border-b border-border">
         <div className="app-header-inner mx-auto flex min-h-14 min-w-0 max-w-7xl flex-wrap items-center gap-2 px-3 py-1 sm:gap-3 sm:px-4">
           <Link to="/" aria-label={shellCopy[lang].home} className="brand-logo-wrap shrink-0">
-            <img src="/logo.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
-            <img src="/logo-dark.svg" alt="" aria-hidden="true" className="brand-logo brand-logo-dark"/>
+            <img src="/logo.svg?v=3" alt="" aria-hidden="true" className="brand-logo brand-logo-light"/>
+            <img src="/logo-dark.svg?v=3" alt="" aria-hidden="true" className="brand-logo brand-logo-dark"/>
           </Link>
           {/* Desktop nav and the hamburger share the xl breakpoint, so
               exactly one of them is visible at any width. */}
@@ -281,8 +281,8 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="footer-grid">
             <div className="footer-brand">
               <Link to="/" aria-label={shellCopy[lang].home} className="inline-flex rounded-xl focus-visible:outline-offset-4">
-                <img src="/logo.svg" alt="Peppol Suite" className="footer-logo brand-logo-light" />
-                <img src="/logo-dark.svg" alt="Peppol Suite" className="footer-logo brand-logo-dark" />
+                <img src="/logo.svg?v=3" alt="Peppol Suite" className="footer-logo brand-logo-light" />
+                <img src="/logo-dark.svg?v=3" alt="Peppol Suite" className="footer-logo brand-logo-dark" />
               </Link>
               <p className="footer-blurb">{t(lang, "footer_copy")}</p>
             </div>

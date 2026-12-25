@@ -35,7 +35,7 @@ for (const token of [
 ]) {
   assert.ok(styles.includes(token), `Missing premium UI token or layout style: ${token}`);
 }
-for (const asset of ['src="/logo.svg"', 'src="/logo-dark.svg"', "app-footer", "footer-logo"]) {
+for (const asset of ['src="/logo.svg?v=3"', 'src="/logo-dark.svg?v=3"', "app-footer", "footer-logo"]) {
   assert.ok(shell.includes(asset), `Missing branded header/footer asset or treatment: ${asset}`);
 }
 assert.ok(dashboard.includes('className="dashboard-hero"'), "Account dashboard hero missing");
