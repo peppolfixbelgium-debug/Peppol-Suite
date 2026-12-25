@@ -66,7 +66,7 @@ const login = read("src/routes/login.tsx");
 for (const token of [".auth-page", ".auth-layout", ".auth-card", ".auth-story", ".auth-product-preview", ".auth-flow-grid", ".auth-story-points", ".auth-google-mark", ".auth-provider-actions", ".auth-feedback", ".auth-security-note", "@media (max-width:600px)", "@media (max-width:900px)"]) {
   assert.ok(styles.includes(token), `Missing authentication responsive/accessibility style: ${token}`);
 }
-for (const token of ['className="page-frame auth-page"', 'className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'auth-google-mark', 'auth-microsoft-mark', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
+for (const token of ['className="page-frame auth-page liquid-auth"', 'className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'auth-google-mark', 'auth-microsoft-mark', 'autoComplete="email"', 'autoComplete={mode === "up" ? "new-password" : "current-password"}', 'role={error === authCopy[lang].accountCreated ? "status" : "alert"}', 'window.location.href = "/api/auth/oauth/google/start"', 'window.location.href = "/api/auth/oauth/microsoft/start"']) {
   assert.ok(login.includes(token), `Login UI/auth integration regression: ${token}`);
 }
 

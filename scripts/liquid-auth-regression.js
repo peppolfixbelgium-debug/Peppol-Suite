@@ -1,0 +1,22 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const login = readFileSync("src/routes/login.tsx", "utf8");
+const story = readFileSync("src/components/auth-story.tsx", "utf8");
+const styles = readFileSync("src/styles.css", "utf8");
+const logoDark = readFileSync("public/logo-dark.svg", "utf8");
+// Approved B1 palette + wave travel
+for (const hex of ["#0A1633", "#2A4A8F", "#D9B98A", "#F5EFE2", "#12224A"]) assert.ok(styles.includes(hex), `B1 hex missing ${hex}`);
+assert.ok(login.includes('className="page-frame auth-page liquid-auth" data-mode={mode}'));
+assert.ok(login.includes("liquid-auth-band"));
+assert.ok(styles.includes('.liquid-auth[data-mode="up"] .liquid-auth-band'));
+assert.ok(styles.includes("1150ms"));
+// Real logo, exact live colours, tight wordmark gap
+assert.ok(story.includes('src="/logo-dark.svg"'));
+for (const hex of ["#60A5FA", "#3B82F6", "#34D399", "#F4F1EB"]) assert.ok(logoDark.includes(hex), `logo hex missing ${hex}`);
+assert.ok(logoDark.includes('dx="10"'), "wordmark gap must stay tight");
+assert.ok(!logoDark.includes('x="194"'));
+// Real auth wiring preserved, no fake OTP
+for (const token of ["await signUp(name, email, password)", "await signIn(email, password)", "/api/auth/oauth/google/start", "/api/auth/oauth/microsoft/start", 'Link to="/reset-password"']) assert.ok(login.includes(token), token);
+assert.ok(!/otp/i.test(login), "No OTP UI without OTP backend");
+assert.ok(styles.includes("prefers-reduced-motion"));
+console.log("liquid-auth regression: PASS");

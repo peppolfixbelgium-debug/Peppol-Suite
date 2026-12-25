@@ -65,7 +65,7 @@ function Login() {
 
   const toggleMode = () => { setError(null); setMode(mode === "up" ? "in" : "up"); };
 
-  return <main className="page-frame auth-page"><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="auth-title">
+  return <main className="page-frame auth-page liquid-auth" data-mode={mode}><div className="liquid-auth-band" aria-hidden="true"><span className="liquid-auth-crest" /><span className="liquid-auth-drop liquid-auth-drop-a" /><span className="liquid-auth-drop liquid-auth-drop-b" /></div><div className="auth-layout"><AuthStory lang={lang} /><section className="auth-card" aria-labelledby="auth-title">
     {chosenTier ? <div className="plan-context-banner" role="note"><strong>{planCopy[lang].choosing(chosenTier.localized[lang].name, planPriceText, intervalParam === "year" ? planCopy[lang].year : planCopy[lang].month)}</strong><p>{planCopy[lang].body} <a href="/pricing" className="font-medium text-accent underline-offset-4 hover:underline">{planCopy[lang].back}</a></p></div> : null}
     <div className="auth-card-heading"><span className="auth-eyebrow">PEPPOL SUITE</span><h1 id="auth-title" className="font-display">{mode === "up" ? t(lang, "signup_with_email") : t(lang, "login_title")}</h1><p className="auth-subtitle">{t(lang, "login_sub")}</p></div>
     <button type="button" className="auth-mode-toggle" onClick={toggleMode} aria-label={mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}>{mode === "up" ? authCopy[lang].modePrompt : t(lang, "signup_with_email")}</button>
