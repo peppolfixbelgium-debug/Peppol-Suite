@@ -21,7 +21,7 @@ assert.notEqual(hash, hash2, "salted hashes differ");
 
 const handler = readFileSync("api/auth/[...path].ts", "utf8");
 assert.match(handler, /email_not_configured/, "fail closed without Resend");
-assert.match(handler, /otp\/request/); assert.match(handler, /otp\/verify/);
+assert.match(handler, /otp-request/); assert.match(handler, /otp-verify/);
 assert.match(handler, /attempts \+ 1 >=/, "attempt cap invalidates");
 assert.match(handler, /used_at IS NULL AND attempts </, "atomic single-use claim");
 assert.match(handler, /otp-request-email:/, "per-email rate limit");

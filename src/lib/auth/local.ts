@@ -50,10 +50,10 @@ export const useAuth = create<AuthState>((set) => ({
     await request("verify/resend", { method: "POST", body: JSON.stringify({ email }) });
   },
   requestOtp: async (email) => {
-    await request("otp/request", { method: "POST", body: JSON.stringify({ email }) });
+    await request("otp-request", { method: "POST", body: JSON.stringify({ email }) });
   },
   verifyOtp: async (email, code) => {
-    const data = await request("otp/verify", { method: "POST", body: JSON.stringify({ email, code }) });
+    const data = await request("otp-verify", { method: "POST", body: JSON.stringify({ email, code }) });
     set({ user: data.user ?? null, hydrated: true });
   },
   signOut: async () => {
