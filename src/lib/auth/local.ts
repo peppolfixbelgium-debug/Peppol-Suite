@@ -47,7 +47,7 @@ export const useAuth = create<AuthState>((set) => ({
     set({ user: data.user ?? null, hydrated: true });
   },
   resendVerification: async (email) => {
-    await request("verify/resend", { method: "POST", body: JSON.stringify({ email }) });
+    await request("verify-resend", { method: "POST", body: JSON.stringify({ email }) });
   },
   requestOtp: async (email) => {
     await request("otp-request", { method: "POST", body: JSON.stringify({ email }) });

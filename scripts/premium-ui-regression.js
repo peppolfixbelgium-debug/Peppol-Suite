@@ -73,8 +73,8 @@ for (const token of ['className="page-frame auth-page liquid-auth"', 'className=
 for (const token of ['className="page-frame auth-page"', 'className="auth-layout"', 'AuthStory lang={lang}', 'className="auth-card"', 'autoComplete="email"', 'autoComplete="new-password"', 'role="alert"', 'role="status"', 'Link to="/login"']) {
   assert.ok(resetPassword.includes(token), "Password reset UI/accessibility regression: " + token);
 }
-assert.ok(resetPassword.includes('post("password-reset/request"'), "Password reset request endpoint must remain unchanged");
-assert.ok(resetPassword.includes('post("password-reset/complete"'), "Password reset completion endpoint must remain unchanged");
+assert.ok(resetPassword.includes('post("password-reset-request"'), "Password reset request must use single-segment route"); assert.ok(!resetPassword.includes('post("password-reset/request"'), "Nested password reset request route 404s on Vercel Hobby");
+assert.ok(resetPassword.includes('post("password-reset-complete"'), "Password reset completion must use single-segment route"); assert.ok(!resetPassword.includes('post("password-reset/complete"'), "Nested password reset completion route 404s on Vercel Hobby");
 assert.ok(resetPassword.includes("fallbackMessage: string"), "Password reset should surface a localized fallback when the API response is not JSON");
 assert.ok(resetPassword.includes("We could not complete that request just now."), "Password reset fallback should be actionable, not a generic Request failed message");
 for (const phrase of ["BELGIAN E-INVOICING WORKSPACE", "Move from invoice files", "PDF · stays in browser", "Peppol UBL XML", "Single-file privacy"]) {
