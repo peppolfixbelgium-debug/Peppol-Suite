@@ -69,7 +69,8 @@
     "test:seo-pages": "node scripts/seo-pages-regression.js",
     "test:audit2-functional": "vite build --ssr scripts/audit2-functional-regression.ts --outDir .audit2-dist && node .audit2-dist/audit2-functional-regression.js",
     "test:prove-sample": "vite build --ssr scripts/prove-sample-regression.ts --outDir .prove-sample-dist && node .prove-sample-dist/prove-sample-regression.js",
-    "test:liquid-auth": "node scripts/liquid-auth-regression.js"
+    "test:liquid-auth": "node scripts/liquid-auth-regression.js",
+    "test:auth-login-loop": "node scripts/auth-login-loop-regression.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

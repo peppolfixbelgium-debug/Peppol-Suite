@@ -1,0 +1,32 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const login = readFileSync("src/routes/login.tsx", "utf8");
+const local = readFileSync("src/lib/auth/local.ts", "utf8");
+const handler = readFileSync("api/auth/[...path].ts", "utf8");
+const googleCb = readFileSync("api/auth/oauth/google/callback.ts", "utf8");
+const authLib = readFileSync("api/_lib/auth.ts", "utf8");
+// Callback errors are displayed, localized, never silent
+for (const code of ["oauth","oauth_profile","oauth_link","oauth_email","account_exists","disabled","provider_unavailable","oauth_already_linked"])
+  assert.ok(login.includes(`${code}:`), `callback error copy missing ${code}`);
+assert.ok(login.includes('get("error")'), "login reads ?error=");
+assert.ok(login.includes("callbackErrors[callbackError]"));
+// Provider availability: graceful redirect + disabled button, no 500 page
+assert.ok(handler.includes('"/login?error=provider_unavailable"'));
+assert.ok(handler.includes('path === "providers"'));
+assert.ok(login.includes("/api/auth/providers"));
+assert.ok(authLib.includes("oauthConfigured"));
+// Email verification dead-end fixed
+assert.ok(handler.includes('code: "email_not_verified"'));
+assert.ok(handler.includes('path === "verify/resend"'));
+assert.ok(login.includes("handleResend"));
+assert.ok(local.includes("resendVerification"));
+// Signup email failure must not 500 after account creation
+assert.ok(handler.includes("emailSent"));
+assert.ok(handler.includes("verification_email_failed"));
+// Google verified email links unverified existing account instead of dead-end
+assert.ok(googleCb.includes("oauth_signin_linked_unverified"));
+assert.ok(googleCb.includes("email_verified_at = now()"));
+// Callback failure stages logged without secrets
+assert.ok(googleCb.includes("oauth_callback_failed"));
+assert.ok(handler.includes("oauth_callback_failed"));
+console.log("auth-login-loop regression: PASS");

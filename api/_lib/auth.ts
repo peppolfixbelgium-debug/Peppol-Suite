@@ -193,6 +193,12 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
   if (!response.ok) throw new Error(`Email provider returned ${response.status}.`);
 }
 
+export function emailConfigured(): boolean { return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM); }
+export function oauthConfigured(provider: "google" | "microsoft"): boolean {
+  return provider === "google"
+    ? Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
+    : Boolean(process.env.MICROSOFT_CLIENT_ID && process.env.MICROSOFT_CLIENT_SECRET);
+}
 export function appUrl(path: string): string {
   return `${requireEnv("APP_URL").replace(/\/$/, "")}${path}`;
 }
