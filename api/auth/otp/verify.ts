@@ -1,3 +1,3 @@
-import { POST } from "../../[...path].js";
+import { POST } from "../[...path].js";
 
 export { POST };
