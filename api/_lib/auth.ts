@@ -149,7 +149,10 @@ export async function securityEvent(request: Request, eventType: string, userId:
 
 export async function rateLimit(request: Request, bucket: string, limit: number, windowSeconds: number): Promise<void> {
   const ip = requestIp(request) ?? "unknown";
-  const key = `${bucket}:${ip}`;
+  return rateLimitKey(`${bucket}:${ip}`, limit, windowSeconds);
+}
+
+export async function rateLimitKey(key: string, limit: number, windowSeconds: number): Promise<void> {
   const sql = getDb();
   const rows = await sql<{ request_count: number; window_started_at: string }[]>`
     INSERT INTO rate_limits (key, window_started_at, request_count)
